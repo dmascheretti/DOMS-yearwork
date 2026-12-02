@@ -175,6 +175,8 @@ With $`\sigma = \beta = 0`$, $`[A^G] = [I]`$, and $`\delta W_{nc} = \delta\under
 ```
 i.e. (1) the centre of mass lies on the axis of rotation and (2) the axis of rotation is a **principal axis of inertia**. The reactions grow with $`\Omega^2`$: this is why high-speed rotors must be balanced.
 
+**Physical interpretation (lecture notes §6.3).** The equations come from Lagrange, but each one can be read with Newton/D'Alembert. Rows 1–3 are the **force** balance in $`x^G, y^G, z^G`$: reactions + inertia force of the centre of mass (the centrifugal force $`me\Omega^2`$ along $`x^L`$, rotating with the body). Rows 4–6 are the **moment** balance about $`x^G, y^G, z^G`$ through $`O`$: the moments of the reactions balance the inertia moments produced by the products of inertia rotating with the body; about $`z`$ nothing acts, hence $`J_{Ozz}\ddot\rho = 0`$. This is why the lecture notes stress that the real issue of the example is not the (trivial) motion but the **constraint forces**, which the "keep all 6 coordinates" trick gives directly.
+
 ## Extras for a top-grade answer
 
 - **Static vs dynamic balancing in practice:** static unbalance shows without rotation (on knife edges the heavy side goes down) and is corrected with one mass in one plane. Dynamic unbalance shows only when spinning (zero resultant, rotating couple) and needs correction masses in **two planes** (balancing machine).
