@@ -14,7 +14,7 @@ Conventions used in the boxes:
 
 > **Not in the handwritten notes:** a part of the course the handwritten notes do not cover (missing lecture, or topic not yet reached), filled in from the lecture notes.
 
-Notation follows the course: a column vector is underlined, $\underline{x}$; a matrix is in square brackets, $[m]$; $\dot{x} = dx/dt$; $(\cdot)' = \partial/\partial x$.
+Notation follows the course: a column vector is underlined, $`\underline{x}`$; a matrix is in square brackets, $`[m]`$; $`\dot{x} = dx/dt`$; $`(\cdot)' = \partial/\partial x`$.
 
 ## Exam rules (handwritten notes p. 2)
 
@@ -48,4 +48,4 @@ Notation follows the course: a column vector is underlined, $\underline{x}$; a m
 
 ## The thread of the course
 
-L01 builds $[m]$, $[c]$, $[k]$ with Lagrange's equations and linearisation. L02 solves the equations: free motion (eigenvalues, modes) and forced motion (FRF). L03 uses the modes to decouple the system; L04 does the reverse and extracts the modes from measurements. L05–L09 repeat L01–L03 for continuous beams: the eigenvalue problem becomes a boundary-value problem and the modes become functions. L10–L11 discretise the continuum back into $[m]$ and $[k]$ with finite elements. L12 extends the kinetic energy to a rigid body in 3D. L13–L14 return to the eigenvalues of the linearised system: a positive real part means instability.
+L01 builds $`[m]`$, $`[c]`$, $`[k]`$ with Lagrange's equations and linearisation. L02 solves the equations: free motion (eigenvalues, modes) and forced motion (FRF). L03 uses the modes to decouple the system; L04 does the reverse and extracts the modes from measurements. L05–L09 repeat L01–L03 for continuous beams: the eigenvalue problem becomes a boundary-value problem and the modes become functions. L10–L11 discretise the continuum back into $`[m]`$ and $`[k]`$ with finite elements. L12 extends the kinetic energy to a rigid body in 3D. L13–L14 return to the eigenvalues of the linearised system: a positive real part means instability.

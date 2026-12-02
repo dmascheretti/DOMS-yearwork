@@ -2,21 +2,23 @@
 
 *Handwritten notes pp. 201–209 (the first half of the lesson is missing, p. 200: "manca lezione giovedì pomeriggio") · Lecture notes Lesson 13*
 
-**In one sentence:** a **force field** is a force that depends on the state of the system (position and velocity); linearised around an equilibrium it adds a field stiffness $[k_F]$ and a field damping $[c_F]$ that can be negative or non-symmetric, so the system can become unstable in three ways: **divergence** (negative stiffness), **dynamic instability** (negative damping) and **flutter** (non-conservative, non-symmetric stiffness).
+**In one sentence:** a **force field** is a force that depends on the state of the system (position and velocity); linearised around an equilibrium it adds a field stiffness $`[k_F]`$ and a field damping $`[c_F]`$ that can be negative or non-symmetric, so the system can become unstable in three ways: **divergence** (negative stiffness), **dynamic instability** (negative damping) and **flutter** (non-conservative, non-symmetric stiffness).
 
 > **Not in the handwritten notes (sections 13.1–13.3, lesson missed, p. 200):** written from the lecture notes. Your notes restart at p. 201 with the 2-dof system.
 
 ## 13.1 Force fields
 
-$$m_s\ddot{x} + c_s\dot{x} + k_sx = F(x, \dot{x}),\qquad [m_s]\ddot{\underline{x}} + [c_s]\dot{\underline{x}} + [k_s]\underline{x} = \underline{F}(\underline{x}, \dot{\underline{x}}).$$
-Subscript $s$ = structural: mass, damping and stiffness of the system itself, always positive (definite). $\underline{F}$ depends on the motion of the system: friction, aerodynamic forces (wind on a bridge, wing), fluid forces in bearings and seals, wheel–rail and tyre–road contact forces (L14). In the course $\underline{F}$ does not depend explicitly on time: **autonomous** field.
+```math
+m_s\ddot{x} + c_s\dot{x} + k_sx = F(x, \dot{x}),\qquad [m_s]\ddot{\underline{x}} + [c_s]\dot{\underline{x}} + [k_s]\underline{x} = \underline{F}(\underline{x}, \dot{\underline{x}}).
+```
+Subscript $`s`$ = structural: mass, damping and stiffness of the system itself, always positive (definite). $`\underline{F}`$ depends on the motion of the system: friction, aerodynamic forces (wind on a bridge, wing), fluid forces in bearings and seals, wheel–rail and tyre–road contact forces (L14). In the course $`\underline{F}`$ does not depend explicitly on time: **autonomous** field.
 
 ## 13.2 Stability in the sense of Lyapunov
 
-Write the equations in state form $\dot{\underline{z}} = \underline{g}(\underline{z})$ with $\underline{z} = \{\dot{\underline{x}}; \underline{x}\}$ and an equilibrium $\underline{z}_e$.
+Write the equations in state form $`\dot{\underline{z}} = \underline{g}(\underline{z})`$ with $`\underline{z} = \{\dot{\underline{x}}; \underline{x}\}`$ and an equilibrium $`\underline{z}_e`$.
 
-- **Stable:** for every $\varepsilon > 0$ there is $\delta > 0$ such that $\lVert\underline{z}(0) - \underline{z}_e\rVert < \delta \Rightarrow \lVert\underline{z}(t) - \underline{z}_e\rVert < \varepsilon$ for all $t > 0$ (a small perturbation keeps the motion close).
-- **Asymptotically stable:** stable and $\underline{z}(t) \to \underline{z}_e$ for $t \to \infty$.
+- **Stable:** for every $`\varepsilon > 0`$ there is $`\delta > 0`$ such that $`\lVert\underline{z}(0) - \underline{z}_e\rVert < \delta \Rightarrow \lVert\underline{z}(t) - \underline{z}_e\rVert < \varepsilon`$ for all $`t > 0`$ (a small perturbation keeps the motion close).
+- **Asymptotically stable:** stable and $`\underline{z}(t) \to \underline{z}_e`$ for $`t \to \infty`$.
 - **Unstable:** not stable.
 
 A linear system has one equilibrium and its stability does not depend on the size of the perturbation. A nonlinear system can have several equilibria, and stability can depend on the perturbation (it is a property of each equilibrium). You cannot simulate infinitely many perturbations, so you use:
@@ -25,116 +27,156 @@ A linear system has one equilibrium and its stability does not depend on the siz
 
 | Linearised system | Nonlinear system |
 | --- | --- |
-| Asymptotically stable (all $\mathrm{Re}\,\lambda_i < 0$) | Asymptotically stable (for small perturbations) |
-| Unstable (at least one $\mathrm{Re}\,\lambda_i > 0$) | Unstable |
-| Stable but not asymptotically (some $\mathrm{Re}\,\lambda_i = 0$, the others $< 0$) | **No conclusion**: the neglected nonlinear terms decide; use another method |
+| Asymptotically stable (all $`\mathrm{Re}\,\lambda_i < 0`$) | Asymptotically stable (for small perturbations) |
+| Unstable (at least one $`\mathrm{Re}\,\lambda_i > 0`$) | Unstable |
+| Stable but not asymptotically (some $`\mathrm{Re}\,\lambda_i = 0`$, the others $`< 0`$) | **No conclusion**: the neglected nonlinear terms decide; use another method |
 
 ## 13.3 One dof
 
-**Equilibrium:** $\dot{x} = \ddot{x} = 0$ → $k_sx_e = F(x_e, 0)$: a nonlinear algebraic equation, possibly several solutions (intersections of the line $k_sx$ with the curve $F(x, 0)$).
+**Equilibrium:** $`\dot{x} = \ddot{x} = 0`$ → $`k_sx_e = F(x_e, 0)`$: a nonlinear algebraic equation, possibly several solutions (intersections of the line $`k_sx`$ with the curve $`F(x, 0)`$).
 
-**Linearisation** around $x_e$ (Taylor, first order), with $x = x_e + \bar{x}$:
-$$F(x, \dot{x}) \simeq F(x_e, 0) + \left.\frac{\partial F}{\partial x}\right|_e\bar{x} + \left.\frac{\partial F}{\partial\dot{x}}\right|_e\dot{\bar{x}},\qquad k_f = -\left.\frac{\partial F}{\partial x}\right|_e,\quad c_f = -\left.\frac{\partial F}{\partial\dot{x}}\right|_e .$$
-$F(x_e, 0)$ cancels with $k_sx_e$:
-$$m_s\ddot{\bar{x}} + (c_s + c_f)\dot{\bar{x}} + (k_s + k_f)\bar{x} = 0,\qquad c_T = c_s + c_f,\ k_T = k_s + k_f,$$
-$$\lambda_{1,2} = -\frac{c_T}{2m_s} \pm \sqrt{\left(\frac{c_T}{2m_s}\right)^2 - \frac{k_T}{m_s}} .$$
+**Linearisation** around $`x_e`$ (Taylor, first order), with $`x = x_e + \bar{x}`$:
+```math
+F(x, \dot{x}) \simeq F(x_e, 0) + \left.\frac{\partial F}{\partial x}\right|_e\bar{x} + \left.\frac{\partial F}{\partial\dot{x}}\right|_e\dot{\bar{x}},\qquad k_f = -\left.\frac{\partial F}{\partial x}\right|_e,\quad c_f = -\left.\frac{\partial F}{\partial\dot{x}}\right|_e .
+```
+$`F(x_e, 0)`$ cancels with $`k_sx_e`$:
+```math
+m_s\ddot{\bar{x}} + (c_s + c_f)\dot{\bar{x}} + (k_s + k_f)\bar{x} = 0,\qquad c_T = c_s + c_f,\ k_T = k_s + k_f,
+```
+```math
+\lambda_{1,2} = -\frac{c_T}{2m_s} \pm \sqrt{\left(\frac{c_T}{2m_s}\right)^2 - \frac{k_T}{m_s}} .
+```
 
 | Case | Roots | Behaviour |
 | --- | --- | --- |
-| $k_T > 0$, $c_T > 0$ | $\mathrm{Re}\,\lambda < 0$ | asymptotically stable (decaying oscillation) |
-| $k_T > 0$, $c_T = 0$ | $\lambda = \pm i\omega$ | linearised marginally stable: Lyapunov gives no conclusion |
-| $k_T < 0$ (any $c_T$) | one real root $> 0$ (the square root exceeds $\lvert c_T\rvert/2m_s$) | **divergence (static instability)**: the system moves away monotonically, without oscillating |
-| $k_T > 0$, $c_T < 0$ | $\mathrm{Re}\,\lambda = -c_T/2m_s > 0$ | **dynamic instability**: oscillation with growing amplitude $e^{\alpha t}$, $\alpha > 0$ (if $c_T^2 > 4m_sk_T$ the roots are real and positive: growth without oscillation) |
+| $`k_T > 0`$, $`c_T > 0`$ | $`\mathrm{Re}\,\lambda < 0`$ | asymptotically stable (decaying oscillation) |
+| $`k_T > 0`$, $`c_T = 0`$ | $`\lambda = \pm i\omega`$ | linearised marginally stable: Lyapunov gives no conclusion |
+| $`k_T < 0`$ (any $`c_T`$) | one real root $`> 0`$ (the square root exceeds $`\lvert c_T\rvert/2m_s`$) | **divergence (static instability)**: the system moves away monotonically, without oscillating |
+| $`k_T > 0`$, $`c_T < 0`$ | $`\mathrm{Re}\,\lambda = -c_T/2m_s > 0`$ | **dynamic instability**: oscillation with growing amplitude $`e^{\alpha t}`$, $`\alpha > 0`$ (if $`c_T^2 > 4m_sk_T`$ the roots are real and positive: growth without oscillation) |
 
-Sketch the two time histories: exponential departure for divergence, growing oscillation for dynamic instability. Example of divergence: the inverted pendulum, gravitational stiffness $k_g < 0$ (L01) larger than the spring stiffness.
+Sketch the two time histories: exponential departure for divergence, growing oscillation for dynamic instability. Example of divergence: the inverted pendulum, gravitational stiffness $`k_g < 0`$ (L01) larger than the spring stiffness.
 
-**Worked example: friction-induced vibration.** A mass $m$ on a spring $k$ and damper $c$ rests on a belt moving at speed $V$, pressed by a load $P$ ($N = P$). Dry friction drags the mass: $T = f_d(V_s)P$ with sliding speed $V_s = V - \dot{x}$. At low sliding speed the friction coefficient **decreases** with speed: $f_d = f_{d0} - \alpha V_s$, $\alpha > 0$. Then
-$$m\ddot{x} + c\dot{x} + kx = \left(f_{d0} - \alpha(V - \dot{x})\right)P\ \Rightarrow\ \boxed{m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P}$$
-The right-hand side is constant: it only shifts the equilibrium ($x_e = (f_{d0} - \alpha V)P/k$). The falling characteristic gives a **negative field damping** $c_f = -\alpha P$: if $\alpha P > c$, $c_T < 0$ and the equilibrium is dynamically unstable. The oscillation grows until nonlinearity (stick–slip) limits it. Examples: violin bow on a string, brake squeal, chatter in machining.
+**Worked example: friction-induced vibration.** A mass $`m`$ on a spring $`k`$ and damper $`c`$ rests on a belt moving at speed $`V`$, pressed by a load $`P`$ ($`N = P`$). Dry friction drags the mass: $`T = f_d(V_s)P`$ with sliding speed $`V_s = V - \dot{x}`$. At low sliding speed the friction coefficient **decreases** with speed: $`f_d = f_{d0} - \alpha V_s`$, $`\alpha > 0`$. Then
+```math
+m\ddot{x} + c\dot{x} + kx = \left(f_{d0} - \alpha(V - \dot{x})\right)P\ \Rightarrow\ \boxed{m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P}
+```
+The right-hand side is constant: it only shifts the equilibrium ($`x_e = (f_{d0} - \alpha V)P/k`$). The falling characteristic gives a **negative field damping** $`c_f = -\alpha P`$: if $`\alpha P > c`$, $`c_T < 0`$ and the equilibrium is dynamically unstable. The oscillation grows until nonlinearity (stick–slip) limits it. Examples: violin bow on a string, brake squeal, chatter in machining.
 
 ## 13.4 Two dof: model and linearisation (pp. 201–204)
 
-> **In class (p. 201):** a mass $m$ in the plane, springs $k_x$, $k_y$ and dampers $c_x$, $c_y$, field forces $F_x(x, y, \dot{x}, \dot{y})$, $F_y(x, y, \dot{x}, \dot{y})$:
-$$\begin{cases}m\ddot{x} + c_x\dot{x} + k_xx = F_x(x, y, \dot{x}, \dot{y})\\ m\ddot{y} + c_y\dot{y} + k_yy = F_y(x, y, \dot{x}, \dot{y})\end{cases}\qquad \underline{z} = \begin{Bmatrix}x\\ y\end{Bmatrix},$$
-$$\begin{bmatrix}m & 0\\ 0 & m\end{bmatrix}\ddot{\underline{z}} + \begin{bmatrix}c_x & 0\\ 0 & c_y\end{bmatrix}\dot{\underline{z}} + \begin{bmatrix}k_x & 0\\ 0 & k_y\end{bmatrix}\underline{z} = \underline{F}(\underline{z}, \dot{\underline{z}})\quad(\text{nonlinear part on the right}).$$
-Without forces $x$ and $y$ are **decoupled**, with natural frequencies $\omega_x = \sqrt{k_x/m}$, $\omega_y = \sqrt{k_y/m}$.
+> **In class (p. 201):** a mass $`m`$ in the plane, springs $`k_x`$, $`k_y`$ and dampers $`c_x`$, $`c_y`$, field forces $`F_x(x, y, \dot{x}, \dot{y})`$, $`F_y(x, y, \dot{x}, \dot{y})`$:
+> ```math
+> \begin{cases}m\ddot{x} + c_x\dot{x} + k_xx = F_x(x, y, \dot{x}, \dot{y})\\ m\ddot{y} + c_y\dot{y} + k_yy = F_y(x, y, \dot{x}, \dot{y})\end{cases}\qquad \underline{z} = \begin{Bmatrix}x\\ y\end{Bmatrix},
+> ```
+> ```math
+> \begin{bmatrix}m & 0\\ 0 & m\end{bmatrix}\ddot{\underline{z}} + \begin{bmatrix}c_x & 0\\ 0 & c_y\end{bmatrix}\dot{\underline{z}} + \begin{bmatrix}k_x & 0\\ 0 & k_y\end{bmatrix}\underline{z} = \underline{F}(\underline{z}, \dot{\underline{z}})\quad(\text{nonlinear part on the right}).
+> ```
+> Without forces $`x`$ and $`y`$ are **decoupled**, with natural frequencies $`\omega_x = \sqrt{k_x/m}`$, $`\omega_y = \sqrt{k_y/m}`$.
 
-**Equilibrium (p. 202).** $\dot{\underline{z}}_e = \ddot{\underline{z}}_e = \underline{0}$ → $[k_s]\underline{z}_e = \underline{F}(\underline{z}_e, \underline{0})$. Nonlinear: solved numerically by defining the residual $\underline{\varepsilon} = [k_s]\underline{z}_e - \underline{F}(\underline{z}_e, \underline{0})$ and minimising it ("the goal is to minimise the error", e.g. Newton–Raphson).
+**Equilibrium (p. 202).** $`\dot{\underline{z}}_e = \ddot{\underline{z}}_e = \underline{0}`$ → $`[k_s]\underline{z}_e = \underline{F}(\underline{z}_e, \underline{0})`$. Nonlinear: solved numerically by defining the residual $`\underline{\varepsilon} = [k_s]\underline{z}_e - \underline{F}(\underline{z}_e, \underline{0})`$ and minimising it ("the goal is to minimise the error", e.g. Newton–Raphson).
 
 **Linearisation (pp. 202–203).**
-$$\underline{F}(\underline{z}, \dot{\underline{z}}) \simeq \underline{F}(\underline{z}_e, \underline{0}) + \left.\frac{\partial\underline{F}}{\partial\underline{z}}\right|_e(\underline{z} - \underline{z}_e) + \left.\frac{\partial\underline{F}}{\partial\dot{\underline{z}}}\right|_e(\dot{\underline{z}} - \underline{0}),\qquad \frac{\partial\underline{F}}{\partial\underline{z}} = \begin{bmatrix}\partial F_x/\partial x & \partial F_x/\partial y\\ \partial F_y/\partial x & \partial F_y/\partial y\end{bmatrix},$$
-$$[k_F] = -\left.\frac{\partial\underline{F}}{\partial\underline{z}}\right|_e,\qquad [c_F] = -\left.\frac{\partial\underline{F}}{\partial\dot{\underline{z}}}\right|_e .$$
-With $\bar{\underline{z}} = \underline{z} - \underline{z}_e$ ($\dot{\bar{\underline{z}}} = \dot{\underline{z}}$, $\ddot{\bar{\underline{z}}} = \ddot{\underline{z}}$), the terms $[k_s]\underline{z}_e$ and $\underline{F}(\underline{z}_e, \underline{0})$ cancel ("same"):
-$$[m]\ddot{\bar{\underline{z}}} + [c_T]\dot{\bar{\underline{z}}} + [k_T]\bar{\underline{z}} = \underline{0},\qquad [c_T] = [c_s] + [c_F],\quad [k_T] = [k_s] + [k_F] = \begin{bmatrix}k_x + k_{xx} & k_{xy}\\ k_{yx} & k_y + k_{yy}\end{bmatrix}.$$
-The field **couples** $x$ and $y$, and $[k_F]$, $[c_F]$ are in general **not symmetric**.
+```math
+\underline{F}(\underline{z}, \dot{\underline{z}}) \simeq \underline{F}(\underline{z}_e, \underline{0}) + \left.\frac{\partial\underline{F}}{\partial\underline{z}}\right|_e(\underline{z} - \underline{z}_e) + \left.\frac{\partial\underline{F}}{\partial\dot{\underline{z}}}\right|_e(\dot{\underline{z}} - \underline{0}),\qquad \frac{\partial\underline{F}}{\partial\underline{z}} = \begin{bmatrix}\partial F_x/\partial x & \partial F_x/\partial y\\ \partial F_y/\partial x & \partial F_y/\partial y\end{bmatrix},
+```
+```math
+[k_F] = -\left.\frac{\partial\underline{F}}{\partial\underline{z}}\right|_e,\qquad [c_F] = -\left.\frac{\partial\underline{F}}{\partial\dot{\underline{z}}}\right|_e .
+```
+With $`\bar{\underline{z}} = \underline{z} - \underline{z}_e`$ ($`\dot{\bar{\underline{z}}} = \dot{\underline{z}}`$, $`\ddot{\bar{\underline{z}}} = \ddot{\underline{z}}`$), the terms $`[k_s]\underline{z}_e`$ and $`\underline{F}(\underline{z}_e, \underline{0})`$ cancel ("same"):
+```math
+[m]\ddot{\bar{\underline{z}}} + [c_T]\dot{\bar{\underline{z}}} + [k_T]\bar{\underline{z}} = \underline{0},\qquad [c_T] = [c_s] + [c_F],\quad [k_T] = [k_s] + [k_F] = \begin{bmatrix}k_x + k_{xx} & k_{xy}\\ k_{yx} & k_y + k_{yy}\end{bmatrix}.
+```
+The field **couples** $`x`$ and $`y`$, and $`[k_F]`$, $`[c_F]`$ are in general **not symmetric**.
 
-**Solution:** $\bar{\underline{z}} = \bar{\underline{z}}_0e^{\lambda t}$ → $\left(\lambda^2[m] + \lambda[c_T] + [k_T]\right)\bar{\underline{z}}_0 = \underline{0}$, non-trivial solution only if
-$$\det\left(\lambda^2[m] + \lambda[c_T] + [k_T]\right) = 0$$
-(degree $2n = 4$ in $\lambda$; in general: eigenvalues of the state matrix).
+**Solution:** $`\bar{\underline{z}} = \bar{\underline{z}}_0e^{\lambda t}`$ → $`\left(\lambda^2[m] + \lambda[c_T] + [k_T]\right)\bar{\underline{z}}_0 = \underline{0}`$, non-trivial solution only if
+```math
+\det\left(\lambda^2[m] + \lambda[c_T] + [k_T]\right) = 0
+```
+(degree $`2n = 4`$ in $`\lambda`$; in general: eigenvalues of the state matrix).
 
-**Positional field, no damping (pp. 201, 203–204).** The class studies $[c_T] = [0]$: $[c_s] = [0]$ and $[c_F] = [0]$, i.e. $\underline{F} = \underline{F}(x, y)$. Then $\det\left(\lambda^2[I] + [m]^{-1}[k_T]\right) = 0$ with $[m]^{-1} = \mathrm{diag}(1/m, 1/m)$ and $[\tilde{K}] = [m]^{-1}[k_T]$:
-$$\det\begin{bmatrix}\lambda^2 + \tilde{K}_{xx} & \tilde{K}_{xy}\\ \tilde{K}_{yx} & \lambda^2 + \tilde{K}_{yy}\end{bmatrix} = 0\ \Rightarrow\ \lambda^4 + (\tilde{K}_{xx} + \tilde{K}_{yy})\lambda^2 + \tilde{K}_{xx}\tilde{K}_{yy} - \tilde{K}_{xy}\tilde{K}_{yx} = 0,$$
-a biquadratic in $\lambda^2$:
-$$\lambda^2_{1,2} = -\frac{\tilde{K}_{xx} + \tilde{K}_{yy}}{2} \pm \sqrt{\left(\frac{\tilde{K}_{xx} + \tilde{K}_{yy}}{2}\right)^2 - \left(\tilde{K}_{xx}\tilde{K}_{yy} - \tilde{K}_{xy}\tilde{K}_{yx}\right)}\quad(\text{1st version}),$$
-$$\lambda^2_{1,2} = -\frac{\tilde{K}_{xx} + \tilde{K}_{yy}}{2} \pm \sqrt{\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 + \tilde{K}_{xy}\tilde{K}_{yx}}\quad(\text{2nd version, "resolve the calculation"}).$$
-Here $\tilde{K}_{xx} = (k_x + k_{xx})/m$, etc. The 4 roots always come in pairs $\pm\lambda$: if one root is $\lambda$, $-\lambda$ is also a root.
+**Positional field, no damping (pp. 201, 203–204).** The class studies $`[c_T] = [0]`$: $`[c_s] = [0]`$ and $`[c_F] = [0]`$, i.e. $`\underline{F} = \underline{F}(x, y)`$. Then $`\det\left(\lambda^2[I] + [m]^{-1}[k_T]\right) = 0`$ with $`[m]^{-1} = \mathrm{diag}(1/m, 1/m)`$ and $`[\tilde{K}] = [m]^{-1}[k_T]`$:
+```math
+\det\begin{bmatrix}\lambda^2 + \tilde{K}_{xx} & \tilde{K}_{xy}\\ \tilde{K}_{yx} & \lambda^2 + \tilde{K}_{yy}\end{bmatrix} = 0\ \Rightarrow\ \lambda^4 + (\tilde{K}_{xx} + \tilde{K}_{yy})\lambda^2 + \tilde{K}_{xx}\tilde{K}_{yy} - \tilde{K}_{xy}\tilde{K}_{yx} = 0,
+```
+a biquadratic in $`\lambda^2`$:
+```math
+\lambda^2_{1,2} = -\frac{\tilde{K}_{xx} + \tilde{K}_{yy}}{2} \pm \sqrt{\left(\frac{\tilde{K}_{xx} + \tilde{K}_{yy}}{2}\right)^2 - \left(\tilde{K}_{xx}\tilde{K}_{yy} - \tilde{K}_{xy}\tilde{K}_{yx}\right)}\quad(\text{1st version}),
+```
+```math
+\lambda^2_{1,2} = -\frac{\tilde{K}_{xx} + \tilde{K}_{yy}}{2} \pm \sqrt{\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 + \tilde{K}_{xy}\tilde{K}_{yx}}\quad(\text{2nd version, "resolve the calculation"}).
+```
+Here $`\tilde{K}_{xx} = (k_x + k_{xx})/m`$, etc. The 4 roots always come in pairs $`\pm\lambda`$: if one root is $`\lambda`$, $`-\lambda`$ is also a root.
 
 ## 13.5 Conservative force fields (pp. 205–206)
 
-A field is **conservative** if its work from $A$ to $B$ does not depend on the path:
-$$W_{AB} = \int_A^B(F_x\,dx + F_y\,dy) = -(V_B - V_A),$$
-$$dW = F_xdx + F_ydy = -dV(x, y) = -\frac{\partial V}{\partial x}dx - \frac{\partial V}{\partial y}dy,$$
-so $F_x = -\partial V/\partial x$, $F_y = -\partial V/\partial y$ (the field is the gradient of a potential). **Schwarz's theorem** (mixed derivatives commute):
-$$\frac{\partial F_y}{\partial x} = -\frac{\partial^2V}{\partial x\,\partial y} = -\frac{\partial^2V}{\partial y\,\partial x} = \frac{\partial F_x}{\partial y}\quad\Rightarrow\quad\frac{\partial\underline{F}}{\partial\underline{z}}\ \text{is symmetric} \Rightarrow [k_F] = [k_F]^T,\ \tilde{K}_{xy} = \tilde{K}_{yx} .$$
-Test in practice: compute $\partial F_x/\partial y$ and $\partial F_y/\partial x$; if they differ, the field is non-conservative.
+A field is **conservative** if its work from $`A`$ to $`B`$ does not depend on the path:
+```math
+W_{AB} = \int_A^B(F_x\,dx + F_y\,dy) = -(V_B - V_A),
+```
+```math
+dW = F_xdx + F_ydy = -dV(x, y) = -\frac{\partial V}{\partial x}dx - \frac{\partial V}{\partial y}dy,
+```
+so $`F_x = -\partial V/\partial x`$, $`F_y = -\partial V/\partial y`$ (the field is the gradient of a potential). **Schwarz's theorem** (mixed derivatives commute):
+```math
+\frac{\partial F_y}{\partial x} = -\frac{\partial^2V}{\partial x\,\partial y} = -\frac{\partial^2V}{\partial y\,\partial x} = \frac{\partial F_x}{\partial y}\quad\Rightarrow\quad\frac{\partial\underline{F}}{\partial\underline{z}}\ \text{is symmetric} \Rightarrow [k_F] = [k_F]^T,\ \tilde{K}_{xy} = \tilde{K}_{yx} .
+```
+Test in practice: compute $`\partial F_x/\partial y`$ and $`\partial F_y/\partial x`$; if they differ, the field is non-conservative.
 
 ## 13.6 The cases (pp. 206–209)
 
-**Case 1: conservative field ($\tilde{K}_{xy} = \tilde{K}_{yx}$).** Under the root: $\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 + \tilde{K}_{xy}^2 \geq 0$, so $\lambda^2_{1,2}$ are **real**.
+**Case 1: conservative field ($`\tilde{K}_{xy} = \tilde{K}_{yx}`$).** Under the root: $`\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 + \tilde{K}_{xy}^2 \geq 0`$, so $`\lambda^2_{1,2}`$ are **real**.
 
-- **1a: $[k_T]$ positive definite** ($\det > 0$, trace $> 0$). Both $\lambda^2 < 0$: $\lambda^2_1 = -\omega_1^2$, $\lambda^2_2 = -\omega_2^2$ ("squared values"):
-$$\lambda_{1,2} = \pm\sqrt{-\omega_1^2} = \pm i\omega_1,\qquad \lambda_{3,4} = \pm i\omega_2\quad(\text{four eigenvalues}).$$
-Purely imaginary: "the system is simply stable" (stable, not asymptotically).
+- **1a: $`[k_T]`$ positive definite** ($`\det > 0`$, trace $`> 0`$). Both $`\lambda^2 < 0`$: $`\lambda^2_1 = -\omega_1^2`$, $`\lambda^2_2 = -\omega_2^2`$ ("squared values"):
+  ```math
+  \lambda_{1,2} = \pm\sqrt{-\omega_1^2} = \pm i\omega_1,\qquad \lambda_{3,4} = \pm i\omega_2\quad(\text{four eigenvalues}).
+  ```
+  Purely imaginary: "the system is simply stable" (stable, not asymptotically).
 
-> **In class (p. 207):** the force field couples the system: $\omega_1$, $\omega_2 \neq \omega_x$, $\omega_y$ (those computed without forces).
+> **In class (p. 207):** the force field couples the system: $`\omega_1`$, $`\omega_2 \neq \omega_x`$, $`\omega_y`$ (those computed without forces).
 
-  Lyapunov alone gives no conclusion here (linearised only marginally stable). **Dirichlet's theorem** closes the case: in a conservative system, an equilibrium where the potential energy has a **minimum** is stable. Here $V = \frac12\bar{\underline{z}}^T[k_T]\bar{\underline{z}}$ with $[k_T]$ positive definite is a minimum, so the equilibrium is stable also for the nonlinear system.
+  Lyapunov alone gives no conclusion here (linearised only marginally stable). **Dirichlet's theorem** closes the case: in a conservative system, an equilibrium where the potential energy has a **minimum** is stable. Here $`V = \frac12\bar{\underline{z}}^T[k_T]\bar{\underline{z}}`$ with $`[k_T]`$ positive definite is a minimum, so the equilibrium is stable also for the nonlinear system.
 
-- **1b: $[k_T]$ not positive definite.** One $\lambda^2 = -a_1 < 0$ and one $\lambda^2 = a_2 > 0$:
-$$\lambda_{1,2} = \pm i\sqrt{a_1},\qquad \lambda_{3,4} = \pm\sqrt{a_2}\ \Rightarrow\ \text{one real positive root: unstable, divergence}.$$
+- **1b: $`[k_T]`$ not positive definite.** One $`\lambda^2 = -a_1 < 0`$ and one $`\lambda^2 = a_2 > 0`$:
+  ```math
+  \lambda_{1,2} = \pm i\sqrt{a_1},\qquad \lambda_{3,4} = \pm\sqrt{a_2}\ \Rightarrow\ \text{one real positive root: unstable, divergence}.
+  ```
 
-**Case 2: non-conservative field ($\tilde{K}_{xy} \neq \tilde{K}_{yx}$) (pp. 207–209).** If
-$$\tilde{K}_{xy}\tilde{K}_{yx} < 0\qquad\text{and}\qquad\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 < \lvert\tilde{K}_{xy}\tilde{K}_{yx}\rvert,$$
-i.e. the cross terms have **opposite signs** and their product is larger than the square of half the difference of the diagonal terms, the square root is imaginary and $\lambda^2$ is **complex**:
-$$\lambda^2_{1,2} = Me^{\pm i\psi}\ \Rightarrow\ \lambda_{1,2} = \pm\sqrt{M}e^{i\psi/2},\quad \lambda_{3,4} = \pm\sqrt{M}e^{-i\psi/2}\ \Rightarrow\ \lambda_{1,2,3,4} = \pm a \pm i\omega .$$
+**Case 2: non-conservative field ($`\tilde{K}_{xy} \neq \tilde{K}_{yx}`$) (pp. 207–209).** If
+```math
+\tilde{K}_{xy}\tilde{K}_{yx} < 0\qquad\text{and}\qquad\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 < \lvert\tilde{K}_{xy}\tilde{K}_{yx}\rvert,
+```
+i.e. the cross terms have **opposite signs** and their product is larger than the square of half the difference of the diagonal terms, the square root is imaginary and $`\lambda^2`$ is **complex**:
+```math
+\lambda^2_{1,2} = Me^{\pm i\psi}\ \Rightarrow\ \lambda_{1,2} = \pm\sqrt{M}e^{i\psi/2},\quad \lambda_{3,4} = \pm\sqrt{M}e^{-i\psi/2}\ \Rightarrow\ \lambda_{1,2,3,4} = \pm a \pm i\omega .
+```
 
-> **In class (p. 208):** the four roots in the complex plane sit at the corners of a rectangle symmetric about both axes, at angles $\pm\psi/2$ from the real axis: **two roots have positive real part**. In the $x$–$y$ plane the mass runs on a growing spiral (orbit). Time history (p. 209): oscillation with exponentially growing amplitude. This instability is **flutter**.
+> **In class (p. 208):** the four roots in the complex plane sit at the corners of a rectangle symmetric about both axes, at angles $`\pm\psi/2`$ from the real axis: **two roots have positive real part**. In the $`x`$–$`y`$ plane the mass runs on a growing spiral (orbit). Time history (p. 209): oscillation with exponentially growing amplitude. This instability is **flutter**.
 
-Since the roots come in pairs $\pm\lambda$, any complex $\lambda^2$ gives a root with $\mathrm{Re} > 0$: without damping, a non-conservative field satisfying the two conditions always makes the system unstable.
+Since the roots come in pairs $`\pm\lambda`$, any complex $`\lambda^2`$ gives a root with $`\mathrm{Re} > 0`$: without damping, a non-conservative field satisfying the two conditions always makes the system unstable.
 
 ## 13.7 Physics of flutter
 
-Flutter is **not** negative damping: $[c_F] = 0$ here. The two complex modes are elliptical orbits of the mass travelled in opposite directions. A non-conservative field does **non-zero work on a closed path**, with a sign that depends on the direction of travel: along one direction the field removes energy (decaying mode), along the other it injects energy (growing mode). The name comes from aircraft wings (bending–torsion coupling through aerodynamic forces).
+Flutter is **not** negative damping: $`[c_F] = 0`$ here. The two complex modes are elliptical orbits of the mass travelled in opposite directions. A non-conservative field does **non-zero work on a closed path**, with a sign that depends on the direction of travel: along one direction the field removes energy (decaying mode), along the other it injects energy (growing mode). The name comes from aircraft wings (bending–torsion coupling through aerodynamic forces).
 
 Adding structural damping moves the roots to the left: flutter then appears only above a threshold of the field intensity (a critical speed for wings, wheelsets, bridges).
 
 ## Extras for a top-grade answer
 
-- **Summary of the three instabilities:** divergence = negative stiffness, one real positive root (inverted pendulum, oversteering car in L14); dynamic instability = negative damping, complex roots with $\mathrm{Re} > 0$ (friction, galloping of cables); flutter = non-symmetric stiffness, two complex modes merging, one going unstable (wings, railway wheelset in L14).
-- **Root locus:** plotting the roots against the field intensity, flutter appears when two imaginary pairs $\pm i\omega_1$, $\pm i\omega_2$ meet (frequency coalescence) and split off the imaginary axis; divergence appears when a pair meets at the origin and one root goes along the positive real axis.
-- **Can a conservative field give flutter?** No: symmetric $[k_T]$ → real $\lambda^2$. It can only give divergence (1b).
+- **Summary of the three instabilities:** divergence = negative stiffness, one real positive root (inverted pendulum, oversteering car in L14); dynamic instability = negative damping, complex roots with $`\mathrm{Re} > 0`$ (friction, galloping of cables); flutter = non-symmetric stiffness, two complex modes merging, one going unstable (wings, railway wheelset in L14).
+- **Root locus:** plotting the roots against the field intensity, flutter appears when two imaginary pairs $`\pm i\omega_1`$, $`\pm i\omega_2`$ meet (frequency coalescence) and split off the imaginary axis; divergence appears when a pair meets at the origin and one root goes along the positive real axis.
+- **Can a conservative field give flutter?** No: symmetric $`[k_T]`$ → real $`\lambda^2`$. It can only give divergence (1b).
 - **Why can't Lyapunov conclude in case 1a?** The linearised system neither decays nor grows; the small nonlinear terms decide whether the amplitude slowly grows or decays.
 
 ## On your blackboard (L13)
 
-- [ ] Definition of force field; $k_f = -\partial F/\partial x$, $c_f = -\partial F/\partial\dot{x}$ (and the matrix versions)
+- [ ] Definition of force field; $`k_f = -\partial F/\partial x`$, $`c_f = -\partial F/\partial\dot{x}`$ (and the matrix versions)
 - [ ] Lyapunov definitions and the linearisation table with the inconclusive case
 - [ ] The 1-dof cases with time histories (divergence vs dynamic instability)
-- [ ] Friction example: $f_d = f_{d0} - \alpha V_s$ → $m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P$
-- [ ] 2-dof model, equilibrium residual, linearisation, $[k_T]$, $\det(\lambda^2[m] + \lambda[c_T] + [k_T]) = 0$
+- [ ] Friction example: $`f_d = f_{d0} - \alpha V_s`$ → $`m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P`$
+- [ ] 2-dof model, equilibrium residual, linearisation, $`[k_T]`$, $`\det(\lambda^2[m] + \lambda[c_T] + [k_T]) = 0`$
 - [ ] Biquadratic equation (2nd version of the root)
-- [ ] Conservative field: potential, Schwarz, symmetric $[k_F]$
-- [ ] Cases 1a (Dirichlet), 1b (divergence), 2 (flutter conditions, $\lambda^2 = Me^{\pm i\psi}$, root plot, spiral orbit)
+- [ ] Conservative field: potential, Schwarz, symmetric $`[k_F]`$
+- [ ] Cases 1a (Dirichlet), 1b (divergence), 2 (flutter conditions, $`\lambda^2 = Me^{\pm i\psi}`$, root plot, spiral orbit)
 
 ## Likely oral questions (L13)
 
@@ -146,4 +188,4 @@ Adding structural damping moves the roots to the left: flutter then appears only
 6. **What is flutter? Derive the conditions for a 2-dof system. Where does the energy come from?**
 7. **Why is Lyapunov inconclusive when the linearised system is only marginally stable?**
 
-> **Exam:** "undamped system, conservative field, $[k_T]$ positive definite: asymptotically stable?" (no, only stable: nothing dissipates); "is flutter negative damping?" (no: non-symmetric stiffness, energy exchange along closed orbits); "how does structural damping change flutter?" (it gives a threshold: flutter only above a critical field intensity).
+> **Exam:** "undamped system, conservative field, $`[k_T]`$ positive definite: asymptotically stable?" (no, only stable: nothing dissipates); "is flutter negative damping?" (no: non-symmetric stiffness, energy exchange along closed orbits); "how does structural damping change flutter?" (it gives a threshold: flutter only above a critical field intensity).

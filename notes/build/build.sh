@@ -19,6 +19,10 @@ for f in "$NOTES"/L[0-9][0-9]_*.md; do
   cat "$f" >> "$HERE/combined.md"
 done
 
+# The chapters use GitHub's math syntax ($`...`$ and ```math blocks) so that they display
+# correctly on GitHub; pandoc reads $...$ and $$...$$, so convert back before typesetting.
+python3 "$HERE/gfm_math.py" to-pandoc "$HERE/combined.md" "$HERE/combined.md"
+
 pandoc "$HERE/combined.md" -f markdown+tex_math_dollars+task_lists -t html5 --katex -s \
   --css style.css -H "$HERE/header.html" --toc --toc-depth=2 \
   --metadata title="Dynamics of Mechanical Systems — Complete Notes" \
