@@ -6,11 +6,12 @@
 
 ## 8.1 Assumptions (p. 136)
 
-1. Linear constitutive law;
-2. homogeneous material and constant section;
-3. forces (moments) only at the boundaries;
-4. no dissipation;
-5. **section with polar symmetry** (every line through the centre is a symmetry axis): no warping, each section rotates rigidly about the axis.
+1. Small displacements;
+2. linear constitutive law;
+3. homogeneous material and constant section;
+4. forces (moments) only at the boundaries;
+5. no dissipation;
+6. **section with polar symmetry** (every line through the centre is a symmetry axis): no warping, each section rotates rigidly about the axis, described by the single function $`\vartheta(x,t)`$. Because of the polar symmetry the orientation of the $`y`$, $`z`$ axes in the section is arbitrary.
 
 ## 8.2 Kinematics, strains and stresses (pp. 136–139)
 

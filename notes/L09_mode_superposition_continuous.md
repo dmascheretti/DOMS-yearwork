@@ -102,7 +102,7 @@ D = \frac12\dot{\underline{q}}^T[\bar{c}]\dot{\underline{q}},\qquad \bar{c}_{jj}
 ```math
 \delta W = \delta v(\bar{x})\,F(t) = \delta\underline{q}^T\underline{\Phi}(\bar{x})\,F(t)\quad\Rightarrow\quad\underline{f}(t) = \underline{\Phi}(\bar{x})\,F(t),\qquad f_k = \varphi_k(\bar{x})F .
 ```
-The modal force is the mode shape at the load point times the force. If $`\bar{x}`$ is a **node** of mode $`k`$, that mode is not excited.
+The modal force is the mode shape at the load point times the force. If $`\bar{x}`$ is a **node** of mode $`k`$, that mode is not excited: $`f_k \equiv 0`$, so $`q_k`$ has no forced response (it can only appear in the initial transient, if the initial conditions contain it, as in L03).
 
 > **In class (p. 153):** example $`\bar{x} = L/2`$: $`\varphi_k(L/2) = \sin(k\pi/2)`$ is zero for **even** $`k`$, so $`\underline{f} = \{\varphi_1F, 0, \varphi_3F, 0, \dots\}^T`$: a force at mid-span excites only the odd (symmetric) modes.
 
