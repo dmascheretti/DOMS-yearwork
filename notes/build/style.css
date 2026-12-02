@@ -1,0 +1,21 @@
+@page { size: A4; margin: 16mm 15mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt; line-height: 1.45; color: #111; max-width: none; margin: 0; }
+header#title-block-header h1 { font-size: 22pt; text-align: center; margin-top: 30%; }
+nav#TOC { page-break-after: always; }
+nav#TOC::before { content: "Contents"; display: block; font-size: 16pt; font-weight: bold; margin: 1em 0 .5em; }
+nav#TOC ul { list-style: none; padding-left: 1em; }
+nav#TOC > ul > li { margin-top: .3em; font-weight: bold; }
+nav#TOC > ul > li li { font-weight: normal; }
+h1 { font-size: 18pt; color: #10305e; border-bottom: 2px solid #10305e; padding-bottom: 3px; page-break-before: always; }
+h2 { font-size: 13.5pt; color: #174a8b; margin-top: 1.4em; border-bottom: 1px solid #b8c6dd; }
+h3 { font-size: 11.5pt; color: #1d5aa8; margin-top: 1.1em; }
+table { border-collapse: collapse; width: 100%; margin: .6em 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #aab; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef6; }
+blockquote { margin: .7em 0; padding: .4em .8em; border-left: 4px solid #e0a100; background: #fff8e1; page-break-inside: avoid; }
+blockquote p { margin: .25em 0; }
+code { font-size: 9pt; }
+.katex-display { margin: .55em 0; overflow-x: auto; overflow-y: hidden; }
+.katex { font-size: 1.05em; }
+li { margin: .12em 0; }
+p, li { orphans: 3; widows: 3; }

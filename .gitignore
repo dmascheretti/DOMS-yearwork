@@ -2,3 +2,6 @@ __pycache__/
 *.npy
 *_mkr.mat
 .DS_Store
+notes/build/.cache/
+notes/build/combined.md
+notes/build/notes.html
