@@ -148,7 +148,10 @@ With $`\sigma = \beta = 0`$, $`[A^G] = [I]`$, and $`\delta W_{nc} = \delta\under
 ```
 = resultant of the reactions and their moments about the $`x`$ and $`y`$ axes through $`O`$. The moment about $`z`$ is zero: all reactions cross the axis.
 
-**Mass matrix (pp. 197–198).** With $`\sigma = \beta = 0`$: $`[\Lambda_{G\text{-}L}] = [\Lambda_{II\text{-}L}](\rho)`$, $`[A^L] = [\Lambda_{G\text{-}L}]^T`$, and $[\tilde{x}_G^L] = \begin{bmatrix}0 & 0 & 0\cr 0 & 0 & e\cr 0 & -e & 0\end{bmatrix}$:
+**Mass matrix (pp. 197–198).** With $`\sigma = \beta = 0`$: $`[\Lambda_{G\text{-}L}] = [\Lambda_{II\text{-}L}](\rho)`$, $`[A^L] = [\Lambda_{G\text{-}L}]^T`$, and
+```math
+[\tilde{x}_G^L] = \begin{bmatrix}0 & 0 & 0\\ 0 & 0 & e\\ 0 & -e & 0\end{bmatrix}:
+```
 ```math
 [E] = me\begin{bmatrix}0 & 0 & -\sin\rho\\ 0 & 0 & \cos\rho\\ \sin\rho & -\cos\rho & 0\end{bmatrix},\qquad [J_O^L] = \begin{bmatrix}0 & 0 & 0\\ 0 & me^2 & 0\\ 0 & 0 & me^2\end{bmatrix} + [J_G^L].
 ```

@@ -5,6 +5,10 @@ its backslash, `\\\\` (matrix row break) collapses, and underscores in two diffe
 formulas pair up as italics and break both. GitHub's protected syntax avoids all of this:
 inline  $`...`$  and display  ```math  fenced blocks (content passed verbatim to MathJax).
 pandoc 3.1 does not read that syntax, so the PDF build converts it back.
+Three more GitHub rules, found by checking the rendered pages:
+  - a ```math block indented inside a list item is shown as code: it is written at the margin;
+  - inside $`...`$, <, > and & are escaped twice: < and > become \\lt and \\gt;
+  - & (matrix columns) cannot be fixed that way: a warning asks for a display formula.
 
 usage:
   gfm_math.py to-gfm FILE...         rewrite FILEs in place: $...$ -> $`...`$, $$...$$ -> ```math (idempotent)
@@ -33,18 +37,9 @@ def no_lt_gt(tex):
     return command(command(tex, "<", "lt"), ">", "gt")
 
 
-def github_safe(tex):
-    """For the few inline formulas that must stay $...$ (they contain the column separator &):
-    replace backslash + punctuation, which GitHub's Markdown would eat, by equivalent named commands."""
-    for old, name in (("\\\\", "cr"), ("\\,", "thinspace"), ("\\{", "lbrace"), ("\\}", "rbrace"),
-                      ("\\!", "negthinspace"), ("\\;", "thickspace"), ("\\:", "medspace")):
-        tex = command(tex, old, name)
-    return no_lt_gt(tex)
-
-
 def inline_formula(tex):
-    if "&" in tex:                          # matrix written inline: $`...`$ would double-escape the &
-        return "$" + github_safe(tex) + "$"
+    if "&" in tex:                          # GitHub does not render & (matrix columns) in inline math
+        print("warning: inline formula with &, write it as a display formula: " + tex[:60], file=sys.stderr)
     return "$`" + no_lt_gt(tex) + "`$"
 
 

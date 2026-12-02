@@ -92,7 +92,11 @@ Masses $`m`$, $`m`$; springs $`k`$, $`2k`$, $`k`$; dampers $`c`$, $`2c`$, $`c`$;
 ```math
 [m] = \begin{bmatrix}m & 0\\ 0 & m\end{bmatrix},\quad [c] = \begin{bmatrix}3c & -2c\\ -2c & 3c\end{bmatrix},\quad [k] = \begin{bmatrix}3k & -2k\\ -2k & 3k\end{bmatrix},\quad \underline{f} = \begin{Bmatrix}F_0\\ 0\end{Bmatrix}e^{i\Omega t}.
 ```
-From L02: $`\omega_1 = \sqrt{k/m}`$, $`\omega_2 = \sqrt{5k/m}`$, $[\Phi] = \begin{bmatrix}1 & 1\cr 1 & -1\end{bmatrix}$. Note $`[c] = (c/k)[k]`$: proportional damping with $`\alpha = 0`$, $`\beta = c/k`$.
+From L02: $`\omega_1 = \sqrt{k/m}`$, $`\omega_2 = \sqrt{5k/m}`$ and
+```math
+[\Phi] = \begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}.
+```
+Note $`[c] = (c/k)[k]`$: proportional damping with $`\alpha = 0`$, $`\beta = c/k`$.
 
 **Modal matrices (p. 77):**
 ```math

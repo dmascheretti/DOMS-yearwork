@@ -170,12 +170,20 @@ Lagrange: $`m\ddot{x}_1 + 3kx_1 - 2kx_2 = 0`$, $`m\ddot{x}_2 - 2kx_1 + 3kx_2 = 0
 ```math
 \begin{bmatrix}m & 0\\ 0 & m\end{bmatrix}\ddot{\underline{x}} + \begin{bmatrix}3k & -2k\\ -2k & 3k\end{bmatrix}\underline{x} = \underline{0}.
 ```
-Characteristic equation: $\det\begin{bmatrix}-\omega^2m + 3k & -2k\cr -2k & -\omega^2m + 3k\end{bmatrix} = (3k - \omega^2m)^2 - 4k^2 = 0$, i.e. $`m^2\omega^4 - 6km\omega^2 + 5k^2 = 0`$:
+Characteristic equation:
+```math
+\det\begin{bmatrix}-\omega^2m + 3k & -2k\\ -2k & -\omega^2m + 3k\end{bmatrix} = (3k - \omega^2m)^2 - 4k^2 = 0\quad\Longleftrightarrow\quad m^2\omega^4 - 6km\omega^2 + 5k^2 = 0,
+```
+so
 ```math
 \omega^2 = \frac{3k}{m} \pm \sqrt{\frac{9k^2}{m^2} - \frac{5k^2}{m^2}} = \frac{3k}{m} \pm \frac{2k}{m}\quad\Rightarrow\quad \omega_1 = \sqrt{\frac{k}{m}},\quad \omega_2 = \sqrt{\frac{5k}{m}}.
 ```
-Mode 1: substitute $`\omega_1^2 = k/m`$: $\begin{bmatrix}2k & -2k\cr -2k & 2k\end{bmatrix}\underline{X}_0^{(1)} = \underline{0}$, the two rows are the same equation, $`X_{01}^{(1)} = X_{02}^{(1)}`$; setting the first entry to 1: $`\underline{X}_0^{(1)} = \{1,\ 1\}^T`$.
-Mode 2: $`\omega_2^2 = 5k/m`$: $\begin{bmatrix}-2k & -2k\cr -2k & -2k\end{bmatrix}\underline{X}_0^{(2)} = \underline{0}$ → $`X_{02}^{(2)} = -X_{01}^{(2)}`$: $`\underline{X}_0^{(2)} = \{1,\ -1\}^T`$.
+Substituting $`\omega_1^2 = k/m`$ (mode 1) and $`\omega_2^2 = 5k/m`$ (mode 2):
+```math
+\begin{bmatrix}2k & -2k\\ -2k & 2k\end{bmatrix}\underline{X}_0^{(1)} = \underline{0},\qquad\begin{bmatrix}-2k & -2k\\ -2k & -2k\end{bmatrix}\underline{X}_0^{(2)} = \underline{0}.
+```
+Mode 1: the two rows are the same equation, $`X_{01}^{(1)} = X_{02}^{(1)}`$; setting the first entry to 1: $`\underline{X}_0^{(1)} = \{1,\ 1\}^T`$.
+Mode 2: $`X_{02}^{(2)} = -X_{01}^{(2)}`$, so $`\underline{X}_0^{(2)} = \{1,\ -1\}^T`$.
 
 **Physical meaning of a mode (pp. 61–62).** Ratio of the absolute values = ratio of the amplitudes; relative sign = relative phase (same sign: in phase; opposite: counter-phase). Mode 1: the masses move together, the central spring is not deformed. Mode 2: they move in opposition. Undamped modes are real, so coordinates are always exactly in phase or exactly in counter-phase.
 

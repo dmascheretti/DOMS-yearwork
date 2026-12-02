@@ -66,9 +66,9 @@ The first three entries of $`\underline{\sigma}`$ are **normal** stresses and th
 ```math
 [E]^{-1} = \begin{bmatrix}\frac1E & -\frac{\nu}{E} & -\frac{\nu}{E} & 0 & 0 & 0\\ -\frac{\nu}{E} & \frac1E & -\frac{\nu}{E} & 0 & 0 & 0\\ -\frac{\nu}{E} & -\frac{\nu}{E} & \frac1E & 0 & 0 & 0\\ 0 & 0 & 0 & \frac1G & 0 & 0\\ 0 & 0 & 0 & 0 & \frac1G & 0\\ 0 & 0 & 0 & 0 & 0 & \frac1G\end{bmatrix}.
 ```
-Inverting: $`\underline{\sigma} = [E]\underline{\varepsilon}`$, $[E] = \begin{bmatrix}[E_1] & [0]\cr [0] & [G]\end{bmatrix}$, $`[G] = G[I]`$, $`G = \dfrac{E}{2(1 + \nu)}`$, and
+Inverting: $`\underline{\sigma} = [E]\underline{\varepsilon}`$, with $`[G] = G[I]`$, $`G = \dfrac{E}{2(1 + \nu)}`$, and
 ```math
-[E_1] = \frac{E}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix}1 - \nu & \nu & \nu\\ \nu & 1 - \nu & \nu\\ \nu & \nu & 1 - \nu\end{bmatrix}.
+[E] = \begin{bmatrix}[E_1] & [0]\\ [0] & [G]\end{bmatrix},\qquad [E_1] = \frac{E}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix}1 - \nu & \nu & \nu\\ \nu & 1 - \nu & \nu\\ \nu & \nu & 1 - \nu\end{bmatrix}.
 ```
 So $`V_k = \frac12\int\underline{\varepsilon}^T[E]\underline{\varepsilon}\,dVol`$. "We need the relation between $`\underline{\varepsilon}`$ and $`\underline{x}_k`$!"
 
