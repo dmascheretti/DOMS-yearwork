@@ -15,7 +15,10 @@ The four assumptions of L06 (linear constitutive law, homogeneous material and c
 5. **Slender beam**, $`h/L \ll 1`$ (in practice $`h/L \lesssim 1/10`$): **Euler–Bernoulli theory**:
    - **shear strain negligible** (deformation due to $`T`$ ≪ deformation due to $`M`$);
    - **rotatory inertia negligible** (no inertia torque on the element).
-6. **Plane bending, decoupled**: the section has two axes of symmetry, so bending in the two planes and torsion are decoupled.
+6. **Plane bending, decoupled**: the section has two axes of symmetry, so bending in the two planes and torsion are decoupled. (A weaker condition is enough for the two bending planes, $`y`$ and $`z`$ along the principal axes of the section, but the course takes the doubly symmetric section for simplicity.) Then only the motion in one plane is studied and the other bending displacement is zero.
+7. **No static axial force**: a preload changes the bending stiffness (Cheli–Diana §3.3.1; see the Extras below), not treated in the course.
+
+Only **stationary** solutions are studied: propagative bending solutions are harder (4th-order equation, dispersion, see Extras) and, as for axial vibration, less relevant in engineering practice.
 
 For thick beams ($`h/L \sim 1/10`$ or more) one uses Timoshenko theory (shear and rotatory inertia included).
 
@@ -125,6 +128,8 @@ The number of boundary conditions equals the order of the space derivative: **4*
 | Free | $`M = 0`$ → $`EI\,v'' = 0`$; $`T = 0`$ → $`EI\,v''' = 0`$ | two **natural** (equilibrium) |
 | Pinned (hinge) | $`v = 0`$; $`M = 0`$ → $`v'' = 0`$ | one geometric, one natural |
 
+Whether a clamp or pin also blocks the **axial** displacement does not matter here: axial motion is decoupled from bending (lecture notes §4.1). Other end conditions (end mass, end spring, …) are in Cheli–Diana and are treated the same way, writing the equilibrium of the end element including the extra force.
+
 **Derivation of the free-end conditions (pp. 125–126).** Take the end element $`[0, dx]`$ of a beam free at $`x = 0`$: no force on its left face, $`T(dx)`$ and $`M(dx)`$ on its right face, inertia $`-m\,dx\,\ddot{v}`$ at its centre.
 ```math
 \text{vertical: } -m\,dx\,\ddot{v} - T(0 + dx) = 0\ \Rightarrow\ -m\,dx\,\ddot{v} - T(0) - \frac{\partial T}{\partial x}dx = 0,
@@ -158,7 +163,11 @@ v_k(x,t) = B_k\sin\frac{k\pi x}{L}\cos(\omega_kt + \varphi_k),\qquad v(x,t) = \s
 
 > **In class (p. 129):** $`\omega_1 = \frac{\pi^2}{L^2}\sqrt{\frac{EI}{m}}`$, $`\omega_2 = 4\omega_1`$, $`\omega_3 = 9\omega_1`$, $`\omega_4 = 16\omega_1`$. **For bending $`\omega_k \propto k^2`$ → $`\omega_2 = 4\omega_1`$; for axial $`\omega_k \propto k`$ → $`\omega_2 = 2\omega_1`$.** Same mode shapes as the clamped–clamped bar in axial vibration; mode $`k`$ has $`k - 1`$ internal nodes (p. 130).
 
-Bending frequencies grow with $`k^2`$ (spacing increases) and with $`1/L^2`$: for a slender beam they are much **lower** than the axial ones, which is why bending is usually the critical vibration.
+Bending frequencies grow with $`k^2`$ (spacing increases) and with $`1/L^2`$: for a slender beam they are much **lower** than the axial ones, which is why bending is usually the critical vibration. *Quantitatively (extra):* first bending (pinned–pinned) over first axial (clamped–clamped) is
+```math
+\frac{\omega_{1,b}}{\omega_{1,a}} = \frac{(\pi/L)^2\sqrt{EI/m}}{(\pi/L)\sqrt{EA/m}} = \frac{\pi}{L}\sqrt{\frac{I}{A}} = \pi\frac{\rho_g}{L},
+```
+with $`\rho_g = \sqrt{I/A}`$ the radius of gyration of the section ($`h/\sqrt{12}`$ for a rectangle). For $`h/L = 1/20`$: $`\pi/(20\sqrt{12}) \simeq 0.045`$, i.e. bending is about 20 times lower.
 
 ## 7.7 General boundary conditions: the cantilever (pp. 130–133)
 
@@ -195,6 +204,8 @@ The right-hand side is zero (homogeneous) and $`[H]`$ depends on $`\gamma`$. Non
 The pinned–pinned case is the same procedure, except that $`\det[H] = 0`$ reduces to $`\sin\gamma L = 0`$, solvable by hand.
 
 ## 7.8 Systems of beams (pp. 133–135)
+
+Why it matters (lecture notes §4.3): real beams have **discontinuities** along the axis (changes of section, intermediate constraints, concentrated masses or springs). Examples: the shaft line of a steam turbine + generator (HP, IP, LP stages and generator) resting on several bearings, modelled in first approximation as pins; a railway or road viaduct as a continuous beam on several piers. Each span between two discontinuities is a separate beam, and the spans are connected by **matching conditions**.
 
 **Beam on three supports** (continuous over a central pin, or two spans with different sections). The assumptions of 7.4 hold on each span separately, so write one solution per span, with coordinates $`x_1 \in [0, L_1]`$, $`x_2 \in [0, L_2]`$:
 ```math

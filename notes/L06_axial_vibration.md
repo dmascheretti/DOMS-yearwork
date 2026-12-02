@@ -15,7 +15,7 @@
 >
 > Total mass $`m_{tot} = mL`$, with $`m = \rho A`$ the **mass per unit length** [kg/m].
 
-All external forces act along the axis, so the only internal force is the axial force $`N`$ (positive in tension). De Saint-Venant: $`\sigma_x = N/A`$ uniform on the section, all other stresses zero.
+Reference (lecture notes §1): $`x`$ along the beam axis, $`y`$ and $`z`$ along the **principal axes** of the section (irrelevant here, essential for bending in L07); $`u, v, w`$ are the displacements along $`x, y, z`$. All external forces act along the axis, so the only internal force is the axial force $`N`$ (positive in tension). De Saint-Venant: $`\sigma_x = N/A`$ uniform on the section, all other stresses zero.
 
 Strains: $`\varepsilon_x = \sigma_x/E = N/(EA)`$, $`\varepsilon_y = \varepsilon_z = -\nu\sigma_x/E`$. The transversal contraction is neglected ($`\varepsilon_x \gg \varepsilon_y, \varepsilon_z`$, p. 107), so every point of a section moves by the same $`u(x,t)`$.
 
@@ -74,7 +74,7 @@ The left side depends only on $`t`$, the right only on $`x`$: both equal **a con
 ```math
 u(x,t) = \left[A\cos\frac{\omega x}{c} + B\sin\frac{\omega x}{c}\right]\cos(\omega t + \varphi)\quad(C \text{ absorbed into } A, B).
 ```
-Valid for any boundary conditions: the boundary conditions give the frequencies.
+Valid for any boundary conditions: the boundary conditions give the frequencies. The space part is written as $`A\cos + B\sin`$ (not $`C\cos(\cdot + \varphi)`$ as in time) on purpose: each boundary condition then kills or fixes one constant directly ($`u(0) = 0`$ gives $`A = 0`$ at once).
 
 ## 6.5 Clamped–clamped beam (pp. 114–115)
 
@@ -92,7 +92,13 @@ General free motion (p. 116):
 ```math
 u(x,t) = \sum_{k=1}^{\infty}B_k\sin\frac{k\pi x}{L}\cos(\omega_kt + \varphi_k),
 ```
-with $`B_k`$, $`\varphi_k`$ from the initial conditions $`u(x,0)`$, $`\dot{u}(x,0)`$.
+with $`B_k`$, $`\varphi_k`$ from the initial conditions $`u(x,0) = u_0(x)`$, $`\dot{u}(x,0) = v_0(x)`$.
+
+**Extra: how to get $`B_k`$, $`\varphi_k`$.** The modes are orthogonal, $`\int_0^L\sin\frac{k\pi x}{L}\sin\frac{j\pi x}{L}dx = \frac{L}{2}\delta_{kj}`$. Multiply $`u_0(x) = \sum_kB_k\cos\varphi_k\sin\frac{k\pi x}{L}`$ by $`\sin\frac{j\pi x}{L}`$ and integrate: only $`k = j`$ survives,
+```math
+B_j\cos\varphi_j = \frac{2}{L}\int_0^Lu_0(x)\sin\frac{j\pi x}{L}dx,\qquad -\omega_jB_j\sin\varphi_j = \frac{2}{L}\int_0^Lv_0(x)\sin\frac{j\pi x}{L}dx .
+```
+It is the continuous version of $`q_j(0) = \underline{X}_0^{(j)T}[m]\underline{x}_{in}/\bar{m}_{jj}`$ (L03), and a Fourier sine series of the initial shape.
 
 ## 6.6 Other boundary conditions
 
