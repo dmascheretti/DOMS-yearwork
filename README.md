@@ -11,6 +11,7 @@ software `dmb_fem2` (MATLAB).
 | `model/` | FE model of the tower: `tower.inp` (dmb_fem2 input), `build_tower.py` (generates the .inp and a FE preview), `plot_mesh.py`, `tower_mesh.png` |
 | `scripts/` | MATLAB scripts for the tasks the GUI does not cover (constraint forces, 2-mode model, impulse response) — to do |
 | `results/` | Plots for the printed copy required at the oral — to do |
+| `notes/` | **Complete notes** (L01–L14): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from |
 | `study-guide/` | Oral-exam study guide (all 14 lessons): PDF exports and Markdown source, plus the tools used to typeset it |
 
 ## Task status
@@ -41,6 +42,26 @@ Regenerate the model (needs Python with numpy, scipy, matplotlib):
 
 ```bash
 cd model && python3 build_tower.py tower.inp && python3 plot_mesh.py tower
+```
+
+## Complete notes (`notes/`)
+
+`notes/DOMS_complete_notes.pdf` (A4, about 80 pages): one chapter per lesson, L01–L14. Each chapter merges the
+professor's lecture notes with the handwritten class notes (page numbers of the handwritten notes are given in
+every heading and box), and adds the derivations, proofs and checks needed for a top-grade oral answer.
+
+Conventions inside each chapter:
+
+- **In class (p. N)** boxes: what was said or written in class, with the page of the handwritten notes.
+- **Not in the handwritten notes** boxes: parts taken only from the lecture notes (L13 first half: lesson missed,
+  p. 200; L14 after p. 214: lesson still in progress).
+- **Extras for a top-grade answer**, **On your blackboard** checklist, **Likely oral questions**, **Exam** box.
+
+Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) and `notes/L01_*.md` … `notes/L14_*.md`.
+Rebuild the PDF (needs pandoc, Node.js with Playwright; KaTeX is installed into `notes/build/.cache` on first run):
+
+```bash
+./notes/build/build.sh
 ```
 
 ## Study guide
