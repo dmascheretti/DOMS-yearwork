@@ -30,6 +30,7 @@ $$u = -y\sin\vartheta \simeq -y\frac{\partial v}{\partial x},\qquad v_P = v + y\
 
 **Strains (p. 119).**
 $$\varepsilon_x = \frac{\partial u}{\partial x} = -y\frac{\partial^2v}{\partial x^2},\qquad \varepsilon_y = \varepsilon_z = 0,\qquad \gamma_{xy} = \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} = -\frac{\partial v}{\partial x} + \frac{\partial v}{\partial x} = 0,\quad \gamma_{yz} = \gamma_{zx} = 0 .$$
+
 > **In class (p. 118):** "shear strain produces distortion, BUT the section is always ⟂ to the axis ⇒ shear strain can be neglected".
 
 **Stress:** $\sigma_x = E\varepsilon_x = -Ey\frac{\partial^2v}{\partial x^2}$, linear across the section, zero on the neutral axis.
@@ -37,7 +38,6 @@ $$\varepsilon_x = \frac{\partial u}{\partial x} = -y\frac{\partial^2v}{\partial 
 **Internal forces (p. 120).**
 $$N = \int_A\sigma_x\,dA = -E\frac{\partial^2v}{\partial x^2}\int_Ay\,dA = 0,$$
 because the section is symmetric (the area above the neutral axis equals the area below);
-$$
 $$T = \int_A\tau_{xy}\,dA = 0\ \text{(in this model)},\qquad M = -\int_A\sigma_xy\,dA = E\frac{\partial^2v}{\partial x^2}\int_Ay^2\,dA = EI\frac{\partial^2v}{\partial x^2}.$$
 $$\boxed{M = EI\frac{\partial^2v}{\partial x^2}},\qquad I = \int_Ay^2\,dA\ [\mathrm{m^4}]\ \text{(area moment of inertia)}.$$
 Rectangle $b\times h$ bending in the plane of $h$: $I = bh^3/12$ (and $hb^3/12$ in the other plane: the beam is stiffer in the plane of its height). Solid circle: $I = \pi D^4/64$. $EI$ is the **bending stiffness**.
@@ -65,6 +65,7 @@ $$\frac{\ddot\beta}{\beta} = -\frac{EI}{m}\frac{\alpha^{IV}}{\alpha} = -\omega^2
 $$\boxed{\gamma^4 = \frac{m\omega^2}{EI}}\qquad\Rightarrow\qquad\alpha^{IV} - \gamma^4\alpha = 0 .$$
 Try $\alpha = \alpha_0e^{\lambda_xx}$: $(\lambda_x^4 - \gamma^4)\alpha_0e^{\lambda_xx} = 0$, so $\lambda_x^4 = \gamma^4$:
 $$\lambda_{1,2} = \pm i\gamma,\qquad \lambda_{3,4} = \pm\gamma .$$
+
 > **In class (p. 123):** real roots $\pm\gamma$ are **no problem of stability**: they are in **space**, not in time.
 
 $\alpha = \alpha_{01}e^{-i\gamma x} + \alpha_{02}e^{i\gamma x} + \alpha_{03}e^{-\gamma x} + \alpha_{04}e^{\gamma x}$. For a real solution choose (p. 124)
@@ -126,6 +127,7 @@ $$\gamma_1L = 1.875,\ \gamma_2L = 4.694,\ \gamma_3L = 7.855,\ \gamma_kL \simeq \
 $$\omega_k = \gamma_k^2\sqrt{\frac{EI}{m}}.$$
 
 **The general procedure (p. 132):**
+
 1. Write the general solution and the boundary conditions.
 2. Collect them as $[H(\gamma)]\underline{X} = \underline{0}$.
 3. Non-trivial solution: $\det[H(\gamma)] = 0$, a transcendental equation with infinitely many roots $\gamma_k$ (numerical solution); $\omega_k$ from $\gamma_k^4 = m\omega_k^2/EI$.
@@ -144,11 +146,12 @@ The time part is the **same** ($\omega$, $\varphi$): the two spans move together
 > **In class (p. 134):** $\gamma$ is the same in the two spans only if $m$ and $EI$ are the same; with different sections, $\gamma_1^4 = m_1\omega^2/EI_1 \neq \gamma_2^4 = m_2\omega^2/EI_2$, but $\omega$ is still common. A concentrated force in the middle of a beam is handled the same way: split the beam at the load point.
 
 8 unknowns, 8 conditions (p. 134):
-1. $v_1(0) = 0$; 2. $EI_1v_1''(0) = 0$ (pinned at A);
-3. $v_2(L_2) = 0$; 4. $EI_2v_2''(L_2) = 0$ (pinned at B);
-5. $v_1(L_1) = 0$; 6. $v_2(0) = 0$ (central support);
-7. $v_1'(L_1) = v_2'(0)$ (continuity of rotation);
-8. $EI_1v_1''(L_1) = EI_2v_2''(0)$ (moment equilibrium of the element across the support).
+
+- (1) $v_1(0) = 0$, (2) $EI_1v_1''(0) = 0$ (pinned at A);
+- (3) $v_2(L_2) = 0$, (4) $EI_2v_2''(L_2) = 0$ (pinned at B);
+- (5) $v_1(L_1) = 0$, (6) $v_2(0) = 0$ (central support);
+- (7) $v_1'(L_1) = v_2'(0)$ (continuity of rotation);
+- (8) $EI_1v_1''(L_1) = EI_2v_2''(0)$ (moment equilibrium of the element across the support).
 
 The **vertical** equilibrium at the support cannot be used: it contains the unknown pin reaction. Then $[H(\gamma)]$ is $8\times8$ and the procedure is the same.
 

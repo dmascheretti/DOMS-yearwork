@@ -29,6 +29,7 @@ $\varepsilon$ measures changes of **length**, $\gamma$ changes of **angle** (rel
 
 **3D (pp. 98–99).** With $u, v, w$ along $x, y, z$:
 $$\varepsilon_x = \frac{\partial u}{\partial x},\ \varepsilon_y = \frac{\partial v}{\partial y},\ \varepsilon_z = \frac{\partial w}{\partial z},\qquad \gamma_{xy} = \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x},\ \gamma_{yz} = \frac{\partial v}{\partial z} + \frac{\partial w}{\partial y},\ \gamma_{zx} = \frac{\partial w}{\partial x} + \frac{\partial u}{\partial z}.$$
+
 > **In class (p. 99):** "with these 6 equations we can describe motion in 3D space": 3 normal strains + 3 shear strains.
 
 ## 5.4 Stress (pp. 99–102)

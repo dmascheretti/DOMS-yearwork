@@ -24,11 +24,14 @@ Element $jl$: $\bar{m}_{jl} = \underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)}$, s
 
 Write the eigenproblem for modes $j$ and $l$:
 $$-\omega_j^2[m]\underline{X}_0^{(j)} + [k]\underline{X}_0^{(j)} = \underline{0},\qquad -\omega_l^2[m]\underline{X}_0^{(l)} + [k]\underline{X}_0^{(l)} = \underline{0}.$$
+
 1. Pre-multiply the first by $\underline{X}_0^{(l)T}$ and the second by $\underline{X}_0^{(j)T}$:
 $$-\omega_j^2\underline{X}_0^{(l)T}[m]\underline{X}_0^{(j)} + \underline{X}_0^{(l)T}[k]\underline{X}_0^{(j)} = 0,\qquad -\omega_l^2\underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)} + \underline{X}_0^{(j)T}[k]\underline{X}_0^{(l)} = 0.$$
+
 2. Transpose the first (a scalar equals its transpose). Because $[m]$ and $[k]$ are **symmetric**, $\underline{X}_0^{(l)T}[m]\underline{X}_0^{(j)} = \underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)}$, and the same for $[k]$.
 3. Subtract: the stiffness terms cancel,
 $$\left(\omega_l^2 - \omega_j^2\right)\underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)} = 0.$$
+
 4. If $\omega_j \neq \omega_l$: $\bar{m}_{jl} = 0$; substituting back, also $\bar{k}_{jl} = 0$.
 
 So $[\bar{m}]$ and $[\bar{k}]$ are **diagonal**. The proof assumes distinct frequencies; a more general proof extends the result to repeated frequencies (one can always choose orthogonal modes in the repeated eigenspace). From the diagonal entries: $\omega_j^2 = \bar{k}_{jj}/\bar{m}_{jj}$. If the modes are scaled so that $\bar{m}_{jj} = 1$ (**mass normalisation**), then $[\bar{m}] = [I]$ and $[\bar{k}] = \mathrm{diag}(\omega_j^2)$. The modal masses depend on the normalisation; the $\omega_j$ do not.

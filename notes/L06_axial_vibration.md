@@ -23,6 +23,7 @@ Strains: $\varepsilon_x = \sigma_x/E = N/(EA)$, $\varepsilon_y = \varepsilon_z =
 
 1. **Constitutive relation.** $\varepsilon_x = \partial u/\partial x$, so
 $$N = EA\,\varepsilon_x = EA\frac{\partial u}{\partial x}.$$
+
 > **In class (p. 108):** for a whole bar of length $L_0$ with uniform strain, $N = EA\frac{\Delta L}{L_0} = k_{ax}\Delta L$: the **axial stiffness** $k_{ax} = EA/L_0$. This is the link with the lumped springs of L01.
 
 2. **D'Alembert on the element $dx$** (p. 109): forces $-N(x)$ on the left face, $+N(x + dx)$ on the right, inertia $-m\,dx\,\ddot{u}$:
@@ -44,6 +45,7 @@ $$u(x,t) = f_1(x - ct) + f_2(x + ct)\qquad(f_1, f_2 \text{ arbitrary, twice diff
 
 In a finite beam the waves reflect at the ends and interfere, giving **standing waves**: a fixed shape modulated in time,
 $$u(x,t) = \alpha(x)\,\beta(t).$$
+
 > **In class (p. 111):** sketch of $\alpha(x)$ multiplied by $\beta = 1$, $0.5$, $-0.5$: the shape stays, only the amplitude changes.
 
 Substituting: $\ddot{u} = \alpha\ddot\beta$, $u'' = \alpha''\beta$, so $\alpha\ddot\beta = c^2\alpha''\beta$:
@@ -63,6 +65,7 @@ Valid for any boundary conditions: the boundary conditions give the frequencies.
 $u(0,t) = 0\ \forall t$ → $A\cos(\omega t + \varphi) = 0\ \forall t$ → $A = 0$.
 $u(L,t) = 0\ \forall t$ → $B\sin\frac{\omega L}{c} = 0$. $B = 0$ is the trivial solution (no motion), so
 $$\sin\frac{\omega L}{c} = 0\ \Rightarrow\ \frac{\omega L}{c} = k\pi\ \Rightarrow\ \boxed{\omega_k = \frac{k\pi}{L}c = \frac{k\pi}{L}\sqrt{\frac{E}{\rho}},\quad \alpha_k(x) = B_k\sin\frac{k\pi x}{L},\quad k = 1, 2, \dots}$$
+
 > **In class (p. 114):** "∞ dof → ∞ $\omega_k$; $n$ dof → $n$ $\omega_k$". The frequencies are **evenly spaced**: $\omega_2 = 2\omega_1$, $\omega_k = k\omega_1$.
 
 Modes (p. 115), with $B_k = 1$ by convention: mode 1, all sections in phase, maximum at mid-span; mode 2, the two halves in counter-phase, **node** at $L/2$, maxima at $L/4$, $3L/4$. In general mode $k$ has $k - 1$ internal nodes (plus the two clamped ends). Higher frequency → more "winding" shape: a general rule for discrete and continuous systems.

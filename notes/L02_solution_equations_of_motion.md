@@ -53,7 +53,7 @@ It measures damping from a free decay; it is the simplest identification method 
 
 ### Constant force (pp. 40–41)
 
-$f = F_0$: try $x_p = $ const, so $kx_p = F_0$, $x_p = F_0/k$ (the **static deflection**).
+$f = F_0$: try $x_p = \text{const}$, so $kx_p = F_0$, $x_p = F_0/k$ (the **static deflection**).
 
 > **In class (p. 41):** e.g. $F_0 = M_{tot}g$ on a vehicle suspension: $x_p = M_{tot}g/k$, the static compression. The full response $x = e^{-\alpha t}[A\cos\omega_dt + B\sin\omega_dt] + F_0/k$ oscillates and settles at $F_0/k$ (step response with overshoot).
 

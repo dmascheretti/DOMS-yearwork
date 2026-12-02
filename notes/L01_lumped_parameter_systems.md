@@ -117,6 +117,7 @@ $$m(x)\ddot{x} + \tfrac12\frac{dm}{dx}\dot{x}^2 \simeq m(0)\ddot{x} + \underbrac
 *Elastic part.* Expand the spring elongation to second order:
 $$\Delta(x) = \Delta_0 + \lambda_k x + \tfrac12\nu_k x^2,\qquad \lambda_k = \frac{\partial\Delta}{\partial x}\Big|_0\ \text{(Jacobian)},\quad \nu_k = \frac{\partial^2\Delta}{\partial x^2}\Big|_0\ \text{(Hessian)}.$$
 $$V_{el} = \tfrac12 k\Delta^2 \simeq \tfrac12 k\Delta_0^2 + \underbrace{k\Delta_0\lambda_k x}_{(*)} + \tfrac12\left(k\lambda_k^2 + k\Delta_0\nu_k\right)x^2 \quad(\text{terms in } x^3, x^4 \text{ dropped}).$$
+
 - The constant term disappears after differentiation.
 - The linear term $(*)$ cancels with the linear term of gravity because of the **theorem of stationarity of the potential energy**: at equilibrium $\partial V/\partial x\big|_0 = 0$ with $V = V_{el} + V_g$. It does **not** vanish by itself.
 - What remains: $V_{el} = \tfrac12 k_{el}x^2$ with
