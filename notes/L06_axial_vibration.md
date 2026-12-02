@@ -22,20 +22,20 @@ Strains: $`\varepsilon_x = \sigma_x/E = N/(EA)`$, $`\varepsilon_y = \varepsilon_
 ## 6.2 Equation of motion (pp. 108–109)
 
 1. **Constitutive relation.** $`\varepsilon_x = \partial u/\partial x`$, so
-   ```math
-   N = EA\,\varepsilon_x = EA\frac{\partial u}{\partial x}.
-   ```
+```math
+N = EA\,\varepsilon_x = EA\frac{\partial u}{\partial x}.
+```
 
 > **In class (p. 108):** for a whole bar of length $`L_0`$ with uniform strain, $`N = EA\frac{\Delta L}{L_0} = k_{ax}\Delta L`$: the **axial stiffness** $`k_{ax} = EA/L_0`$. This is the link with the lumped springs of L01.
 
 2. **D'Alembert on the element $`dx`$** (p. 109): forces $`-N(x)`$ on the left face, $`+N(x + dx)`$ on the right, inertia $`-m\,dx\,\ddot{u}`$:
-   ```math
-   -N(x) + N(x + dx) - m\,dx\frac{\partial^2u}{\partial t^2} = 0\ \Rightarrow\ -N + N + \frac{\partial N}{\partial x}dx - m\,dx\,\ddot{u} = 0\ \Rightarrow\ \frac{\partial N}{\partial x} = m\frac{\partial^2u}{\partial t^2}.
-   ```
+```math
+-N(x) + N(x + dx) - m\,dx\frac{\partial^2u}{\partial t^2} = 0\ \Rightarrow\ -N + N + \frac{\partial N}{\partial x}dx - m\,dx\,\ddot{u} = 0\ \Rightarrow\ \frac{\partial N}{\partial x} = m\frac{\partial^2u}{\partial t^2}.
+```
 3. **Substitute $`N`$:**
-   ```math
-   \boxed{EA\frac{\partial^2u}{\partial x^2} = m\frac{\partial^2u}{\partial t^2}\quad\Longleftrightarrow\quad\frac{\partial^2u}{\partial t^2} = c^2\frac{\partial^2u}{\partial x^2},\qquad c = \sqrt{\frac{EA}{m}} = \sqrt{\frac{E}{\rho}}}
-   ```
+```math
+\boxed{EA\frac{\partial^2u}{\partial x^2} = m\frac{\partial^2u}{\partial t^2}\quad\Longleftrightarrow\quad\frac{\partial^2u}{\partial t^2} = c^2\frac{\partial^2u}{\partial x^2},\qquad c = \sqrt{\frac{EA}{m}} = \sqrt{\frac{E}{\rho}}}
+```
    $`c`$ is the **speed of propagation** of an axial perturbation. It depends only on the material ($`m = \rho A`$, so $`A`$ cancels); for steel $`c \simeq 5000`$ m/s. The same equation describes torsion of shafts (L08), taut strings and 1D acoustics.
 
 **Discrete vs continuous:** $`n`$ functions $`x_i(t)`$ and $`n`$ ODEs become one function $`u(x,t)`$ (infinitely many coordinates, one per section) and one PDE: the limit $`n \to \infty`$.

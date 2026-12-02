@@ -10,7 +10,7 @@
 m\ddot{x} + c\dot{x} + kx = f(t),\qquad m, c, k > 0
 ```
 
-$`m`$ and $`c`$ are always positive for inertial and viscous forces; $`k > 0`$ if the system is linear or linearised around a **stable** equilibrium (handwritten p. 34). $`m, c, k`$ can be *equivalent* (generalised) parameters of a more complex system.
+$`m`$ and $`c`$ are always positive for inertial and viscous forces; $`k \gt 0`$ if the system is linear or linearised around a **stable** equilibrium (handwritten p. 34). $`m, c, k`$ can be *equivalent* (generalised) parameters of a more complex system.
 
 ```math
 x(t) = x_g(t) + x_p(t)
@@ -42,7 +42,7 @@ x(t) = x_{in}\cos\omega t + \frac{\dot{x}_{in}}{\omega}\sin\omega t .
 ```
 A harmonic oscillation of period $`T = 2\pi/\omega`$ that never decays. $`\omega`$ depends only on $`m`$ and $`k`$ (**natural frequency**); $`A, B`$ only on the initial conditions.
 
-### Case 2: underdamped, $`0 < c < 2m\omega`$ (pp. 38–39)
+### Case 2: underdamped, $`0 \lt c \lt 2m\omega`$ (pp. 38–39)
 
 ```math
 \lambda_{1,2} = -h\omega \pm i\omega\sqrt{1 - h^2} = -\alpha \pm i\omega_d,\qquad \alpha = h\omega,\quad \omega_d = \omega\sqrt{1-h^2}
@@ -52,9 +52,9 @@ x(t) = e^{-\alpha t}\left[A\cos\omega_d t + B\sin\omega_d t\right] = Ce^{-\alpha
 ```
 A decaying oscillation at the **damped natural frequency** $`\omega_d`$. For $`h \simeq 0.01`$, $`\omega_d \simeq \omega`$.
 
-### Case 3: overdamped, $`c > 2m\omega`$ ($`h > 1`$) (p. 39)
+### Case 3: overdamped, $`c \gt 2m\omega`$ ($`h \gt 1`$) (p. 39)
 
-Two real negative roots $`\lambda_{1,2} = -h\omega \pm \omega\sqrt{h^2 - 1} = -\alpha_1, -\alpha_2`$ (both negative because the root is smaller than $`h\omega`$ when $`k > 0`$):
+Two real negative roots $`\lambda_{1,2} = -h\omega \pm \omega\sqrt{h^2 - 1} = -\alpha_1, -\alpha_2`$ (both negative because the root is smaller than $`h\omega`$ when $`k \gt 0`$):
 ```math
 x(t) = X_{01}e^{-\alpha_1t} + X_{02}e^{-\alpha_2t}\quad\text{(non-oscillatory decay)}.
 ```
@@ -142,7 +142,7 @@ Transient and random forces are outside this course (Fourier/Laplace transforms,
 [m]\ddot{\underline{x}} + [k]\underline{x} = \underline{0}
 ```
 
-**$`[m]`$ and $`[k]`$ are symmetric and positive definite (p. 52).** Symmetric: $`[m]^T = ([\lambda_m]^T[m_{ph}][\lambda_m])^T = [m]`$. Positive definite ($`\underline{x}^T[A]\underline{x} > 0\ \forall\underline{x} \neq \underline{0}`$): $`T = \tfrac12\dot{\underline{x}}^T[m]\dot{\underline{x}} > 0`$ for any motion; $`V = \tfrac12\underline{x}^T[k]\underline{x} > 0`$ because a **stable** equilibrium is a minimum of the potential energy (Dirichlet). Consequence: the eigenvalues are purely imaginary, $`\lambda = \pm i\omega`$.
+**$`[m]`$ and $`[k]`$ are symmetric and positive definite (p. 52).** Symmetric: $`[m]^T = ([\lambda_m]^T[m_{ph}][\lambda_m])^T = [m]`$. Positive definite ($`\underline{x}^T[A]\underline{x} \gt 0\ \forall\underline{x} \neq \underline{0}`$): $`T = \tfrac12\dot{\underline{x}}^T[m]\dot{\underline{x}} \gt 0`$ for any motion; $`V = \tfrac12\underline{x}^T[k]\underline{x} \gt 0`$ because a **stable** equilibrium is a minimum of the potential energy (Dirichlet). Consequence: the eigenvalues are purely imaginary, $`\lambda = \pm i\omega`$.
 
 Try $`\underline{x} = \underline{X}_0e^{i\omega t}`$ (p. 52–53): $`\ddot{\underline{x}} = -\omega^2\underline{X}_0e^{i\omega t}`$, so
 ```math
@@ -170,12 +170,12 @@ Lagrange: $`m\ddot{x}_1 + 3kx_1 - 2kx_2 = 0`$, $`m\ddot{x}_2 - 2kx_1 + 3kx_2 = 0
 ```math
 \begin{bmatrix}m & 0\\ 0 & m\end{bmatrix}\ddot{\underline{x}} + \begin{bmatrix}3k & -2k\\ -2k & 3k\end{bmatrix}\underline{x} = \underline{0}.
 ```
-Characteristic equation: $`\det\begin{bmatrix}-\omega^2m + 3k & -2k\\ -2k & -\omega^2m + 3k\end{bmatrix} = (3k - \omega^2m)^2 - 4k^2 = 0`$, i.e. $`m^2\omega^4 - 6km\omega^2 + 5k^2 = 0`$:
+Characteristic equation: $\det\begin{bmatrix}-\omega^2m + 3k & -2k\cr -2k & -\omega^2m + 3k\end{bmatrix} = (3k - \omega^2m)^2 - 4k^2 = 0$, i.e. $`m^2\omega^4 - 6km\omega^2 + 5k^2 = 0`$:
 ```math
 \omega^2 = \frac{3k}{m} \pm \sqrt{\frac{9k^2}{m^2} - \frac{5k^2}{m^2}} = \frac{3k}{m} \pm \frac{2k}{m}\quad\Rightarrow\quad \omega_1 = \sqrt{\frac{k}{m}},\quad \omega_2 = \sqrt{\frac{5k}{m}}.
 ```
-Mode 1: substitute $`\omega_1^2 = k/m`$: $`\begin{bmatrix}2k & -2k\\ -2k & 2k\end{bmatrix}\underline{X}_0^{(1)} = \underline{0}`$, the two rows are the same equation, $`X_{01}^{(1)} = X_{02}^{(1)}`$; setting the first entry to 1: $`\underline{X}_0^{(1)} = \{1,\ 1\}^T`$.
-Mode 2: $`\omega_2^2 = 5k/m`$: $`\begin{bmatrix}-2k & -2k\\ -2k & -2k\end{bmatrix}\underline{X}_0^{(2)} = \underline{0}`$ → $`X_{02}^{(2)} = -X_{01}^{(2)}`$: $`\underline{X}_0^{(2)} = \{1,\ -1\}^T`$.
+Mode 1: substitute $`\omega_1^2 = k/m`$: $\begin{bmatrix}2k & -2k\cr -2k & 2k\end{bmatrix}\underline{X}_0^{(1)} = \underline{0}$, the two rows are the same equation, $`X_{01}^{(1)} = X_{02}^{(1)}`$; setting the first entry to 1: $`\underline{X}_0^{(1)} = \{1,\ 1\}^T`$.
+Mode 2: $`\omega_2^2 = 5k/m`$: $\begin{bmatrix}-2k & -2k\cr -2k & -2k\end{bmatrix}\underline{X}_0^{(2)} = \underline{0}$ → $`X_{02}^{(2)} = -X_{01}^{(2)}`$: $`\underline{X}_0^{(2)} = \{1,\ -1\}^T`$.
 
 **Physical meaning of a mode (pp. 61–62).** Ratio of the absolute values = ratio of the amplitudes; relative sign = relative phase (same sign: in phase; opposite: counter-phase). Mode 1: the masses move together, the central spring is not deformed. Mode 2: they move in opposition. Undamped modes are real, so coordinates are always exactly in phase or exactly in counter-phase.
 
@@ -215,10 +215,10 @@ A polynomial of degree $`2n`$ in $`\lambda`$; it is not a standard eigenproblem 
 ```
 With $`\underline{z} = \underline{Z}_0e^{\lambda t}`$: $`(\lambda[I] - [A])\underline{Z}_0 = \underline{0}`$, a standard $`2n\times2n`$ eigenproblem.
 
-- **Low damping:** $`n`$ complex-conjugate pairs $`\lambda_{j} = -\alpha_j \pm i\omega_{dj}`$ with $`\alpha_j > 0`$ ($`[c]`$ positive definite → dissipative system). The eigenvectors are **complex**: every coordinate has its own phase, so the coordinates reach their maxima at different times (p. 68–69):
-  ```math
-  x_k(t) = \sum_j\lvert Z_{0k}^{(j)}\rvert e^{-\alpha_jt}C_j\cos\!\left(\omega_{dj}t + \angle Z_{0k}^{(j)} + \varphi_j\right).
-  ```
+- **Low damping:** $`n`$ complex-conjugate pairs $`\lambda_{j} = -\alpha_j \pm i\omega_{dj}`$ with $`\alpha_j \gt 0`$ ($`[c]`$ positive definite → dissipative system). The eigenvectors are **complex**: every coordinate has its own phase, so the coordinates reach their maxima at different times (p. 68–69):
+```math
+x_k(t) = \sum_j\lvert Z_{0k}^{(j)}\rvert e^{-\alpha_jt}C_j\cos\!\left(\omega_{dj}t + \angle Z_{0k}^{(j)} + \varphi_j\right).
+```
 - **High damping:** some $`\lambda`$ become real and negative: non-oscillatory decaying components.
 
 ## 2.6 n dof: forced motion and the FRF matrix (pp. 69–70)

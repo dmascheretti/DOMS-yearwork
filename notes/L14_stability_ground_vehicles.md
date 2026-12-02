@@ -55,14 +55,14 @@ The tangential stress grows **linearly** through the patch.
 
 **Adhesion limit (pp. 212–213).** Adhesion requires $`\lvert\tau\rvert \leq f_s\,p(\xi)`$ ("we have to verify it"): a straight line under a parabola. The line $`C\varepsilon\xi`$ meets the parabola $`f_sp(\xi)`$ at $`\bar{\xi}`$:
 
-- $`0 < \xi < \bar{\xi}`$: **adhesion** (no sliding), $`\tau = -C\varepsilon\xi`$;
-- $`\bar{\xi} < \xi < 2a`$: **sliding**, $`\lvert\tau\rvert = f_d\,p(\xi)`$ with $`f_d < f_s`$.
+- $`0 \lt \xi \lt \bar{\xi}`$: **adhesion** (no sliding), $`\tau = -C\varepsilon\xi`$;
+- $`\bar{\xi} \lt \xi \lt 2a`$: **sliding**, $`\lvert\tau\rvert = f_d\,p(\xi)`$ with $`f_d \lt f_s`$.
 
 Total tangential force (p. 213):
 ```math
 T = \int_0^{2a}\tau(\xi)\,d\xi = T(\varepsilon).
 ```
-As $`\varepsilon`$ grows, the line gets steeper, $`\bar{\xi}`$ moves towards the leading edge and the slip zone grows. $`T(\varepsilon)`$ is **linear** for small creepage, then bends and **saturates** at $`fN`$ when the whole patch slides (and decreases slightly after the peak if $`f_d < f_s`$).
+As $`\varepsilon`$ grows, the line gets steeper, $`\bar{\xi}`$ moves towards the leading edge and the slip zone grows. $`T(\varepsilon)`$ is **linear** for small creepage, then bends and **saturates** at $`fN`$ when the whole patch slides (and decreases slightly after the peak if $`f_d \lt f_s`$).
 
 **Small-creepage slope (extra).** If the whole patch adheres: $`T = -C\varepsilon\int_0^{2a}\xi\,d\xi = -2Ca^2\varepsilon`$. The linear coefficient $`2Ca^2`$ is the **creep coefficient** (cornering stiffness for a tyre). It grows with the patch size $`a`$, i.e. with the load.
 
@@ -108,9 +108,9 @@ T_f + T_r = \frac{mV^2}{R},\quad aT_f - bT_r = 0\ \Rightarrow\ T_f = \frac{mV^2}
 
 | $`K`$ | Behaviour | Steer angle for a given $`R`$ as $`V`$ grows |
 | --- | --- | --- |
-| $`> 0`$ | **understeer** ($`\alpha_f > \alpha_r`$) | increases with $`V^2`$ |
+| $`\gt 0`$ | **understeer** ($`\alpha_f \gt \alpha_r`$) | increases with $`V^2`$ |
 | $`= 0`$ | neutral | constant $`L/R`$ |
-| $`< 0`$ | **oversteer** ($`\alpha_r > \alpha_f`$) | decreases, reaches 0 at $`V = \sqrt{-1/K}`$ |
+| $`\lt 0`$ | **oversteer** ($`\alpha_r \gt \alpha_f`$) | decreases, reaches 0 at $`V = \sqrt{-1/K}`$ |
 
 More understeer if: $`G`$ moves forward ($`a`$ smaller, $`b`$ larger), $`C_f`$ decreases, $`C_r`$ increases (tyre choice and pressure, load transfer with anti-roll bars, traction and braking forces that reduce the available cornering force).
 
@@ -133,13 +133,13 @@ mV(\dot\beta + \dot\psi) = C_f\alpha_f + C_r\alpha_r,\qquad J_G\ddot\psi = aC_f\
 ```math
 p = mVJ_G > 0,\qquad q = m(C_fa^2 + C_rb^2) + J_G(C_f + C_r) > 0,\qquad r = \frac{C_fC_rL^2}{V}\left(1 + KV^2\right).
 ```
-A second-order polynomial has both roots with negative real part iff all coefficients are positive. $`p, q > 0`$ always, so stability depends on $`r`$:
+A second-order polynomial has both roots with negative real part iff all coefficients are positive. $`p, q \gt 0`$ always, so stability depends on $`r`$:
 
-- $`K \geq 0`$ (understeer, neutral): $`r > 0`$ at every speed → **always stable** in this model;
-- $`K < 0`$ (oversteer): $`r < 0`$ for $`V > V_{cr}`$,
-  ```math
-  \boxed{V_{cr} = \sqrt{-\frac{1}{K}}}
-  ```
+- $`K \geq 0`$ (understeer, neutral): $`r \gt 0`$ at every speed → **always stable** in this model;
+- $`K \lt 0`$ (oversteer): $`r \lt 0`$ for $`V \gt V_{cr}`$,
+```math
+\boxed{V_{cr} = \sqrt{-\frac{1}{K}}}
+```
   one real positive root: **divergence** (the car spins out). It is the same speed at which the steady steer angle reaches zero.
 
 ## 14.5 Railway wheelset: hunting
@@ -168,7 +168,7 @@ F_y = -2f_{22}\left(\frac{\dot{y}}{V} - \sigma\right),\qquad M_z = s\,(T_{L,righ
 
 **Interpretation (link to L13).**
 
-- $`[k_F]`$ is **non-symmetric** with $`k_{y\sigma}k_{\sigma y} < 0`$: the positional field is non-conservative and satisfies the first flutter condition of L13.
+- $`[k_F]`$ is **non-symmetric** with $`k_{y\sigma}k_{\sigma y} \lt 0`$: the positional field is non-conservative and satisfies the first flutter condition of L13.
 - $`[c_F]`$ is positive definite but **proportional to $`1/V`$** (creepage = velocity / $`V`$). At low speed contact damping plus suspension damping dissipate the energy injected by $`[k_F]`$; as $`V`$ grows the damping falls until it no longer can: **flutter above the linear critical speed** $`V_{cr}`$.
 - Design: a stiffer primary suspension (larger diagonal of $`[k_T]`$, especially the yaw stiffness $`2k_xb^2`$) raises $`V_{cr}`$; a higher conicity $`\gamma`$ (larger off-diagonal term) lowers it. Without suspension the linear wheelset is unstable at every speed.
 - Nonlinear analysis: the flange contact and the real wheel profile limit the amplitude, giving a **limit cycle**: **hunting**. The bifurcation diagram (amplitude vs $`V`$) is a subcritical **Hopf bifurcation**: a stable limit cycle exists already above a **nonlinear critical speed** lower than the linear one, so a large enough disturbance (e.g. a track irregularity) can start hunting below $`V_{cr}`$.
@@ -181,8 +181,8 @@ The wheelset snakes along the track with a fixed wavelength; its frequency grows
 
 ## Extras for a top-grade answer
 
-- **Three instabilities in the course:** car = divergence (one real positive root, $`r < 0`$); wheelset = flutter (non-symmetric $`[k_F]`$, complex roots); friction slider = negative damping (L13).
-- **Why the car is not a flutter:** the bicycle model has only two first-order states ($`\beta`$, $`\dot\psi`$) and the instability is $`r < 0`$, a real root.
+- **Three instabilities in the course:** car = divergence (one real positive root, $`r \lt 0`$); wheelset = flutter (non-symmetric $`[k_F]`$, complex roots); friction slider = negative damping (L13).
+- **Why the car is not a flutter:** the bicycle model has only two first-order states ($`\beta`$, $`\dot\psi`$) and the instability is $`r \lt 0`$, a real root.
 - **Characteristic speed (understeer):** $`V_{ch} = \sqrt{1/K}`$ is the speed at which the steer angle is twice the kinematic one; the yaw-rate gain $`\dot\psi/\delta = V/(L(1 + KV^2))`$ is maximum there.
 
 ## On your blackboard (L14)
@@ -191,7 +191,7 @@ The wheelset snakes along the track with a fixed wavelength; its frequency grows
 - [ ] Brush model: $`v_Q = V - \omega R + u'V`$, adhesion → $`u' = -\varepsilon`$, $`\tau = -C\varepsilon\xi`$
 - [ ] Line-under-parabola sketch with $`\bar{\xi}`$; $`T(\varepsilon)`$ curve; slope $`2Ca^2`$
 - [ ] Creepage vector, $`\varepsilon_L`$, $`\varepsilon_T`$, sideslip angle, linear creep coefficients $`f_{11}`$, $`f_{22}`$
-- [ ] Bicycle model: $`\delta = L/R + \alpha_f - \alpha_r`$, axle forces, $`K`$, $`\delta(V)`$ for $`K > 0`$, $`= 0`$, $`< 0`$
+- [ ] Bicycle model: $`\delta = L/R + \alpha_f - \alpha_r`$, axle forces, $`K`$, $`\delta(V)`$ for $`K \gt 0`$, $`= 0`$, $`\lt 0`$
 - [ ] State equations in $`\beta`$, $`\dot\psi`$; $`p`$, $`q`$, $`r`$; $`V_{cr} = \sqrt{-1/K}`$
 - [ ] Wheelset: rolling radii, creepages, $`[c_F] \propto 1/V`$, non-symmetric $`[k_F]`$, Hopf diagram, Klingel wavelength
 

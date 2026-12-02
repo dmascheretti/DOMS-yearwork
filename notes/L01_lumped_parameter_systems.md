@@ -163,9 +163,9 @@ V_{el} = \tfrac12 k\Delta^2 \simeq \tfrac12 k\Delta_0^2 + \underbrace{k\Delta_0\
 - The constant term disappears after differentiation.
 - The linear term $`(*)`$ cancels with the linear term of gravity because of the **theorem of stationarity of the potential energy**: at equilibrium $`\partial V/\partial x\big|_0 = 0`$ with $`V = V_{el} + V_g`$. It does **not** vanish by itself.
 - What remains: $`V_{el} = \tfrac12 k_{el}x^2`$ with
-  ```math
-  k_{el} = \underbrace{k\lambda_k^2}_{k_{el,I}} + \underbrace{k\Delta_0\nu_k}_{k_{el,II}} .
-  ```
+```math
+k_{el} = \underbrace{k\lambda_k^2}_{k_{el,I}} + \underbrace{k\Delta_0\nu_k}_{k_{el,II}} .
+```
 
 > **In class (p. 23):** $`\Delta_0 \neq 0`$ in general, e.g. in a **car suspension**, which is compressed by the weight at equilibrium. The second-order stiffness exists only if the spring is **preloaded** ($`\Delta_0 \neq 0`$) **and** the elongation is nonlinear in $`x`$ ($`\nu_k \neq 0`$). It is not necessarily small: the lecture notes cite railway suspensions, whose lateral stiffness drops when the vehicle is loaded.
 
@@ -242,7 +242,7 @@ Constant term: dropped. Linear term: cancels by stationarity. So $`[k_{el,I}] = 
 ## Proofs worth adding at the oral
 
 - **$`[m_0]`$ is symmetric:** $`[m_0]^T = [\lambda_m]^T[m_{ph}]^T[\lambda_m] = [m_0]`$ because $`[m_{ph}]`$ is diagonal (handwritten p. 52). The same holds for $`[c_0]`$ and $`[k_{el,I}]`$.
-- **$`[m_0]`$ is positive definite:** $`T = \tfrac12\dot{\underline{x}}^T[m_0]\dot{\underline{x}} > 0`$ for every $`\dot{\underline{x}} \neq \underline{0}`$, because every motion has positive kinetic energy.
+- **$`[m_0]`$ is positive definite:** $`T = \tfrac12\dot{\underline{x}}^T[m_0]\dot{\underline{x}} \gt 0`$ for every $`\dot{\underline{x}} \neq \underline{0}`$, because every motion has positive kinetic energy.
 - **Why the linear term of $`V`$ vanishes:** $`V(\underline{x}) \simeq V(0) + \frac{\partial V}{\partial\underline{x}}\big|_0\underline{x} + \tfrac12\underline{x}^T[k]\underline{x}`$, and at an equilibrium of a conservative system $`\frac{\partial V}{\partial\underline{x}}\big|_0 = \underline{0}^T`$.
 
 ## On your blackboard (L01)

@@ -126,7 +126,7 @@ solved with the 1-dof methods of L02, then $`v(x,t) = \underline{\Phi}^T(x)\unde
 ## Extras for a top-grade answer
 
 - **Modal approach vs FEM:** both reduce infinite dof to $`n`$. The modal approach uses the **exact global modes** as shape functions (they must be known: simple geometries); FEM uses **local polynomials** on small elements (any geometry, L10).
-- **Why $`\omega_{n+1} \gg \Omega_{max}`$ and not $`\omega_n > \Omega_{max}`$:** the modes just above $`\Omega_{max}`$ still have dynamic amplification near the top of the band; the margin keeps them quasi-static.
+- **Why $`\omega_{n+1} \gg \Omega_{max}`$ and not $`\omega_n \gt \Omega_{max}`$:** the modes just above $`\Omega_{max}`$ still have dynamic amplification near the top of the band; the margin keeps them quasi-static.
 
 ## On your blackboard (L09)
 

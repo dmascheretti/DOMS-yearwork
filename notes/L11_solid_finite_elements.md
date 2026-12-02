@@ -66,7 +66,7 @@ The first three entries of $`\underline{\sigma}`$ are **normal** stresses and th
 ```math
 [E]^{-1} = \begin{bmatrix}\frac1E & -\frac{\nu}{E} & -\frac{\nu}{E} & 0 & 0 & 0\\ -\frac{\nu}{E} & \frac1E & -\frac{\nu}{E} & 0 & 0 & 0\\ -\frac{\nu}{E} & -\frac{\nu}{E} & \frac1E & 0 & 0 & 0\\ 0 & 0 & 0 & \frac1G & 0 & 0\\ 0 & 0 & 0 & 0 & \frac1G & 0\\ 0 & 0 & 0 & 0 & 0 & \frac1G\end{bmatrix}.
 ```
-Inverting: $`\underline{\sigma} = [E]\underline{\varepsilon}`$, $`[E] = \begin{bmatrix}[E_1] & [0]\\ [0] & [G]\end{bmatrix}`$, $`[G] = G[I]`$, $`G = \dfrac{E}{2(1 + \nu)}`$, and
+Inverting: $`\underline{\sigma} = [E]\underline{\varepsilon}`$, $[E] = \begin{bmatrix}[E_1] & [0]\cr [0] & [G]\end{bmatrix}$, $`[G] = G[I]`$, $`G = \dfrac{E}{2(1 + \nu)}`$, and
 ```math
 [E_1] = \frac{E}{(1 + \nu)(1 - 2\nu)}\begin{bmatrix}1 - \nu & \nu & \nu\\ \nu & 1 - \nu & \nu\\ \nu & \nu & 1 - \nu\end{bmatrix}.
 ```
@@ -120,7 +120,7 @@ dVol = \det[J]\,d\xi\,d\eta\,d\zeta,\qquad [k_k] = \int_{-1}^1\!\int_{-1}^1\!\in
 ```
 and the same for $`[m_k]`$. In practice, **Gauss quadrature** ($`2\times2\times2`$ points for the trilinear hexahedron).
 
-**Excessive distortion (p. 185).** $`\det[J] \neq 0`$ is required. If the element is too distorted, e.g. two nodes coincide ("two points coincide"), the mapping is not one-to-one, $`\det[J] = 0`$ and $`[J]`$ is **singular**. Even before that, a badly shaped element makes $`[J]`$ ill-conditioned and "may cause numerical errors". Mesh generators check element quality (aspect ratio, angles, $`\det[J] > 0`$ everywhere).
+**Excessive distortion (p. 185).** $`\det[J] \neq 0`$ is required. If the element is too distorted, e.g. two nodes coincide ("two points coincide"), the mapping is not one-to-one, $`\det[J] = 0`$ and $`[J]`$ is **singular**. Even before that, a badly shaped element makes $`[J]`$ ill-conditioned and "may cause numerical errors". Mesh generators check element quality (aspect ratio, angles, $`\det[J] \gt 0`$ everywhere).
 
 ## Extras for a top-grade answer
 

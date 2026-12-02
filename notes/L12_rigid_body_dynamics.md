@@ -31,9 +31,9 @@ T = \frac12\underline{v}_G^T\left(\int\rho\,dVol\right)\underline{v}_G + \frac12
 > **In class (p. 187):** "same mass for the definition of centre of mass": $`\int y\rho\,dVol = 0`$ (the part above the axis through $`G`$ balances the part below), both for $`x`$ and $`y`$ (and $`z`$) ⇒ "these terms can be removed".
 
 - Fourth term (p. 188):
-  ```math
-  [\tilde{x}]^T[\tilde{x}] = \begin{bmatrix}y^2 + z^2 & -xy & -xz\\ -xy & x^2 + z^2 & -yz\\ -xz & -yz & x^2 + y^2\end{bmatrix}\ \Rightarrow\ [J_G] = \int\rho[\tilde{x}]^T[\tilde{x}]\,dVol = \begin{bmatrix}J_{Gxx} & J_{Gxy} & J_{Gxz}\\ J_{Gyx} & J_{Gyy} & J_{Gyz}\\ J_{Gzx} & J_{Gzy} & J_{Gzz}\end{bmatrix}.
-  ```
+```math
+[\tilde{x}]^T[\tilde{x}] = \begin{bmatrix}y^2 + z^2 & -xy & -xz\\ -xy & x^2 + z^2 & -yz\\ -xz & -yz & x^2 + y^2\end{bmatrix}\ \Rightarrow\ [J_G] = \int\rho[\tilde{x}]^T[\tilde{x}]\,dVol = \begin{bmatrix}J_{Gxx} & J_{Gxy} & J_{Gxz}\\ J_{Gyx} & J_{Gyy} & J_{Gyz}\\ J_{Gzx} & J_{Gzy} & J_{Gzz}\end{bmatrix}.
+```
 
 **König's theorem:**
 ```math
@@ -112,9 +112,9 @@ T = \frac12\dot{\underline{x}}^T[M(\underline{x})]\dot{\underline{x}},\qquad [M]
 ```
 
 - $`[E]`$ couples translations and rotations; it vanishes if $`O = G`$:
-  ```math
-  O = G:\quad [M] = \begin{bmatrix}[m] & [0]\\ [0] & [A^L]^T[J_G^L][A^L]\end{bmatrix}\quad(\text{block-diagonal}).
-  ```
+```math
+O = G:\quad [M] = \begin{bmatrix}[m] & [0]\\ [0] & [A^L]^T[J_G^L][A^L]\end{bmatrix}\quad(\text{block-diagonal}).
+```
 
 - $`[M]`$ depends on the angles: the equations of motion are nonlinear (L01: linearise around a reference motion if needed).
 - Diagonal of $`[\tilde{x}_G^L]^T m[\tilde{x}_G^L]`$: $`m(y_G^2 + z_G^2)`$, … = Huygens–Steiner in each direction; off-diagonal: $`-mx_Gy_G`$, … for the products.
@@ -148,7 +148,7 @@ With $`\sigma = \beta = 0`$, $`[A^G] = [I]`$, and $`\delta W_{nc} = \delta\under
 ```
 = resultant of the reactions and their moments about the $`x`$ and $`y`$ axes through $`O`$. The moment about $`z`$ is zero: all reactions cross the axis.
 
-**Mass matrix (pp. 197–198).** With $`\sigma = \beta = 0`$: $`[\Lambda_{G\text{-}L}] = [\Lambda_{II\text{-}L}](\rho)`$, $`[A^L] = [\Lambda_{G\text{-}L}]^T`$, and $`[\tilde{x}_G^L] = \begin{bmatrix}0 & 0 & 0\\ 0 & 0 & e\\ 0 & -e & 0\end{bmatrix}`$:
+**Mass matrix (pp. 197–198).** With $`\sigma = \beta = 0`$: $`[\Lambda_{G\text{-}L}] = [\Lambda_{II\text{-}L}](\rho)`$, $`[A^L] = [\Lambda_{G\text{-}L}]^T`$, and $[\tilde{x}_G^L] = \begin{bmatrix}0 & 0 & 0\cr 0 & 0 & e\cr 0 & -e & 0\end{bmatrix}$:
 ```math
 [E] = me\begin{bmatrix}0 & 0 & -\sin\rho\\ 0 & 0 & \cos\rho\\ \sin\rho & -\cos\rho & 0\end{bmatrix},\qquad [J_O^L] = \begin{bmatrix}0 & 0 & 0\\ 0 & me^2 & 0\\ 0 & 0 & me^2\end{bmatrix} + [J_G^L].
 ```

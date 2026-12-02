@@ -36,15 +36,15 @@ Write the eigenproblem for modes $`j`$ and $`l`$:
 ```
 
 1. Pre-multiply the first by $`\underline{X}_0^{(l)T}`$ and the second by $`\underline{X}_0^{(j)T}`$:
-   ```math
-   -\omega_j^2\underline{X}_0^{(l)T}[m]\underline{X}_0^{(j)} + \underline{X}_0^{(l)T}[k]\underline{X}_0^{(j)} = 0,\qquad -\omega_l^2\underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)} + \underline{X}_0^{(j)T}[k]\underline{X}_0^{(l)} = 0.
-   ```
+```math
+-\omega_j^2\underline{X}_0^{(l)T}[m]\underline{X}_0^{(j)} + \underline{X}_0^{(l)T}[k]\underline{X}_0^{(j)} = 0,\qquad -\omega_l^2\underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)} + \underline{X}_0^{(j)T}[k]\underline{X}_0^{(l)} = 0.
+```
 
 2. Transpose the first (a scalar equals its transpose). Because $`[m]`$ and $`[k]`$ are **symmetric**, $`\underline{X}_0^{(l)T}[m]\underline{X}_0^{(j)} = \underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)}`$, and the same for $`[k]`$.
 3. Subtract: the stiffness terms cancel,
-   ```math
-   \left(\omega_l^2 - \omega_j^2\right)\underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)} = 0.
-   ```
+```math
+\left(\omega_l^2 - \omega_j^2\right)\underline{X}_0^{(j)T}[m]\underline{X}_0^{(l)} = 0.
+```
 
 4. If $`\omega_j \neq \omega_l`$: $`\bar{m}_{jl} = 0`$; substituting back, also $`\bar{k}_{jl} = 0`$.
 
@@ -92,7 +92,7 @@ Masses $`m`$, $`m`$; springs $`k`$, $`2k`$, $`k`$; dampers $`c`$, $`2c`$, $`c`$;
 ```math
 [m] = \begin{bmatrix}m & 0\\ 0 & m\end{bmatrix},\quad [c] = \begin{bmatrix}3c & -2c\\ -2c & 3c\end{bmatrix},\quad [k] = \begin{bmatrix}3k & -2k\\ -2k & 3k\end{bmatrix},\quad \underline{f} = \begin{Bmatrix}F_0\\ 0\end{Bmatrix}e^{i\Omega t}.
 ```
-From L02: $`\omega_1 = \sqrt{k/m}`$, $`\omega_2 = \sqrt{5k/m}`$, $`[\Phi] = \begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}`$. Note $`[c] = (c/k)[k]`$: proportional damping with $`\alpha = 0`$, $`\beta = c/k`$.
+From L02: $`\omega_1 = \sqrt{k/m}`$, $`\omega_2 = \sqrt{5k/m}`$, $[\Phi] = \begin{bmatrix}1 & 1\cr 1 & -1\end{bmatrix}$. Note $`[c] = (c/k)[k]`$: proportional damping with $`\alpha = 0`$, $`\beta = c/k`$.
 
 **Modal matrices (p. 77):**
 ```math

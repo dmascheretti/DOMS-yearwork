@@ -23,17 +23,42 @@ FENCE_OPEN = re.compile(r"^((?:\s*>)*\s*)```math\s*$")
 FENCE_CLOSE = re.compile(r"^((?:\s*>)*\s*)```\s*$")
 
 
+def command(tex, old, name):
+    """Replace the text old by the command \name; a space follows only if a letter comes next."""
+    return re.sub(re.escape(old) + r"(?=([A-Za-z])?)", lambda m: "\\" + name + (" " if m.group(1) else ""), tex)
+
+
+def no_lt_gt(tex):
+    """GitHub escapes <, > and & twice inside $`...`$, so MathJax would read "&gt;": use \\lt and \\gt."""
+    return command(command(tex, "<", "lt"), ">", "gt")
+
+
+def github_safe(tex):
+    """For the few inline formulas that must stay $...$ (they contain the column separator &):
+    replace backslash + punctuation, which GitHub's Markdown would eat, by equivalent named commands."""
+    for old, name in (("\\\\", "cr"), ("\\,", "thinspace"), ("\\{", "lbrace"), ("\\}", "rbrace"),
+                      ("\\!", "negthinspace"), ("\\;", "thickspace"), ("\\:", "medspace")):
+        tex = command(tex, old, name)
+    return no_lt_gt(tex)
+
+
+def inline_formula(tex):
+    if "&" in tex:                          # matrix written inline: $`...`$ would double-escape the &
+        return "$" + github_safe(tex) + "$"
+    return "$`" + no_lt_gt(tex) + "`$"
+
+
 def inline_to_gfm(line):
-    """$x$ -> $`x`$ outside code spans and outside formulas already converted."""
+    """$x$ -> $`x`$ outside code spans; already converted formulas are normalised, not converted twice."""
     saved = []
 
-    def keep(m):
-        saved.append(m.group(0))
+    def keep(text):
+        saved.append(text)
         return f"\x00{len(saved) - 1}\x00"
 
-    line = GFM_INLINE.sub(keep, line)       # already converted formulas
-    line = CODE_SPAN.sub(keep, line)        # code spans: leave untouched
-    line = PANDOC_INLINE.sub(lambda m: "$`" + m.group(1) + "`$", line)
+    line = GFM_INLINE.sub(lambda m: keep(inline_formula(m.group(1))), line)
+    line = CODE_SPAN.sub(lambda m: keep(m.group(0)), line)        # code spans: leave untouched
+    line = PANDOC_INLINE.sub(lambda m: inline_formula(m.group(1)), line)
     return re.sub(r"\x00(\d+)\x00", lambda m: saved[int(m.group(1))], line)
 
 
@@ -56,15 +81,18 @@ def to_gfm(text):
     out = []
     in_fence = False
     lazy_prefix = None                      # prefix to add to lazy lines that follow a converted display
+    dedent = 0
     for i, line in enumerate(lines):
         if in_fence:
-            out.append(line)
+            out.append(line[dedent:] if line[:dedent].strip() == "" else line)
             if FENCE_CLOSE.match(line):
                 in_fence = False
             continue
         if line.lstrip(" >").startswith("```"):
-            in_fence = True                 # any fenced block (```math, ```bash, ...): copy it unchanged
-            out.append(line)
+            in_fence = True                 # any fenced block (```math, ```bash, ...): copied unchanged,
+            m = FENCE_OPEN.match(line)      # except a ```math block indented inside a list item:
+            dedent = len(m.group(1)) if m and not m.group(1).strip() else 0
+            out.append(line[dedent:])       # GitHub shows those as code, so move it to the margin
             continue
         if not line.strip():
             lazy_prefix = None
@@ -73,15 +101,17 @@ def to_gfm(text):
         m = DISPLAY_LINE.match(line)
         if m:
             prefix, content = m.group(1), m.group(2).strip()
-            if not prefix.strip() and not prefix:
+            if not prefix:
                 prefix = container_prefix(lines, i)
-            elif prefix.strip().startswith(">"):
+            if prefix.strip().startswith(">"):
                 prefix = prefix.rstrip() + " "
+            else:
+                prefix = ""                 # list item or plain paragraph: fence at the margin (see above)
             out += [f"{prefix}```math", f"{prefix}{content}", f"{prefix}```"]
             lazy_prefix = prefix
             continue
         if lazy_prefix and not line.startswith((" ", ">")) and not LIST_ITEM.match(line):
-            line = lazy_prefix + line       # keep the line inside the same blockquote / list item
+            line = lazy_prefix + line       # keep the line inside the same blockquote
         out.append(inline_to_gfm(line))
     return "\n".join(out)
 

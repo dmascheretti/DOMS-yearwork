@@ -17,7 +17,7 @@ Subscript $`s`$ = structural: mass, damping and stiffness of the system itself, 
 
 Write the equations in state form $`\dot{\underline{z}} = \underline{g}(\underline{z})`$ with $`\underline{z} = \{\dot{\underline{x}}; \underline{x}\}`$ and an equilibrium $`\underline{z}_e`$.
 
-- **Stable:** for every $`\varepsilon > 0`$ there is $`\delta > 0`$ such that $`\lVert\underline{z}(0) - \underline{z}_e\rVert < \delta \Rightarrow \lVert\underline{z}(t) - \underline{z}_e\rVert < \varepsilon`$ for all $`t > 0`$ (a small perturbation keeps the motion close).
+- **Stable:** for every $`\varepsilon \gt 0`$ there is $`\delta \gt 0`$ such that $`\lVert\underline{z}(0) - \underline{z}_e\rVert \lt \delta \Rightarrow \lVert\underline{z}(t) - \underline{z}_e\rVert \lt \varepsilon`$ for all $`t \gt 0`$ (a small perturbation keeps the motion close).
 - **Asymptotically stable:** stable and $`\underline{z}(t) \to \underline{z}_e`$ for $`t \to \infty`$.
 - **Unstable:** not stable.
 
@@ -27,9 +27,9 @@ A linear system has one equilibrium and its stability does not depend on the siz
 
 | Linearised system | Nonlinear system |
 | --- | --- |
-| Asymptotically stable (all $`\mathrm{Re}\,\lambda_i < 0`$) | Asymptotically stable (for small perturbations) |
-| Unstable (at least one $`\mathrm{Re}\,\lambda_i > 0`$) | Unstable |
-| Stable but not asymptotically (some $`\mathrm{Re}\,\lambda_i = 0`$, the others $`< 0`$) | **No conclusion**: the neglected nonlinear terms decide; use another method |
+| Asymptotically stable (all $`\mathrm{Re}\,\lambda_i \lt 0`$) | Asymptotically stable (for small perturbations) |
+| Unstable (at least one $`\mathrm{Re}\,\lambda_i \gt 0`$) | Unstable |
+| Stable but not asymptotically (some $`\mathrm{Re}\,\lambda_i = 0`$, the others $`\lt 0`$) | **No conclusion**: the neglected nonlinear terms decide; use another method |
 
 ## 13.3 One dof
 
@@ -49,18 +49,18 @@ m_s\ddot{\bar{x}} + (c_s + c_f)\dot{\bar{x}} + (k_s + k_f)\bar{x} = 0,\qquad c_T
 
 | Case | Roots | Behaviour |
 | --- | --- | --- |
-| $`k_T > 0`$, $`c_T > 0`$ | $`\mathrm{Re}\,\lambda < 0`$ | asymptotically stable (decaying oscillation) |
-| $`k_T > 0`$, $`c_T = 0`$ | $`\lambda = \pm i\omega`$ | linearised marginally stable: Lyapunov gives no conclusion |
-| $`k_T < 0`$ (any $`c_T`$) | one real root $`> 0`$ (the square root exceeds $`\lvert c_T\rvert/2m_s`$) | **divergence (static instability)**: the system moves away monotonically, without oscillating |
-| $`k_T > 0`$, $`c_T < 0`$ | $`\mathrm{Re}\,\lambda = -c_T/2m_s > 0`$ | **dynamic instability**: oscillation with growing amplitude $`e^{\alpha t}`$, $`\alpha > 0`$ (if $`c_T^2 > 4m_sk_T`$ the roots are real and positive: growth without oscillation) |
+| $`k_T \gt 0`$, $`c_T \gt 0`$ | $`\mathrm{Re}\,\lambda \lt 0`$ | asymptotically stable (decaying oscillation) |
+| $`k_T \gt 0`$, $`c_T = 0`$ | $`\lambda = \pm i\omega`$ | linearised marginally stable: Lyapunov gives no conclusion |
+| $`k_T \lt 0`$ (any $`c_T`$) | one real root $`\gt 0`$ (the square root exceeds $`\lvert c_T\rvert/2m_s`$) | **divergence (static instability)**: the system moves away monotonically, without oscillating |
+| $`k_T \gt 0`$, $`c_T \lt 0`$ | $`\mathrm{Re}\,\lambda = -c_T/2m_s \gt 0`$ | **dynamic instability**: oscillation with growing amplitude $`e^{\alpha t}`$, $`\alpha \gt 0`$ (if $`c_T^2 \gt 4m_sk_T`$ the roots are real and positive: growth without oscillation) |
 
-Sketch the two time histories: exponential departure for divergence, growing oscillation for dynamic instability. Example of divergence: the inverted pendulum, gravitational stiffness $`k_g < 0`$ (L01) larger than the spring stiffness.
+Sketch the two time histories: exponential departure for divergence, growing oscillation for dynamic instability. Example of divergence: the inverted pendulum, gravitational stiffness $`k_g \lt 0`$ (L01) larger than the spring stiffness.
 
-**Worked example: friction-induced vibration.** A mass $`m`$ on a spring $`k`$ and damper $`c`$ rests on a belt moving at speed $`V`$, pressed by a load $`P`$ ($`N = P`$). Dry friction drags the mass: $`T = f_d(V_s)P`$ with sliding speed $`V_s = V - \dot{x}`$. At low sliding speed the friction coefficient **decreases** with speed: $`f_d = f_{d0} - \alpha V_s`$, $`\alpha > 0`$. Then
+**Worked example: friction-induced vibration.** A mass $`m`$ on a spring $`k`$ and damper $`c`$ rests on a belt moving at speed $`V`$, pressed by a load $`P`$ ($`N = P`$). Dry friction drags the mass: $`T = f_d(V_s)P`$ with sliding speed $`V_s = V - \dot{x}`$. At low sliding speed the friction coefficient **decreases** with speed: $`f_d = f_{d0} - \alpha V_s`$, $`\alpha \gt 0`$. Then
 ```math
 m\ddot{x} + c\dot{x} + kx = \left(f_{d0} - \alpha(V - \dot{x})\right)P\ \Rightarrow\ \boxed{m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P}
 ```
-The right-hand side is constant: it only shifts the equilibrium ($`x_e = (f_{d0} - \alpha V)P/k`$). The falling characteristic gives a **negative field damping** $`c_f = -\alpha P`$: if $`\alpha P > c`$, $`c_T < 0`$ and the equilibrium is dynamically unstable. The oscillation grows until nonlinearity (stick–slip) limits it. Examples: violin bow on a string, brake squeal, chatter in machining.
+The right-hand side is constant: it only shifts the equilibrium ($`x_e = (f_{d0} - \alpha V)P/k`$). The falling characteristic gives a **negative field damping** $`c_f = -\alpha P`$: if $`\alpha P \gt c`$, $`c_T \lt 0`$ and the equilibrium is dynamically unstable. The oscillation grows until nonlinearity (stick–slip) limits it. Examples: violin bow on a string, brake squeal, chatter in machining.
 
 ## 13.4 Two dof: model and linearisation (pp. 201–204)
 
@@ -126,20 +126,20 @@ Test in practice: compute $`\partial F_x/\partial y`$ and $`\partial F_y/\partia
 
 **Case 1: conservative field ($`\tilde{K}_{xy} = \tilde{K}_{yx}`$).** Under the root: $`\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 + \tilde{K}_{xy}^2 \geq 0`$, so $`\lambda^2_{1,2}`$ are **real**.
 
-- **1a: $`[k_T]`$ positive definite** ($`\det > 0`$, trace $`> 0`$). Both $`\lambda^2 < 0`$: $`\lambda^2_1 = -\omega_1^2`$, $`\lambda^2_2 = -\omega_2^2`$ ("squared values"):
-  ```math
-  \lambda_{1,2} = \pm\sqrt{-\omega_1^2} = \pm i\omega_1,\qquad \lambda_{3,4} = \pm i\omega_2\quad(\text{four eigenvalues}).
-  ```
+- **1a: $`[k_T]`$ positive definite** ($`\det \gt 0`$, trace $`\gt 0`$). Both $`\lambda^2 \lt 0`$: $`\lambda^2_1 = -\omega_1^2`$, $`\lambda^2_2 = -\omega_2^2`$ ("squared values"):
+```math
+\lambda_{1,2} = \pm\sqrt{-\omega_1^2} = \pm i\omega_1,\qquad \lambda_{3,4} = \pm i\omega_2\quad(\text{four eigenvalues}).
+```
   Purely imaginary: "the system is simply stable" (stable, not asymptotically).
 
 > **In class (p. 207):** the force field couples the system: $`\omega_1`$, $`\omega_2 \neq \omega_x`$, $`\omega_y`$ (those computed without forces).
 
   Lyapunov alone gives no conclusion here (linearised only marginally stable). **Dirichlet's theorem** closes the case: in a conservative system, an equilibrium where the potential energy has a **minimum** is stable. Here $`V = \frac12\bar{\underline{z}}^T[k_T]\bar{\underline{z}}`$ with $`[k_T]`$ positive definite is a minimum, so the equilibrium is stable also for the nonlinear system.
 
-- **1b: $`[k_T]`$ not positive definite.** One $`\lambda^2 = -a_1 < 0`$ and one $`\lambda^2 = a_2 > 0`$:
-  ```math
-  \lambda_{1,2} = \pm i\sqrt{a_1},\qquad \lambda_{3,4} = \pm\sqrt{a_2}\ \Rightarrow\ \text{one real positive root: unstable, divergence}.
-  ```
+- **1b: $`[k_T]`$ not positive definite.** One $`\lambda^2 = -a_1 \lt 0`$ and one $`\lambda^2 = a_2 \gt 0`$:
+```math
+\lambda_{1,2} = \pm i\sqrt{a_1},\qquad \lambda_{3,4} = \pm\sqrt{a_2}\ \Rightarrow\ \text{one real positive root: unstable, divergence}.
+```
 
 **Case 2: non-conservative field ($`\tilde{K}_{xy} \neq \tilde{K}_{yx}`$) (pp. 207–209).** If
 ```math
@@ -152,7 +152,7 @@ i.e. the cross terms have **opposite signs** and their product is larger than th
 
 > **In class (p. 208):** the four roots in the complex plane sit at the corners of a rectangle symmetric about both axes, at angles $`\pm\psi/2`$ from the real axis: **two roots have positive real part**. In the $`x`$–$`y`$ plane the mass runs on a growing spiral (orbit). Time history (p. 209): oscillation with exponentially growing amplitude. This instability is **flutter**.
 
-Since the roots come in pairs $`\pm\lambda`$, any complex $`\lambda^2`$ gives a root with $`\mathrm{Re} > 0`$: without damping, a non-conservative field satisfying the two conditions always makes the system unstable.
+Since the roots come in pairs $`\pm\lambda`$, any complex $`\lambda^2`$ gives a root with $`\mathrm{Re} \gt 0`$: without damping, a non-conservative field satisfying the two conditions always makes the system unstable.
 
 ## 13.7 Physics of flutter
 
@@ -162,7 +162,7 @@ Adding structural damping moves the roots to the left: flutter then appears only
 
 ## Extras for a top-grade answer
 
-- **Summary of the three instabilities:** divergence = negative stiffness, one real positive root (inverted pendulum, oversteering car in L14); dynamic instability = negative damping, complex roots with $`\mathrm{Re} > 0`$ (friction, galloping of cables); flutter = non-symmetric stiffness, two complex modes merging, one going unstable (wings, railway wheelset in L14).
+- **Summary of the three instabilities:** divergence = negative stiffness, one real positive root (inverted pendulum, oversteering car in L14); dynamic instability = negative damping, complex roots with $`\mathrm{Re} \gt 0`$ (friction, galloping of cables); flutter = non-symmetric stiffness, two complex modes merging, one going unstable (wings, railway wheelset in L14).
 - **Root locus:** plotting the roots against the field intensity, flutter appears when two imaginary pairs $`\pm i\omega_1`$, $`\pm i\omega_2`$ meet (frequency coalescence) and split off the imaginary axis; divergence appears when a pair meets at the origin and one root goes along the positive real axis.
 - **Can a conservative field give flutter?** No: symmetric $`[k_T]`$ → real $`\lambda^2`$. It can only give divergence (1b).
 - **Why can't Lyapunov conclude in case 1a?** The linearised system neither decays nor grows; the small nonlinear terms decide whether the amplitude slowly grows or decays.
