@@ -8,7 +8,7 @@ import sys
 src, dst = sys.argv[1], sys.argv[2]
 text = open(src, encoding="utf-8").read()
 
-text = re.sub(r"```latex\n(.*?)\n```",
+text = re.sub(r"```(?:latex|math)\n(.*?)\n```",
               lambda m: "$$\n" + m.group(1).strip() + "\n$$", text, flags=re.S)
 text = text.replace("<byline of the exported doc>",
                     "Study guide based on the lecture notes of Proff. Bruni & Bucca")

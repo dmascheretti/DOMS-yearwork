@@ -58,6 +58,9 @@ Conventions inside each chapter:
 - **Extras for a top-grade answer**, **On your blackboard** checklist, **Likely oral questions**, **Exam** box.
 
 Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) and `notes/L01_*.md` … `notes/L14_*.md`.
+Formulas in these files use GitHub's math syntax (inline $`...`$, display ```` ```math ```` blocks), so they also
+display correctly when browsing the repository on GitHub. `notes/build/gfm_math.py to-gfm FILE` converts a file
+written with plain `$...$` / `$$...$$`; the build converts back for pandoc.
 Rebuild the PDF (needs pandoc, Node.js with Playwright; KaTeX is installed into `notes/build/.cache` on first run):
 
 ```bash
@@ -68,6 +71,6 @@ Rebuild the PDF (needs pandoc, Node.js with Playwright; KaTeX is installed into 
 
 - `study-guide/Oral_Exam_Guide_typeset.pdf` — typeset with KaTeX (best for reading/printing).
 - `study-guide/Oral_Exam_Guide_doc_export.pdf` — export of the online doc (formulas as images/text).
-- `study-guide/guide.md` — source text. Formulas are ```` ```latex ```` blocks.
+- `study-guide/guide.md` — source text. Display formulas are ```` ```math ```` blocks (rendered by GitHub).
 - `study-guide/tools/` — scripts used to convert the Markdown to PDF (pandoc + KaTeX + headless Chromium)
   and to render formulas as images. `header.html` points to a local KaTeX install; adjust the path before reuse.

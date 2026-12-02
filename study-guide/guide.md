@@ -55,7 +55,7 @@ The notes use the same 1-dof mass-spring-damper for all four, and all give mẍ 
 
 ### 3. Lagrange's equation
 
-```latex
+```math
 \frac{d}{dt}\left(\frac{\partial T}{\partial \dot x}\right) - \frac{\partial T}{\partial x} + \frac{\partial D}{\partial \dot x} + \frac{\partial V}{\partial x} = \frac{\delta W}{\delta x}
 ```
 
@@ -65,19 +65,19 @@ T = kinetic energy, D = dissipation function, V = potential energy (elastic + gr
 
 **Kinetic energy.** For n\_B rigid bodies in planar motion (König's theorem):
 
-```latex
+```math
 T = \sum_{i} \tfrac{1}{2}\left(m_i \dot x_{Gi}^2 + m_i \dot y_{Gi}^2 + J_i \dot\theta_i^2\right)
 ```
 
 Each position depends on x only, so ẋ\_Gi = λ\_mix(x) ẋ, where λ is the **Jacobian** (derivative of the kinematic relationship). Substituting:
 
-```latex
+```math
 T = \tfrac{1}{2}\, m(x)\, \dot x^2, \qquad m(x) = \sum_i \left(m_i \lambda_{mix}^2 + m_i \lambda_{miy}^2 + J_i \lambda_{mi\theta}^2\right)
 ```
 
 m(x) is the **generalised mass**. It is constant only if all kinematic relationships are linear. Applying Lagrange:
 
-```latex
+```math
 \frac{d}{dt}\left(\frac{\partial T}{\partial \dot x}\right) - \frac{\partial T}{\partial x} = m(x)\ddot x + \tfrac{1}{2}\frac{dm}{dx}\dot x^2
 ```
 
@@ -89,7 +89,7 @@ m(x) is the **generalised mass**. It is constant only if all kinematic relations
 
 Result:
 
-```latex
+```math
 m(x)\ddot x + \tfrac{1}{2}\frac{dm}{dx}\dot x^2 + c(x)\dot x - f_c(x) = f(x,t)
 ```
 
@@ -111,7 +111,7 @@ m(x)\ddot x + \tfrac{1}{2}\frac{dm}{dx}\dot x^2 + c(x)\dot x - f_c(x) = f(x,t)
 
 **Why potential energy needs second order.** The force is −∂V/∂x, so to get a force linear in x you need V up to x². Expand the spring elongation: Δ\_i(x) ≈ Δ\_i0 + λ\_ki x + ½ ν\_ki x², then square it:
 
-```latex
+```math
 V_{el} \approx \tfrac{1}{2}k_i\Delta_{i0}^2 + k_i\Delta_{i0}\lambda_{ki}x + \tfrac{1}{2}\left(k_i\lambda_{ki}^2 + k_i\Delta_{i0}\nu_{ki}\right)x^2
 ```
 
@@ -125,7 +125,7 @@ The second-order stiffness exists only if the spring is **preloaded** (Δ\_i0 �
 
 **Final linearised 1-dof equation:**
 
-```latex
+```math
 m_0\ddot x + c_0\dot x + k\,x = f_0(t), \qquad k = k_{el}^{I} + k_{el}^{II} + k_g
 ```
 
@@ -135,7 +135,7 @@ m_0\ddot x + c_0\dot x + k\,x = f_0(t), \qquad k = k_{el}^{I} + k_{el}^{II} + k_
 
 Define the derivative of a scalar with respect to a vector as a row vector. Key result for symmetric \[A\]:
 
-```latex
+```math
 \frac{\partial}{\partial \underline{x}}\left(\underline{x}^T[A]\underline{x}\right) = 2\,\underline{x}^T[A]
 ```
 
@@ -147,7 +147,7 @@ Systematic recipe (memorise the pattern):
 4. Gravity → **\[k\_g\] = Σ m\_i g \[ν\_hi\]** (Hessian of the c.o.m. height).
 5. Forces δy\_f = \[λ\_f\] δx → **f = \[λ\_f\]ᵀ F**.
 
-```latex
+```math
 [m]\ddot{\underline{x}} + [c]\dot{\underline{x}} + [k]\underline{x} = \underline{f}(t)
 ```
 
@@ -188,7 +188,7 @@ All Jacobians are evaluated at equilibrium. \[m\] and \[k\] come out symmetric b
 
 Try x = x₀ e^{λt} in mẍ + cẋ + kx = 0, which gives the characteristic equation mλ² + cλ + k = 0:
 
-```latex
+```math
 \lambda_{1,2} = -\frac{c}{2m} \pm \sqrt{\left(\frac{c}{2m}\right)^2 - \frac{k}{m}}
 ```
 
@@ -210,7 +210,7 @@ x(t) = x\_g(t) + x\_p(t). With damping x\_g dies out, so x\_p is the **steady-st
 
 **Complex trick:** write the cos equation and the sin equation, multiply the second by i and add: mẍ\* + cẋ\* + kx\* = F e^{iΩt}. Try x\* = X e^{iΩt}:
 
-```latex
+```math
 \left(-\Omega^2 m + i\Omega c + k\right) X = F \quad\Rightarrow\quad X = G(i\Omega)\,F, \quad G(i\Omega) = \frac{1}{k - \Omega^2 m + i\Omega c}
 ```
 
@@ -218,7 +218,7 @@ The real response is x\_p = |X| cos(Ωt + ψ): same frequency as the force, ampl
 
 Non-dimensional form (useful on the blackboard):
 
-```latex
+```math
 G(i\Omega) = \frac{1/k}{1 - (\Omega/\omega)^2 + 2ih\,(\Omega/\omega)}
 ```
 
@@ -236,7 +236,7 @@ Sketch the Bode diagram (magnitude and phase) for h = 0, 0.05, 0.1, 0.707 and be
 
 &#91;m\]ẍ + \[k\]x = 0. Try x = x₀ e^{iωt}:
 
-```latex
+```math
 \left(-\omega^2 [m] + [k]\right)\underline{x}_0 = \underline{0}, \qquad \det\left(-\omega^2[m] + [k]\right) = 0
 ```
 
@@ -246,7 +246,7 @@ The determinant is a polynomial of degree 2n in ω: n natural frequencies ω₁ 
 
 General free motion:
 
-```latex
+```math
 \underline{x}(t) = \sum_{j=1}^{n} \underline{x}_0^{(j)}\, C_j \cos(\omega_j t + \varphi_j)
 ```
 
@@ -266,7 +266,7 @@ Try x = x₀ e^{λt}: det(λ²\[m\] + λ\[c\] + \[k\]) = 0, giving 2n complex λ
 
 ### 5. n dof: forced harmonic response and the FRF matrix
 
-```latex
+```math
 \left(-\Omega^2[m] + i\Omega[c] + [k]\right)\underline{X} = \underline{F} \quad\Rightarrow\quad \underline{X} = [G(i\Omega)]\,\underline{F}
 ```
 
@@ -313,13 +313,13 @@ Any periodic force is a Fourier series f(t) = F₀ + Σ(A\_k cos kΩ₀t + B\_k 
 
 Any non-singular \[A\] defines new coordinates. The best choice makes the matrices diagonal, and that choice is \[Φ\] (non-singular, as shown in L02). Substitute x = \[Φ\]q and ẋ = \[Φ\]q̇ in T, D, V, δW:
 
-```latex
+```math
 T = \tfrac{1}{2}\dot{\underline{q}}^T[\Phi]^T[m][\Phi]\dot{\underline{q}}, \quad V = \tfrac{1}{2}\underline{q}^T[\Phi]^T[k][\Phi]\underline{q}, \quad \delta W = \delta\underline{q}^T[\Phi]^T\underline{f}
 ```
 
 Apply Lagrange with q as coordinates:
 
-```latex
+```math
 [\Phi]^T[m][\Phi]\,\ddot{\underline{q}} + [\Phi]^T[c][\Phi]\,\dot{\underline{q}} + [\Phi]^T[k][\Phi]\,\underline{q} = [\Phi]^T\underline{f}
 ```
 
@@ -327,7 +327,7 @@ Apply Lagrange with q as coordinates:
 
 Write the eigenproblem for modes j and i:
 
-```latex
+```math
 -\omega_j^2[m]\underline{x}_0^{(j)} + [k]\underline{x}_0^{(j)} = 0, \qquad -\omega_i^2[m]\underline{x}_0^{(i)} + [k]\underline{x}_0^{(i)} = 0
 ```
 
@@ -335,7 +335,7 @@ Write the eigenproblem for modes j and i:
 2. Transpose the first. Because \[m\] and \[k\] are symmetric, x₀^(i)ᵀ\[m\]x₀^(j) = x₀^(j)ᵀ\[m\]x₀^(i), and the same for \[k\].
 3. Subtract the two equations. The stiffness terms cancel:
 
-```latex
+```math
 \left(\omega_i^2 - \omega_j^2\right)\,\underline{x}_0^{(j)T}[m]\,\underline{x}_0^{(i)} = 0
 ```
 
@@ -347,7 +347,7 @@ So the modal mass matrix and modal stiffness matrix are **diagonal**. The proof 
 
 Not in general. The key case is **proportional (Rayleigh) damping**:
 
-```latex
+```math
 [c] = \alpha[m] + \beta[k] \quad\Rightarrow\quad [\Phi]^T[c][\Phi] = \alpha[\bar m] + \beta[\bar k]
 ```
 
@@ -355,7 +355,7 @@ Not in general. The key case is **proportional (Rayleigh) damping**:
 
 With diagonal matrices, each modal coordinate obeys:
 
-```latex
+```math
 \bar m_i\,\ddot q_i + \bar c_i\,\dot q_i + \bar k_i\,q_i = \bar f_i(t), \qquad \bar f_i = \underline{x}_0^{(i)T}\underline{f}, \qquad \omega_i^2 = \bar k_i/\bar m_i
 ```
 
@@ -425,13 +425,13 @@ Modal damping ratio: h\_i = c̄\_i / (2√(k̄\_i m̄\_i)).
 
 One harmonic force F\_k e^{iΩt} on coordinate k. In modal coordinates (assuming damping is diagonalised), the modal force on mode i is x₀k^(i) F\_k:
 
-```latex
+```math
 \bar m_{ii}\ddot q_i + \bar c_{ii}\dot q_i + \bar k_{ii} q_i = x_{0k}^{(i)} F_k e^{i\Omega t} \;\Rightarrow\; Q_i = \frac{x_{0k}^{(i)} F_k}{-\Omega^2\bar m_{ii} + i\Omega\bar c_{ii} + \bar k_{ii}}
 ```
 
 The response at j is x\_j = Σ x₀j^(i) q\_i, so:
 
-```latex
+```math
 G_{jk}(i\Omega) = \sum_{i=1}^{n} \frac{x_{0j}^{(i)}\,x_{0k}^{(i)}}{-\Omega^2\bar m_{ii} + i\Omega\bar c_{ii} + \bar k_{ii}}
 ```
 
@@ -457,7 +457,7 @@ If the modes are **well separated** and the system is **lightly damped**, near e
 
 **Method A: residual minimisation (more accurate, needs a computer)**
 
-```latex
+```math
 G_{jk}(i\Omega) \approx \frac{A_j + iB_j}{-\Omega^2\bar m_{ii} + i\Omega\bar c_{ii} + \bar k_{ii}} + (C_j + iD_j) + \frac{E_j + iF_j}{\Omega^2}
 ```
 
@@ -538,7 +538,7 @@ Tensile test: real materials show a nonlinear curve with hysteresis (energy diss
 
 Isotropic linear elastic law (generalised Hooke's law):
 
-```latex
+```math
 \varepsilon_x = \frac{1}{E}\left[\sigma_x - \nu(\sigma_y + \sigma_z)\right], \quad \gamma_{xy} = \frac{\tau_{xy}}{G}, \quad G = \frac{E}{2(1+\nu)}
 ```
 
@@ -602,7 +602,7 @@ For sections with two axes of symmetry the three are **decoupled**: study them s
 3. Expand N(x+dx) = N + (∂N/∂x)dx, so ∂N/∂x = m ∂²u/∂t².
 4. Substitute N:
 
-```latex
+```math
 EA\,\frac{\partial^2 u}{\partial x^2} = m\,\frac{\partial^2 u}{\partial t^2} \quad\Longleftrightarrow\quad \frac{\partial^2 u}{\partial t^2} = c^2\frac{\partial^2 u}{\partial x^2}, \qquad c = \sqrt{\frac{EA}{m}} = \sqrt{\frac{E}{\rho}}
 ```
 
@@ -612,7 +612,7 @@ c depends only on the material, not on the section. For steel, c ≈ 5000 m/s. T
 
 ### 2. Propagative solution (d'Alembert)
 
-```latex
+```math
 u(x,t) = f_1(x - ct) + f_2(x + ct)
 ```
 
@@ -622,13 +622,13 @@ Check: both terms satisfy the equation with f'' on each side. Interpretation: f�
 
 In a finite beam, waves reflect at the ends and interfere, giving standing waves: u(x, t) = α(x)β(t). Substituting:
 
-```latex
+```math
 \frac{\ddot\beta(t)}{\beta(t)} = c^2\,\frac{\alpha''(x)}{\alpha(x)} = -\omega^2
 ```
 
 The left side depends only on t, the right only on x, so both equal a constant. It must be **negative** (−ω²): a positive constant would give exponentially growing β(t), impossible for a conservative stable system.
 
-```latex
+```math
 \ddot\beta + \omega^2\beta = 0 \Rightarrow \beta = C\cos(\omega t + \varphi); \qquad \alpha'' + \left(\frac{\omega}{c}\right)^2\alpha = 0 \Rightarrow \alpha = A\cos\frac{\omega x}{c} + B\sin\frac{\omega x}{c}
 ```
 
@@ -638,7 +638,7 @@ This is valid for any boundary conditions. The boundary conditions give the natu
 
 u(0, t) = 0 gives A = 0. u(L, t) = 0 gives B sin(ωL/c) = 0. B = 0 is the trivial solution, so:
 
-```latex
+```math
 \sin\frac{\omega L}{c} = 0 \;\Rightarrow\; \omega_k = \frac{k\pi}{L}\,c = \frac{k\pi}{L}\sqrt{\frac{E}{\rho}}, \qquad \alpha_k(x) = \sin\frac{k\pi x}{L}, \quad k = 1, 2, \dots
 ```
 
@@ -693,13 +693,13 @@ A free end means zero axial force, which is a **natural** boundary condition (on
 
 Sections stay plane and **perpendicular to the deformed axis**, so the rotation is α = ∂w/∂x. A point at height z moves by u = −z ∂w/∂x. Then:
 
-```latex
+```math
 \varepsilon_x = -z\frac{\partial^2 w}{\partial x^2}, \qquad \sigma_x = -Ez\frac{\partial^2 w}{\partial x^2}
 ```
 
 Stress is linear across the section (zero on the neutral axis). Integrating over the section: N = 0 (stress is antisymmetric in z), and the moment is
 
-```latex
+```math
 M = EI\,\frac{\partial^2 w}{\partial x^2}, \qquad I = \int_A z^2\,dA
 ```
 
@@ -713,7 +713,7 @@ Element dx with T, M on each face and inertia force m dx ∂²w/∂t² (no inert
 2. **Vertical force balance:** ∂T/∂x = −m ∂²w/∂t².
 3. Combine with M = EI ∂²w/∂x²:
 
-```latex
+```math
 EI\,\frac{\partial^4 w}{\partial x^4} + m\,\frac{\partial^2 w}{\partial t^2} = 0
 ```
 
@@ -723,13 +723,13 @@ The notes write it as EI w'''' = −m ẅ, the same equation. Unlike the axial c
 
 w = α(x)β(t), separation constant −ω²:
 
-```latex
+```math
 \ddot\beta + \omega^2\beta = 0, \qquad \alpha^{IV} - \gamma^4\alpha = 0, \quad \gamma^4 = \frac{m\,\omega^2}{EI}
 ```
 
 Try α = e^{λx}: λ⁴ = γ⁴, so λ = ±iγ, ±γ. Choosing the constants so that α is real:
 
-```latex
+```math
 \alpha(x) = A\cos\gamma x + B\sin\gamma x + C\cosh\gamma x + D\sinh\gamma x
 ```
 
@@ -749,7 +749,7 @@ At a clamp you cannot write natural conditions: the unknown reaction force and m
 
 At x = 0: w = 0 gives A + C = 0, and w'' = 0 gives −A + C = 0, so A = C = 0. At x = L: B sinγL + D sinhγL = 0 and −B sinγL + D sinhγL = 0, so D sinhγL = 0 and D = 0 (sinh is zero only at 0). Non-trivial solution: sinγL = 0.
 
-```latex
+```math
 \gamma_k L = k\pi \;\Rightarrow\; \omega_k = \left(\frac{k\pi}{L}\right)^2\sqrt{\frac{EI}{m}}, \qquad \alpha_k = \sin\frac{k\pi x}{L}
 ```
 
@@ -759,7 +759,7 @@ Same mode shapes as the clamped–clamped axial bar, but frequencies grow with *
 
 Clamped at 0, free at L. The four conditions give \[H(γ)\]{A, B, C, D} = 0, a homogeneous system. Non-trivial solutions require
 
-```latex
+```math
 \det[H(\gamma)] = 0 \quad\Rightarrow\quad \cos\gamma L\,\cosh\gamma L = -1 \;\text{(cantilever)}
 ```
 
@@ -805,13 +805,13 @@ Beam on three supports (A pinned, C pinned in the middle, B pinned): one solutio
 
 A section rotates by ϑ(x). A point (y, z) moves by u = 0, v = −zϑ, w = yϑ. So the only strains are shears:
 
-```latex
+```math
 \gamma_{xy} = -z\,\frac{\partial\vartheta}{\partial x}, \quad \gamma_{zx} = y\,\frac{\partial\vartheta}{\partial x} \quad\Rightarrow\quad \tau = G\,r\,\frac{\partial\vartheta}{\partial x}
 ```
 
 The total shear stress is circumferential and proportional to the distance r from the centre. No normal stress, so N = 0 and M = 0: torsion is decoupled from axial and bending. Shear forces are zero by antisymmetry. Integrating the moment of the stresses:
 
-```latex
+```math
 M_t = G I_P\,\frac{\partial\vartheta}{\partial x}, \qquad I_P = \int_A (y^2 + z^2)\,dA = \frac{\pi D^4}{32}\;\text{(solid)}, \quad \frac{\pi(D_e^4 - D_i^4)}{32}\;\text{(hollow)}
 ```
 
@@ -821,7 +821,7 @@ For non-circular sections: M\_t = G I\_T ∂ϑ/∂x, with I\_T (torsional consta
 
 Element dx: M\_t(x) on the left, M\_t(x+dx) on the right, and inertia moment ρ I\_P dx ∂²ϑ/∂t². D'Alembert:
 
-```latex
+```math
 \frac{\partial M_t}{\partial x} = \rho I_P\frac{\partial^2\vartheta}{\partial t^2} \;\Rightarrow\; G I_T\frac{\partial^2\vartheta}{\partial x^2} = \rho I_P\frac{\partial^2\vartheta}{\partial t^2}, \qquad c = \sqrt{\frac{G I_T}{\rho I_P}}
 ```
 
@@ -865,7 +865,7 @@ Fixed–fixed: ω\_k = kπc/L. Fixed–free: ω\_k = (2k−1)πc/(2L).
 
 ### 1. Modal expansion and truncation
 
-```latex
+```math
 w(x,t) = \sum_{k=1}^{\infty}\varphi_k(x)\,q_k(t) \;\approx\; \sum_{k=1}^{n}\varphi_k(x)\,q_k(t) = \underline{\Phi}^T(x)\,\underline{q}(t)
 ```
 
@@ -880,7 +880,7 @@ For the pinned–pinned beam φ\_k = sin(kπx/L): the expansion is a Fourier sin
 
 **Kinetic energy.** T = ½∫ m (∂w/∂t)² dx. Substitute ∂w/∂t = Φᵀq̇:
 
-```latex
+```math
 T = \tfrac{1}{2}\dot{\underline q}^T[\bar m]\dot{\underline q}, \qquad [\bar m] = \int_0^L \underline\Phi(x)\,m\,\underline\Phi^T(x)\,dx
 ```
 
@@ -888,7 +888,7 @@ Pinned–pinned: m̄\_ij = m∫sin(iπx/L)sin(jπx/L)dx = mL/2 if i = j, 0 other
 
 **Potential energy.** Gravity cancels with the static elastic preload if you measure w from static equilibrium (same argument as L01). Clapeyron's theorem: dV = ½ M dϑ, with dϑ = w'' dx and M = EI w'' (shear deformation neglected):
 
-```latex
+```math
 V = \tfrac{1}{2}\int_0^L EI\left(\frac{\partial^2 w}{\partial x^2}\right)^2 dx = \tfrac{1}{2}\underline q^T[\bar k]\underline q, \qquad [\bar k] = \int_0^L \underline\Phi''(x)\,EI\,\underline\Phi''^T(x)\,dx
 ```
 
@@ -896,7 +896,7 @@ Pinned–pinned: k̄\_ii = EI (iπ/L)⁴ L/2, off-diagonal 0. Check: ω\_i = √
 
 **Damping.** Real dissipation (material hysteresis, air) is too complex to model. Use an equivalent diagonal viscous damping matched to measured damping ratios (L04):
 
-```latex
+```math
 \bar c_{ii} = h_i\,c_{cr,i} = 2h_i\,\bar m_{ii}\,\omega_i = 2h_i\sqrt{\bar k_{ii}\,\bar m_{ii}}
 ```
 
@@ -956,7 +956,7 @@ Final result: \[m̄\]q̈ + \[c̄\]q̇ + \[k̄\]q = f̄(t), all diagonal, so n in
 
 Put a node at every **discontinuity**: change of section, junction of beams with different directions, lumped mass, spring or damper. Then limit the element length. FEM is **exact for static nodal loads**, and in dynamics each element must work in its **quasi-static** range, well below its own first frequency:
 
-```latex
+```math
 \Omega_{max} < \omega_{1,k} = \left(\frac{\pi}{L_k}\right)^2\sqrt{\frac{EJ}{m}} \quad\Rightarrow\quad L_k < \sqrt{\frac{\pi^2}{\Omega_{max}}\sqrt{\frac{EJ}{m}}}
 ```
 
@@ -972,13 +972,13 @@ Element dofs in local axes: x\_k^L = {u\_i, v\_i, ϑ\_i, u\_j, v\_j, ϑ\_j}.
 
 **Axial:** linear, u(ξ) = a + bξ. Imposing u(0) = u\_i and u(L) = u\_j:
 
-```latex
+```math
 u(\xi,t) = \left(1 - \frac{\xi}{L}\right)u_i + \frac{\xi}{L}\,u_j
 ```
 
 **Bending:** cubic, v(ξ) = a + bξ + cξ² + dξ³. Four conditions: v and ∂v/∂ξ at both nodes. This gives the Hermite cubics:
 
-```latex
+```math
 f_{v1} = 1 - 3\frac{\xi^2}{L^2} + 2\frac{\xi^3}{L^3}, \quad f_{v2} = \xi - 2\frac{\xi^2}{L} + \frac{\xi^3}{L^2}, \quad f_{v3} = 3\frac{\xi^2}{L^2} - 2\frac{\xi^3}{L^3}, \quad f_{v4} = -\frac{\xi^2}{L} + \frac{\xi^3}{L^2}
 ```
 
@@ -988,17 +988,17 @@ In matrix form: u = f\_uᵀ x\_k^L and v = f\_vᵀ x\_k^L.
 
 ### Step 5: element matrices
 
-```latex
+```math
 T_k = \tfrac{1}{2}\int_0^{L}m\left(\dot u^2 + \dot v^2\right)d\xi \Rightarrow [m_k^L] = \int_0^L m\,\underline f_u\underline f_u^T d\xi + \int_0^L m\,\underline f_v\underline f_v^T d\xi
 ```
 
-```latex
+```math
 V_k = \tfrac{1}{2}\int_0^L EA\,(u')^2 d\xi + \tfrac{1}{2}\int_0^L EJ\,(v'')^2 d\xi \Rightarrow [k_k^L] = \int_0^L EA\,\underline f_u'\underline f_u'^T d\xi + \int_0^L EJ\,\underline f_v''\underline f_v''^T d\xi
 ```
 
 Results to recognise (bending part, dofs v\_i, ϑ\_i, v\_j, ϑ\_j):
 
-```latex
+```math
 [k^{bend}] = \frac{EJ}{L^3}\begin{bmatrix} 12 & 6L & -12 & 6L \\ 6L & 4L^2 & -6L & 2L^2 \\ -12 & -6L & 12 & -6L \\ 6L & 2L^2 & -6L & 4L^2 \end{bmatrix}, \qquad [k^{ax}] = \frac{EA}{L}\begin{bmatrix}1 & -1\\-1 & 1\end{bmatrix}
 ```
 
@@ -1010,7 +1010,7 @@ Consistent mass: axial mL\[1/3 1/6; 1/6 1/3\]; bending mL × \[13/35, 11L/210, 9
 
 For an element at angle α to x\_G, at each node:
 
-```latex
+```math
 \begin{Bmatrix}u_L\\v_L\\\vartheta_L\end{Bmatrix} = \begin{bmatrix}\cos\alpha & \sin\alpha & 0\\ -\sin\alpha & \cos\alpha & 0\\ 0 & 0 & 1\end{bmatrix}\begin{Bmatrix}u_G\\v_G\\\vartheta_G\end{Bmatrix}
 ```
 
@@ -1020,7 +1020,7 @@ For an element at angle α to x\_G, at each node:
 
 Order all nodal dofs in x = {x\_f; x\_c} (free first, constrained last). The **extraction matrix** \[E\_k\] picks out the element's dofs: x\_k^G = \[E\_k\]x. Then
 
-```latex
+```math
 [m] = \sum_k [E_k]^T[m_k^G][E_k], \qquad [k] = \sum_k [E_k]^T[k_k^G][E_k], \qquad \underline f = \sum_k [E_k]^T\underline F_k^G + \ldots
 ```
 
@@ -1032,7 +1032,7 @@ In practice: each element's 6×6 block is added into the rows and columns of its
 
 ### Step 9: partition
 
-```latex
+```math
 \begin{bmatrix}[m_{ff}] & [m_{fc}]\\ [m_{cf}] & [m_{cc}]\end{bmatrix}\begin{Bmatrix}\ddot{\underline x}_f\\ \ddot{\underline x}_c\end{Bmatrix} + \ldots = \begin{Bmatrix}\underline f_f\\ \underline f_c + \underline R\end{Bmatrix}
 ```
 
@@ -1044,7 +1044,7 @@ First row: x\_c is known (often zero), so solve \[m\_ff\]ẍ\_f + \[c\_ff\]ẋ\_
 - **Forced response:** X₀ = \[G(iΩ)\]F₀ with \[G\] = (−Ω²\[m\_ff\] + iΩ\[c\_ff\] + \[k\_ff\])⁻¹.
 - **Imposed motion of constraints** (e.g. ground or support motion):
 
-```latex
+```math
 \underline X_0 = -\left(-\Omega^2[m_{ff}] + i\Omega[c_{ff}] + [k_{ff}]\right)^{-1}\left(-\Omega^2[m_{fc}] + i\Omega[c_{fc}] + [k_{fc}]\right)\underline X_{c0} = [G_c(i\Omega)]\,\underline X_{c0}
 ```
 
@@ -1097,13 +1097,13 @@ Master element: a cube in natural coordinates (ξ, η, ζ) ∈ \[−1, 1\]³, no
 
 Trilinear shape functions, f\_i = 1 at node i and 0 at the others (f\_i(ξ\_j, η\_j, ζ\_j) = δ\_ij):
 
-```latex
+```math
 f_i(\xi,\eta,\zeta) = \tfrac{1}{8}(1 + \xi\xi_i)(1 + \eta\eta_i)(1 + \zeta\zeta_i), \qquad \underline u = \{u, v, w\}^T = [f]\,\underline x_k
 ```
 
 ### 3. Mass matrix
 
-```latex
+```math
 T_k = \tfrac{1}{2}\int_{Vol}\dot{\underline u}^T\rho\,\dot{\underline u}\,dVol \;\Rightarrow\; [M_k] = \int_{Vol}[f]^T\rho\,[f]\,dVol \quad (24\times24,\ \text{symmetric, constant})
 ```
 
@@ -1113,7 +1113,7 @@ T_k = \tfrac{1}{2}\int_{Vol}\dot{\underline u}^T\rho\,\dot{\underline u}\,dVol \
 
 **Constitutive law:** σ = \[E\]ε. \[E\] is block-diagonal: the normal block
 
-```latex
+```math
 [E_1] = \frac{E}{(1+\nu)(1-2\nu)}\begin{bmatrix}1-\nu & \nu & \nu\\ \nu & 1-\nu & \nu\\ \nu & \nu & 1-\nu\end{bmatrix}
 ```
 
@@ -1121,7 +1121,7 @@ and G on the diagonal of the shear block. It is the inverse of the generalised H
 
 **Strain–displacement:** ε = \[D\]u, where \[D\] is the differential operator (∂/∂x on u, ∂/∂y on v, ∂/∂z on w, and the pairs for the shears). Then ε = \[D\]\[f\]x\_k = \[B\]x\_k:
 
-```latex
+```math
 V_k = \tfrac{1}{2}\underline x_k^T\left(\int_{Vol}[B]^T[E][B]\,dVol\right)\underline x_k, \qquad [K_k] = \int_{Vol}[B]^T[E][B]\,dVol
 ```
 
@@ -1131,7 +1131,7 @@ Assembly follows the same rules as beam elements (no local/global rotation neede
 
 A real element is a distorted hexahedron. Map the master cube onto it using the node coordinates:
 
-```latex
+```math
 x(\xi,\eta,\zeta) = \sum_{i=1}^{8}N_i\,x_i, \quad y = \sum N_i\,y_i, \quad z = \sum N_i\,z_i
 ```
 
@@ -1141,7 +1141,7 @@ Two issues:
 
 1. &#91;B\] needs derivatives with respect to x, y, z, but f\_i are functions of ξ, η, ζ. Chain rule:
 
-```latex
+```math
 \begin{Bmatrix}\partial f_i/\partial\xi\\ \partial f_i/\partial\eta\\ \partial f_i/\partial\zeta\end{Bmatrix} = [J]\begin{Bmatrix}\partial f_i/\partial x\\ \partial f_i/\partial y\\ \partial f_i/\partial z\end{Bmatrix} \;\Rightarrow\; \begin{Bmatrix}\partial f_i/\partial x\\ \vdots\end{Bmatrix} = [J]^{-1}\begin{Bmatrix}\partial f_i/\partial\xi\\ \vdots\end{Bmatrix}
 ```
 
@@ -1181,7 +1181,7 @@ Two issues:
 
 v\_P = v\_G + ω ∧ (P − G) holds in 3D too. In components, the cross product becomes a skew-symmetric matrix:
 
-```latex
+```math
 \underline v_P = \underline v_G + [\tilde x_{PG}]\,\underline\omega, \qquad [\tilde x_{PG}] = \begin{bmatrix}0 & z & -y\\ -z & 0 & x\\ y & -x & 0\end{bmatrix}
 ```
 
@@ -1195,7 +1195,7 @@ T = ½∫ρ v\_Pᵀv\_P dVol. Substitute v\_P and expand into four terms:
 2. and 3. cross terms with ∫ρ\[x̃\_PG\]dVol = first moments about G = **0** (G is the centre of mass)
 3. ½ωᵀ(∫ρ\[x̃\]ᵀ\[x̃\]dVol)ω = ½ωᵀ\[J\_G\]ω
 
-```latex
+```math
 T = \tfrac{1}{2}m\,\underline v_G^T\underline v_G + \tfrac{1}{2}\underline\omega^T[J_G]\underline\omega \quad\text{(König)}, \qquad [J_G] = \begin{bmatrix}J_{xx} & J_{xy} & J_{xz}\\ J_{yx} & J_{yy} & J_{yz}\\ J_{zx} & J_{zy} & J_{zz}\end{bmatrix}
 ```
 
@@ -1214,7 +1214,7 @@ Three successive rotations, in this order:
 
 The order matters because finite rotations are **not commutative**. Each step is a planar rotation matrix, so:
 
-```latex
+```math
 \underline a^L = [\Lambda_{LG}]\,\underline a^G, \qquad [\Lambda_{LG}] = [\Lambda_{II\text{-}L}][\Lambda_{I\text{-}II}][\Lambda_{G\text{-}I}], \qquad [\Lambda_{GL}] = [\Lambda_{LG}]^{-1} = [\Lambda_{LG}]^T
 ```
 
@@ -1222,7 +1222,7 @@ The product of orthogonal matrices is orthogonal, so the inverse is the transpos
 
 **Angular velocity.** ω is the sum of σ̇ along x\_G, β̇ along y\_I and ρ̇ along z\_II = z\_L. Projecting each on the global or local axes:
 
-```latex
+```math
 \underline\omega^G = [A_G]\,\dot{\underline\theta}, \qquad \underline\omega^L = [A_L]\,\dot{\underline\theta}, \qquad \underline\theta = \{\sigma, \beta, \rho\}^T
 ```
 
@@ -1232,13 +1232,13 @@ The derivatives of the Cardan angles are **not** the components of ω: you need 
 
 x = {x\_O^G; θ}: 3 translations of a point O + 3 Cardan angles. Write T in the most convenient frames (translation in global, rotation in local, where \[J\_G^L\] is constant):
 
-```latex
+```math
 T = \tfrac{1}{2}\underline v_G^{G\,T}[m]\underline v_G^G + \tfrac{1}{2}\underline\omega^{L\,T}[J_G^L]\underline\omega^L = \tfrac{1}{2}\dot{\underline x}^T[M(\underline x)]\dot{\underline x}
 ```
 
 If O ≠ G, v\_G = ẋ\_O + \[Λ\_GL\]\[x̃\_G^L\]\[A\_L\]θ̇, which couples translations and rotations in \[M\]. The rotational block contains the **inertia tensor about O** (3D parallel-axis theorem):
 
-```latex
+```math
 [J_O^L] = [\tilde x_G^L]^T[m][\tilde x_G^L] + [J_G^L]
 ```
 
@@ -1292,7 +1292,7 @@ Trick: keep all 6 coordinates, x = {x\_c; x\_f} with x\_c = 0 (5 constrained) an
 
 ### 1. Setting
 
-```latex
+```math
 m_s\ddot x + c_s\dot x + k_s x = F(x, \dot x) \qquad [m_s]\ddot{\underline x} + [c_s]\dot{\underline x} + [k_s]\underline x = \underline F(\underline x, \dot{\underline x})
 ```
 
@@ -1320,7 +1320,7 @@ A linear system has one equilibrium and stability independent of the perturbatio
 
 Equilibria: k\_s x\_e = F(x\_e, 0) (nonlinear, possibly several solutions). Linearise around each:
 
-```latex
+```math
 k_f = -\left.\frac{\partial F}{\partial x}\right|_e, \quad c_f = -\left.\frac{\partial F}{\partial \dot x}\right|_e \;\Rightarrow\; m_s\ddot x + (c_s + c_f)\dot x + (k_s + k_f)x = 0
 ```
 
@@ -1336,7 +1336,7 @@ Sketch both time histories: monotonic growth for divergence, growing oscillation
 
 **Worked example: friction-induced self-excited vibration.** Slider (m, c, k) on a belt moving at V, pressed by load P. Dry friction T = f\_d(V\_s)N with N = P and sliding speed V\_s = V − ẋ. At low speed the friction coefficient decreases with speed: f\_d = f\_d0 − αV\_s. Then:
 
-```latex
+```math
 m\ddot x + (c - \alpha P)\dot x + kx = (f_{d0} - \alpha V)P
 ```
 
@@ -1346,7 +1346,7 @@ The right side is constant (it only shifts the equilibrium). The falling frictio
 
 Equilibria from \[k\_s\]x\_e = F(x\_e, 0). Linearise:
 
-```latex
+```math
 [K_F] = -\left.\frac{\partial\underline F}{\partial\underline x}\right|_e, \quad [C_F] = -\left.\frac{\partial\underline F}{\partial\dot{\underline x}}\right|_e \;\Rightarrow\; [M_s]\ddot{\underline x} + [C_T]\dot{\underline x} + [K_T]\underline x = 0
 ```
 
@@ -1356,7 +1356,7 @@ Stability: det(λ²\[M\_s\] + λ\[C\_T\] + \[K\_T\]) = 0, a polynomial of degree
 
 Point mass in the plane, F = F(x) only, \[C\_s\] = 0, so \[C\_F\] = 0. With K̃ = K\_T/m\_s:
 
-```latex
+```math
 \lambda^4 + \lambda^2(\tilde K_{xx} + \tilde K_{yy}) + (\tilde K_{xx}\tilde K_{yy} - \tilde K_{xy}\tilde K_{yx}) = 0 \;\Rightarrow\; \lambda^2 = -\frac{\tilde K_{xx} + \tilde K_{yy}}{2} \pm \sqrt{\left(\frac{\tilde K_{xx} - \tilde K_{yy}}{2}\right)^2 + \tilde K_{xy}\tilde K_{yx}}
 ```
 
@@ -1412,7 +1412,7 @@ In words, the flutter conditions (4.24) are: the cross-coupling terms have oppos
 
 **Brush model.** Each element of the tread is a bristle with local stiffness: τ(ξ) = C u(ξ). Velocity of the bristle tip: v = v\_C − ωR + v\_C du/dξ. In adhesion v = 0:
 
-```latex
+```math
 \frac{du}{d\xi} = -\frac{v_C - \omega R}{v_C} = -\varepsilon_l, \qquad \varepsilon_l = \frac{v_C - \omega R}{v_C}\;\text{(longitudinal creepage)}, \qquad \tau(\xi) = -C\,\varepsilon_l\,\xi
 ```
 
@@ -1428,7 +1428,7 @@ Assumptions: small steer and slip angles, constant speed V, no traction or braki
 
 **With slip angles:** δ = L/R + α\_f − α\_r. Linear tyres: T\_tf = C\_f α\_f and T\_tr = C\_r α\_r (C = **cornering stiffness**, in N/rad). Equilibrium with the centrifugal force mV²/R: T\_tf = mV²b/(RL) and T\_tr = mV²a/(RL). Substituting:
 
-```latex
+```math
 \delta = \frac{L}{R}\left(1 + KV^2\right), \qquad K = \frac{m}{L^2}\left(\frac{b}{C_f} - \frac{a}{C_r}\right)\;\text{(understeer coefficient)}
 ```
 
@@ -1442,13 +1442,13 @@ More understeer if: G moves forward (smaller a, larger b), C\_f decreases, or C\
 
 **Stability (2 states).** State z = {β, ψ̇}: β = body sideslip angle, ψ̇ = yaw rate. Position does not matter, only velocities. Lateral acceleration a\_G = V(β̇ + ψ̇). Slip angles: α\_f = δ − β − aψ̇/V and α\_r = −β + bψ̇/V. Equations:
 
-```latex
+```math
 T_{tf} + T_{tr} = mV(\dot\beta + \dot\psi), \qquad aT_{tf} - bT_{tr} = J_G\ddot\psi \;\Rightarrow\; [A]\dot{\underline z} + [B]\underline z = \underline C\,\delta
 ```
 
 Steady state z₀ = \[B\]⁻¹Cδ₀ reproduces the formula above (ψ̇ = V/R). Perturbation: det(λ\[A\] + \[B\]) = 0 gives pλ² + qλ + r = 0 with
 
-```latex
+```math
 p = mVJ_G > 0, \quad q = m(C_F a^2 + C_R b^2) + J_G(C_F + C_R) > 0, \quad r = \frac{C_F C_R L^2}{V}\left(1 + KV^2\right)
 ```
 
@@ -1460,7 +1460,7 @@ If K < 0, r < 0 above the **critical speed** V\_cr = √(−1/K): one real posit
 
 **Kinematics.** Rolling radii R\_l = R₀ − γy and R\_r = R₀ + γy (sign convention as in the notes). Creepages:
 
-```latex
+```math
 \varepsilon_{ll} = -\varepsilon_{lr} = -\frac{s\dot\sigma}{V} + \frac{\gamma y}{R_0}, \qquad \varepsilon_{tl} = \varepsilon_{tr} = \frac{\dot y}{V} - \sigma\;\;\text{(sign as in the notes)}
 ```
 
@@ -1468,7 +1468,7 @@ If K < 0, r < 0 above the **critical speed** V\_cr = √(−1/K): one real posit
 
 **Result:**
 
-```latex
+```math
 [m]\ddot{\underline x} + ([c_s] + [c_F])\dot{\underline x} + ([k_s] + [k_F])\underline x = 0, \qquad [c_F] = \frac{2}{V}\begin{bmatrix}f_{22} & 0\\ 0 & f_{11}s^2\end{bmatrix}, \qquad [k_F] = \begin{bmatrix}0 & -2f_{22}\\ 2f_{11}\dfrac{s\gamma}{R_0} & 0\end{bmatrix}
 ```
 

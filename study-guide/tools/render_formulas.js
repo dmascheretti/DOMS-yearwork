@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 
 const [mdPath, katexDir, outDir] = process.argv.slice(2);
 const md = fs.readFileSync(mdPath, 'utf8');
-const formulas = [...md.matchAll(/```latex\n([\s\S]*?)\n```/g)].map(m => m[1].trim());
+const formulas = [...md.matchAll(/```(?:latex|math)\n([\s\S]*?)\n```/g)].map(m => m[1].trim());
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'formulas.json'), JSON.stringify(formulas, null, 1));
 
