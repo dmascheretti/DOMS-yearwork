@@ -50,7 +50,7 @@ A harmonic oscillation of period $`T = 2\pi/\omega`$ that never decays. $`\omega
 ```math
 x(t) = e^{-\alpha t}\left[A\cos\omega_d t + B\sin\omega_d t\right] = Ce^{-\alpha t}\cos(\omega_d t + \varphi).
 ```
-A decaying oscillation at the **damped natural frequency** $`\omega_d`$. For $`h \simeq 0.01`$, $`\omega_d \simeq \omega`$.
+A decaying oscillation at the **damped natural frequency** $`\omega_d`$. For $`h \simeq 0.01`$, $`\omega_d \simeq \omega`$. Initial conditions: $`x(0) = A = x_{in}`$ and $`\dot{x}(0) = -\alpha A + \omega_dB = \dot{x}_{in}`$, so $`B = (\dot{x}_{in} + \alpha x_{in})/\omega_d`$.
 
 ### Case 3: overdamped, $`c \gt 2m\omega`$ ($`h \gt 1`$) (p. 39)
 
@@ -58,6 +58,7 @@ Two real negative roots $`\lambda_{1,2} = -h\omega \pm \omega\sqrt{h^2 - 1} = -\
 ```math
 x(t) = X_{01}e^{-\alpha_1t} + X_{02}e^{-\alpha_2t}\quad\text{(non-oscillatory decay)}.
 ```
+Here $`X_{01}, X_{02}`$ are real; from $`X_{01} + X_{02} = x_{in}`$ and $`-\alpha_1X_{01} - \alpha_2X_{02} = \dot{x}_{in}`$: $`X_{01} = \dfrac{\alpha_2x_{in} + \dot{x}_{in}}{\alpha_2 - \alpha_1}`$, $`X_{02} = -\dfrac{\alpha_1x_{in} + \dot{x}_{in}}{\alpha_2 - \alpha_1}`$.
 
 **Critical damping** is the **minimum** damping for which free motion is not oscillatory ($`h = 1`$: double root $`\lambda = -\omega`$, $`x = (A + Bt)e^{-\omega t}`$).
 
@@ -115,6 +116,12 @@ Each term of $`-\Omega^2mX_0 + i\Omega cX_0 + kX_0 = F_0`$ is a **phasor** rotat
 > ```
 > The sketch of $`\lvert G\rvert`$ for several $`h`$ and of the phase going from $`0`$ to $`-\pi`$ (steeper for lower $`h`$) is a classic blackboard question.
 
+**What the lecture notes add to the table (Lesson 2, §1.2):**
+
+- **Quasi-static range:** $`m\Omega^2 \ll k`$; with small damping, inertia and damping phasors are negligible, so the force is balanced almost only by the spring. $`G`$ is almost real and positive, and almost independent of $`\Omega`$. The motion is "a sequence of static equilibrium states", as if the force varied so slowly that dynamics can be neglected.
+- **Seismographic / suspended range:** $`m\Omega^2 \gg k`$; the force is balanced by inertia. Inertia force $`\propto`$ acceleration $`\propto \Omega^2`$, so $`\lvert G\rvert \propto 1/\Omega^2`$. Phase: the inertia force must oppose the external force; it is opposite to the acceleration, which is in counter-phase with the displacement, so the displacement is at $`-\pi`$ from the force. The name comes from the seismograph (a mass on a soft suspension stays still in absolute space above its natural frequency) and from suspended systems (vibration isolation works above resonance).
+- **Resonance:** $`m\Omega^2 = k`$; inertia and elastic phasors cancel, damping alone balances the force. With little damping a **large displacement** is needed to produce a damping force $`c\Omega X_0`$ equal to $`F_0`$: the resonance peak. For $`c = h = 0`$ the peak becomes a **vertical asymptote** and the FRF is not defined at $`\Omega = \omega`$ (the response then grows linearly in time, $`x_p = \frac{F_0}{2m\omega}t\sin\omega t`$).
+
 **Extra: exact peak location.** $`\lvert G\rvert`$ is maximum where $`\frac{d}{d\Omega}\left[(1 - r^2)^2 + 4h^2r^2\right] = 0`$ with $`r = \Omega/\omega`$: $`-4r(1 - r^2) + 8h^2r = 0`$ → $`r^2 = 1 - 2h^2`$:
 ```math
 \Omega_{peak} = \omega\sqrt{1 - 2h^2},\qquad \lvert G\rvert_{max} = \frac{1/k}{2h\sqrt{1 - h^2}}\quad(\text{exists only for } h < 1/\sqrt2 \simeq 0.707).
@@ -134,7 +141,21 @@ x_p(t) = \frac{F_m}{k} + \sum_l\lvert G(il\Omega_0)\rvert C_l\cos\!\left(l\Omega
 
 > **In class (pp. 49–51):** four diagrams: (A) $`\lvert G\rvert`$ with its peak at $`\omega`$; (B) the line spectrum $`C_l`$ of the force at $`\Omega_0, 2\Omega_0, 3\Omega_0\dots`$; (C) the phase of $`G`$; (D) the response spectrum = **multiplication of (A) and (B)**. A harmonic $`l\Omega_0`$ close to $`\omega`$ is strongly amplified even if the fundamental is far from resonance.
 
-Transient and random forces are outside this course (Fourier/Laplace transforms, convolution).
+**Remarks from the lecture notes (§5):**
+
+- **Distortion.** The response is periodic with the same period $`T`$, but its waveform differs from the force: $`\lvert G\rvert`$ and $`\angle G`$ change from harmonic to harmonic. "The system generates a distortion of the output (vibration) with respect to the input (force)."
+- **Truncation.** In practice only $`N`$ harmonics are kept, $`x(t) \simeq X_0 + \sum_{k=1}^{N}X_k\cos(k\Omega_0t + \psi_k)`$, with $`X_0 = F_0/k`$, $`X_k = \lvert G(ik\Omega_0)\rvert F_k`$, $`\psi_k = \angle G(ik\Omega_0) + \varphi_k`$. Since $`\lvert G\rvert \to 0`$ for $`\Omega \to \infty`$, the neglected harmonics must lie well inside the seismographic range:
+```math
+N\Omega_0 \gg \omega = \sqrt{k/m}.
+```
+- **Procedure (time → frequency → time).** Fourier series of the force (force **spectrum**) → multiply by the FRF harmonic by harmonic (response spectrum) → sum the harmonics back in the time domain.
+
+**Classification of forces (lecture notes §4).**
+
+1. **Constant** (permanent loads): conservative; they go in the static solution or disappear with a proper choice of the reference (L01).
+2. **Periodic**, $`f(t + T) = f(t)`$: a sum of harmonics, so the harmonic response is the building block.
+3. **Transient** (nonzero only for a finite time: shocks, impacts): outside the course (Fourier and Laplace transforms, convolution integral; Meirovitch).
+4. **Random** (described only statistically: road roughness on a vehicle, turbulent wind on an aircraft or a flexible structure): outside the course, same tools.
 
 ## 2.4 n dof: free undamped motion (pp. 51–64)
 
@@ -208,7 +229,7 @@ with $`\underline{B}^* = \{\omega_1B_1, \dots, \omega_nB_n\}^T`$. So $`\underlin
 ```math
 \left(-\omega^2[I] + [m]^{-1}[k]\right)\underline{X}_0 = \underline{0}\quad\Longleftrightarrow\quad\left(\lambda[I] - [A]\right)\underline{X} = \underline{0},\ [A] = [m]^{-1}[k],\ \lambda = \omega^2 .
 ```
-The $`\omega_j^2`$ are the **eigenvalues** and the modes the **eigenvectors** of $`[m]^{-1}[k]`$. In MATLAB: `[V, D] = eig(inv(M)*K)`.
+The $`\omega_j^2`$ are the **eigenvalues** and the modes the **eigenvectors** of $`[m]^{-1}[k]`$. In MATLAB: `[V, D] = eig(inv(M)*K)`. Why bother: expanding $`\det(-\omega^2[m] + [k])`$ by hand is "conceptually the most straightforward" route and fine for 2 dof, but it becomes impossible to manage as $`n`$ grows; well-established numerical methods for eigenvalues and eigenvectors of square matrices exist in every numerical library, and the course uses them in the exercises and the year work.
 
 ## 2.5 n dof: free damped motion (pp. 65–69)
 
@@ -227,7 +248,8 @@ With $`\underline{z} = \underline{Z}_0e^{\lambda t}`$: $`(\lambda[I] - [A])\unde
 ```math
 x_k(t) = \sum_j\lvert Z_{0k}^{(j)}\rvert e^{-\alpha_jt}C_j\cos\!\left(\omega_{dj}t + \angle Z_{0k}^{(j)} + \varphi_j\right).
 ```
-- **High damping:** some $`\lambda`$ become real and negative: non-oscillatory decaying components.
+- **High damping:** some $`\lambda`$ become real and negative: non-oscillatory decaying components. In general $`n^* \le n`$ complex pairs give $`n^*`$ decaying oscillations at $`\omega_{d1}\dots\omega_{dn^*}`$, and the other $`2n - 2n^*`$ real roots give non-oscillatory decaying motions.
+- **"Low" or "high" damping?** For a multi-dof system there is no quantitative criterion yet (lecture notes §3): the distinction stays qualitative until modal superposition (L03), where each mode gets its own damping ratio $`h_j`$ and the 1-dof criterion $`h_j \lt 1`$ applies mode by mode.
 
 ## 2.6 n dof: forced motion and the FRF matrix (pp. 69–70)
 
@@ -238,6 +260,7 @@ Forces: constant (conservative, handled by the choice of equilibrium), periodic 
 ```math
 [G(i\Omega)] = \left(-\Omega^2[m] + i\Omega[c] + [k]\right)^{-1}.
 ```
+This is a linear, complex, non-homogeneous algebraic system: by **Cramer's theorem** it has one and only one solution when the matrix is non-singular. As in 1 dof, the complete solution is $`\underline{x} = \underline{x}_g + \underline{x}_p`$; the steady-state part is $`\underline{x}_p = \mathrm{Re}(\underline{X}_0e^{i\Omega t})`$, its amplitude is proportional to $`\underline{F}_0`$, and amplitude and phase depend on $`\Omega`$ through $`[G]`$.
 The matrix in brackets is the **mechanical impedance**; its inverse is the **FRF matrix**. **$`G_{ij} = X_i/F_j`$**: response (amplitude and phase) of coordinate $`i`$ to a unit harmonic force on coordinate $`j`$. Each coordinate moves as $`x_k = \lvert X_{0k}\rvert\cos(\Omega t + \psi_k)`$.
 
 With $`[c]`$ positive definite the impedance is never singular (its determinant has a non-zero imaginary part). Without damping it is singular exactly at $`\Omega = \omega_j`$: the response grows linearly in time (ideal resonance).

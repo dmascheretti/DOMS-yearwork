@@ -20,8 +20,9 @@ Definitions (say them exactly):
 
 - **Kinematic variables** $`\underline{y}`$: quantities that define the position of the system (coordinates of points, angles, spring elongations…).
 - **Constraint:** prevents some motion and generates **constraint forces** (unknowns of the problem). General form $`\underline{f}(\underline{y}, \dot{\underline{y}}) = \underline{0}`$.
-- **Holonomic constraint:** expressible as $`\underline{f}(\underline{y}) = \underline{0}`$. It forbids some **positions**, not only some motions. A non-holonomic constraint restricts velocities only.
-- **Independent coordinates:** with $`n_y`$ kinematic variables and $`n_c`$ holonomic constraint equations, $`n = n_y - n_c`$ coordinates $`\underline{x}`$ can vary freely and every kinematic variable is a function $`\underline{y} = \underline{y}(\underline{x})`$.
+- **Holonomic constraint:** expressible as $`\underline{f}(\underline{y}) = \underline{0}`$ (the velocity equation can be "integrated"). It forbids some **positions**, not only some motions. A non-holonomic constraint restricts velocities only. The lecture notes call this a "subtle difference": preventing a *type of motion* (any constraint) is not the same as preventing a *position* (holonomic only). Classic non-holonomic example: a disc rolling without sliding on a plane in 3D, which can still reach any position and orientation by a suitable path.
+- **Independent coordinates:** with $`n_y`$ kinematic variables and $`n_c`$ holonomic constraint equations ($`n_c \lt n_y`$, otherwise the system cannot move), $`n = n_y - n_c`$ coordinates $`\underline{x}`$ can vary freely and every kinematic variable is a function $`\underline{y} = \underline{y}(\underline{x})`$. $`n`$ is the number of degrees of freedom.
+- **Equations of motion:** $`n`$ second-order ODEs in $`\underline{x}`$; with the standard change of variables $`\underline{z} = \{\dot{\underline{x}}, \underline{x}\}^T`$ they become $`2n`$ first-order ODEs (**state-space form**, used in L03 and L13).
 - **Virtual displacement:** (i) infinitesimal, (ii) compatible with the constraints, (iii) at frozen time (relevant only for time-varying constraints).
 - **Principle of virtual work:** in static equilibrium the total virtual work of all forces is zero for every virtual displacement.
 
@@ -132,11 +133,13 @@ $`m(x)`$ is the **generalised mass**: inertia × (Jacobian)², summed over the b
 ```math
 \boxed{m(x)\ddot{x} + \tfrac12\frac{dm}{dx}\dot{x}^2 + c(x)\dot{x} - f_c(x) = f(x,t)}
 ```
-with initial conditions $`x(t_0) = x_{in}`$, $`\dot{x}(t_0) = \dot{x}_{in}`$ (Cauchy problem), solvable in general only numerically.
+with initial conditions $`x(t_0) = x_{in}`$, $`\dot{x}(t_0) = \dot{x}_{in}`$ (Cauchy problem), solvable in general only numerically. The result was derived for plane motion, but a 1-dof system moving in space gives an equation of the **same form** (more terms in the sums, same structure).
 
 ## 1.6 Linearisation (pp. 21–26)
 
-**Why linearise.** The nonlinear equation (even the pendulum $`ml^2\ddot\theta + mgl\sin\theta = 0`$) has no closed-form solution. Numerical integration (e.g. Runge–Kutta) needs a computer, its accuracy depends on the time step, it can diverge, and above all it gives numbers, not formulas: fine for **analysis**, poor for **design** (you cannot see how a parameter affects the motion).
+**Why linearise.** The nonlinear equation (even the pendulum $`ml^2\ddot\theta + mgl\sin\theta = 0`$) has no closed-form solution. Numerical integration (e.g. Runge–Kutta) needs a computer, its accuracy depends on the time step, it can diverge, and above all it gives numbers, not formulas: fine for **analysis** (how does a *known* system behave under *known* forces?), poor for **design** (which parameter values give the *desired* behaviour? You cannot see how a parameter affects the motion). Exact analytical solutions exist only for linear systems; for a few nonlinear 1-dof systems, perturbation techniques give approximate solutions (Meirovitch, *Fundamentals of Vibration*, ch. 11) at the cost of very cumbersome calculations, and they become practically unfeasible with more than 1 dof.
+
+**Idea of linearisation.** In many problems the system makes **small motion around a reference condition** (equilibrium or steady state). Then the difference between actual and reference motion is small, the terms of order higher than one in a power-series expansion can be neglected, and the equation becomes linear, second order, with constant coefficients: solvable by hand. The result is an approximation, still representative of the real motion **as long as the motion stays small**.
 
 **Equilibrium (p. 21).** $`x = x_e`$, $`\dot{x} = \ddot{x} = 0`$, $`f = 0`$ $`\Rightarrow`$ $`f_c(x_e) = 0`$: a nonlinear algebraic equation, possibly with several solutions. Shift the coordinate so that the equilibrium is at zero: $`\bar{x} = x - x_e`$ (then drop the bar).
 
@@ -239,10 +242,12 @@ Constant term: dropped. Linear term: cancels by stationarity. So $`[k_{el,I}] = 
 \boxed{[m_0]\ddot{\underline{x}} + [c_0]\dot{\underline{x}} + \left([k_{el,I}] + [k_{el,II}] + [k_g]\right)\underline{x} = \underline{f}(t)}
 ```
 
+**Why the matrix formalism (lecture notes, end of Lesson 1).** For the *complete nonlinear* equations the matrix notation helps very little (it is even more cumbersome). For the *linearised* equations it is the right tool: each matrix is "Jacobian$`^T`$ × diagonal physical matrix × Jacobian", so the equations can be written in a semi-automatic way, with fewer errors, and the procedure can be coded. Warning repeated by the notes: $`[\lambda_k]^T[k_{ph}][\lambda_k]`$ is **only the first-order part** of the elastic stiffness; forgetting $`[k_{el,II}]`$ is the classic mistake with preloaded springs.
 ## Proofs worth adding at the oral
 
 - **$`[m_0]`$ is symmetric:** $`[m_0]^T = [\lambda_m]^T[m_{ph}]^T[\lambda_m] = [m_0]`$ because $`[m_{ph}]`$ is diagonal (handwritten p. 52). The same holds for $`[c_0]`$ and $`[k_{el,I}]`$.
 - **$`[m_0]`$ is positive definite:** $`T = \tfrac12\dot{\underline{x}}^T[m_0]\dot{\underline{x}} \gt 0`$ for every $`\dot{\underline{x}} \neq \underline{0}`$, because every motion has positive kinetic energy.
+- **$`[k_{el,II}]`$ and $`[k_g]`$ are symmetric:** they are sums of Hessian matrices, and $`\partial^2\Delta/\partial x_i\partial x_j = \partial^2\Delta/\partial x_j\partial x_i`$ (Schwarz). Unlike $`[k_{el,I}]`$ they are **not** necessarily positive definite: $`\Delta_{i0}`$ and $`\nu`$ can be negative (inverted pendulum, compressed spring).
 - **Why the linear term of $`V`$ vanishes:** $`V(\underline{x}) \simeq V(0) + \frac{\partial V}{\partial\underline{x}}\big|_0\underline{x} + \tfrac12\underline{x}^T[k]\underline{x}`$, and at an equilibrium of a conservative system $`\frac{\partial V}{\partial\underline{x}}\big|_0 = \underline{0}^T`$.
 
 ## On your blackboard (L01)
