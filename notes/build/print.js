@@ -9,6 +9,13 @@ const { chromium } = require('playwright');
   await page.evaluate(() => document.fonts.ready);
   const errors = await page.$$eval('.katex-error', els => els.map(e => e.getAttribute('title') || e.textContent));
   if (errors.length) console.log('KaTeX errors:', errors.length, JSON.stringify(errors.slice(0, 10)));
+  // Report display formulas wider than the printable width (A4 minus margins ~ 690 px)
+  await page.setViewportSize({ width: 690, height: 1000 });
+  await page.emulateMedia({ media: 'print' });
+  const wide = await page.$$eval('span.math.display', els => els
+    .map(e => ({ w: e.querySelector('.katex-display > .katex') ? e.querySelector('.katex-display > .katex').scrollWidth : 0, tex: e.getAttribute('data-tex') || '' }))
+    .filter(o => o.w > 690).map(o => o.w + 'px: ' + o.tex.slice(0, 70)));
+  if (wide.length) console.log('Too wide (' + wide.length + '):\n' + wide.join('\n'));
   await page.pdf({
     path: pdf, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',

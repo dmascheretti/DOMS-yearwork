@@ -4,6 +4,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('span.math').forEach(function (el) {
     var tex = el.textContent.replace(/^\\\[|\\\]$/g, '').replace(/^\\\(|\\\)$/g, '');
+    el.setAttribute('data-tex', tex);
     katex.render(tex, el, { displayMode: el.classList.contains('display'), throwOnError: false });
   });
   document.body.setAttribute('data-math-done', '1');
