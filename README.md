@@ -58,9 +58,10 @@ Conventions inside each chapter:
 - **Extras for a top-grade answer**, **On your blackboard** checklist, **Likely oral questions**, **Exam** box.
 
 Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) and `notes/L01_*.md` … `notes/L14_*.md`.
-Formulas in these files use GitHub's math syntax (inline $`...`$, display ```` ```math ```` blocks), so they also
-display correctly when browsing the repository on GitHub. `notes/build/gfm_math.py to-gfm FILE` converts a file
-written with plain `$...$` / `$$...$$`; the build converts back for pandoc.
+Formulas in these files use GitHub's math syntax (inline `` $`...`$ ``, display ```` ```math ```` blocks), so they
+also display correctly when browsing the repository on GitHub. `notes/build/gfm_math.py to-gfm FILE` converts a file
+written with plain `$...$` / `$$...$$`; the build converts back for pandoc. Matrices (`&`) only work in display
+blocks: GitHub does not render them inside inline math.
 Rebuild the PDF (needs pandoc, Node.js with Playwright; KaTeX is installed into `notes/build/.cache` on first run):
 
 ```bash
