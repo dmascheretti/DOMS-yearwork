@@ -46,6 +46,13 @@ G^{exp}_{jk}(il\Omega_0) = \frac{\lvert X_j(il\Omega_0)\rvert}{\lvert F_k(il\Ome
 ```
 Discard the frequency lines where the force spectrum is too small (poor signal-to-noise ratio).
 
+**Practical remarks from the lecture notes (§2–3):**
+
+- The response is often measured with **accelerometers**, not displacement transducers; displacements then come from a double time integration, done carefully to avoid **drift** from spurious low-frequency content (topic of mechanical-measurement courses).
+- The acquisition length $`T`$ is a choice of the experimenter, not a property of the excitation (unlike the period of a harmonic force): it fixes the resolution $`f_0 = 1/T`$. A longer record gives finer frequency lines, which matters for lightly damped, narrow peaks.
+- Other excitations exist (e.g. random), see Cheli–Diana; the course treats only harmonic and impulsive.
+- Fitting the analytical FRF over the **whole** band at once is hard (many parameters, strongly nonlinear): this is why the identification is done one mode at a time (§4.4).
+
 ## 4.4 Identification, one mode at a time (p. 90)
 
 If the natural frequencies are **well separated** and the system is **lightly damped**, near each resonance only the resonant term matters.
@@ -59,7 +66,7 @@ G_{jk}(i\Omega) \simeq \underbrace{\frac{A_j + iB_j}{-\Omega^2\bar{m}_{ii} + i\O
 ```
 Gains are complex because, with non-proportional damping, the decoupling needs **complex modes** (L03). Error $`\varepsilon = G^{analytical} - G^{exp}`$ at $`n_f`$ frequency lines and $`n_m`$ outputs; minimise $`\sum\lvert\varepsilon\rvert^2`$ (nonlinear least squares, iterative). Unknowns: $`\bar{m}_{ii}, \bar{c}_{ii}, \bar{k}_{ii}`$ and $`A_j, B_j, C_j, D_j, E_j, F_j`$ for each output: $`3 + 6n_m`$, with $`n_f\times n_m`$ equations.
 
-**Checks (pp. 91–92):** $`B_j \ll A_j`$ (real modes are acceptable, i.e. low damping) and $`C_j, D_j, E_j, F_j \ll A_j`$ (residuals small). $`A_j`$ gives the mode shape at $`j`$ (times the common factor $`X_{0k}^{(i)}`$). If a check fails, reject the result.
+**Checks (pp. 91–92):** $`B_j \ll A_j`$ (real modes are acceptable, i.e. low damping) and $`C_j, D_j, E_j, F_j \ll A_j`$ (residuals small). $`A_j`$ gives the mode shape at $`j`$ (times the common factor $`X_{0k}^{(i)}`$). If a check fails, reject the result. Repeating the fit in the band around each resonance identifies all the modes of interest. Method A is the more accurate (milder approximation) but needs a computer and a minimisation algorithm; Method B (below) works with a pencil on a measured FRF.
 
 ### Method B: analytical formulae (pp. 92–94)
 

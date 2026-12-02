@@ -79,7 +79,9 @@ Only **two** independent constants for an isotropic material.
 
 ## 5.6 Beams (pp. 105–106)
 
-A beam is a body with one dimension much larger than the others ($`L \gg h, b`$): a section extruded along an axis. The course uses straight axis and constant section.
+A beam is a body with one dimension much larger than the others ($`L \gg h, b`$): a section extruded along an axis. **Assumptions of the course** (lecture notes §1), satisfied by a wide variety of real systems: straight axis; constant section; section with two axes of symmetry (so the three modes below are decoupled); homogeneous, isotropic, linear elastic material; small displacements. A general 3D body needs three space coordinates; a beam needs only one, $`x`$ along its axis. Linear elasticity is a choice: a non-conservative (hysteretic) constitutive law would "hugely over-complicate" the study, so damping is added later in simplified form.
+
+**Sign convention for internal forces (lecture notes §6).** Cut the beam at $`x`$: trunk 1 on the left, trunk 2 on the right. The internal forces on the two faces are equal and opposite (action and reaction), so opposite sign conventions are taken on the face with the beam on its left (right end of trunk 1) and on the face with the beam on its right (left end of trunk 2). Then one value of $`N`$, $`T`$, $`M`$ describes the section. $`N \gt 0`$ in **traction**, $`N \lt 0`$ in compression. In 3D there is one more internal force, the torsional moment $`M_t`$.
 
 **Key assumption (p. 105):** each **infinitesimal section moves as a rigid body**. The 3D problem becomes 1D (coordinate $`x`$ along the axis), and the stresses on a section are summarised by their resultants, the **internal forces**: axial force $`N`$ (positive in tension), shear force $`T`$, bending moment $`M`$, torsional moment $`M_t`$.
 

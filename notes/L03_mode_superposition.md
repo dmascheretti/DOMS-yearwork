@@ -63,6 +63,8 @@ It is used when the real dissipation is unknown or too complex to model (e.g. th
 
 > **In class (p. 73):** with general (non-proportional) damping the modes of the damped system are **complex**; without damping (or with proportional damping) they are real. If the off-diagonal terms of $`[\bar{c}]`$ are small (low damping) they can be neglected.
 
+**Low or high damping, now quantitatively (promised in L02).** In modal coordinates each mode is a 1-dof system with its own $`h_j`$: mode $`j`$ gives a decaying oscillation if $`h_j \lt 1`$, a non-oscillatory decay if $`h_j \ge 1`$. A system is "lightly damped" when all $`h_j \ll 1`$ (typically a few percent for structures); then the coupling terms $`\bar{c}_{jl}`$ have little effect and are neglected. Note how Rayleigh damping behaves: the $`\alpha`$ part dominates the low modes ($`h \propto 1/\omega_j`$), the $`\beta`$ part the high modes ($`h \propto \omega_j`$), so high modes are always heavily damped by $`\beta`$.
+
 ## 3.5 The 4-step procedure
 
 1. From $`[m]`$, $`[k]`$ compute $`\omega_j`$ and the modes → $`[\Phi]`$.
@@ -71,6 +73,11 @@ It is used when the real dissipation is unknown or too complex to model (e.g. th
 4. Go back to physical coordinates: $`\underline{x} = [\Phi]\underline{q} = \underline{X}_0^{(1)}q_1 + \underline{X}_0^{(2)}q_2 + \dots + \underline{X}_0^{(n)}q_n`$.
 
 Step 4 is needed because modal coordinates do not describe physical quantities (displacements of points, rotations).
+
+**Extra: free motion and initial conditions in modal coordinates.** Each $`q_j`$ oscillates on its own: undamped $`q_j = A_j\cos\omega_jt + B_j\sin\omega_jt`$, so $`\underline{x}(t) = \sum_j\underline{X}_0^{(j)}q_j(t)`$ is exactly the L02 free motion. The initial values are $`\underline{q}(0) = [\Phi]^{-1}\underline{x}_{in}`$; with orthogonality no inversion is needed: pre-multiply $`\underline{x}_{in} = \sum_l\underline{X}_0^{(l)}q_l(0)`$ by $`\underline{X}_0^{(j)T}[m]`$, all terms with $`l \neq j`$ vanish, and
+```math
+q_j(0) = \frac{\underline{X}_0^{(j)T}[m]\,\underline{x}_{in}}{\bar{m}_{jj}},\qquad \dot{q}_j(0) = \frac{\underline{X}_0^{(j)T}[m]\,\underline{v}_{in}}{\bar{m}_{jj}}.
+```
 
 ## 3.6 Physical insight (pp. 74–76)
 
@@ -115,6 +122,8 @@ q_{10} = \frac{F_0}{2k}\frac{1}{1 - (\Omega/\omega_1)^2},\qquad q_{20} = \frac{F
 ```
 Back to physical coordinates: $`x_1 = q_1 + q_2`$, $`x_2 = q_1 - q_2`$.
 
+Why only the particular integral, if without damping the free motion never dies out? The lecture notes answer: think of a **very light** damping, negligible when computing the steady state, but enough to bring the transient to zero after a long enough time. Without damping, $`q_{10}`$ and $`q_{20}`$ are real (positive or negative), so they are plotted directly as real-valued curves instead of Bode diagrams: absolute value = amplitude, sign = phase $`0`$ or $`-\pi`$.
+
 > **In class (pp. 79–80):** near $`\omega_1`$ the two masses move **in phase** (mode 1 dominates); near $`\omega_2`$ in **counter-phase** (mode 2 dominates). Both $`x_{10}`$ and $`x_{20}`$ have two poles (the resonances), but **only $`x_{10}`$ has a zero**: the **anti-resonance**, where the amplitude goes to zero and the phase jumps by $`+\pi`$ (the "dual" of a resonance, where the amplitude goes to infinity and the phase drops by $`\pi`$). Phase is $`0`$ where the real-valued response is positive, $`-\pi`$ where it is negative.
 
 **Extra: where is the anti-resonance, and why?** Set $`x_{10} = q_{10} + q_{20} = 0`$ with $`s = \Omega^2m/k`$:
@@ -122,6 +131,8 @@ Back to physical coordinates: $`x_1 = q_1 + q_2`$, $`x_2 = q_1 - q_2`$.
 \frac{1}{2(1 - s)} + \frac{1}{10(1 - s/5)} = 0\ \Rightarrow\ 10 - 2s = -2 + 2s\ \Rightarrow\ s = 3,\qquad \Omega_a = \sqrt{3k/m}.
 ```
 $`3k/m`$ is the natural frequency of **mass 2 alone with mass 1 held fixed** (springs $`2k + k`$). At $`\Omega_a`$, mass 2 vibrates in such a way that the force it transmits through the $`2k`$ spring exactly balances $`F_0`$, so mass 1 stays still: mass 2 acts as a **dynamic vibration absorber**. This is why the anti-resonance appears in the driving-point FRF (force and response on the same mass).
+
+**Lesson of the example (lecture notes §3).** There are frequency ranges where the motion is predicted, to a first approximation, by **one mode only**: around $`\omega_1`$ the masses move with about the same amplitude and in phase (mode 1), around $`\omega_2`$ with about the same amplitude in counter-phase (mode 2). The system then behaves like a single-dof system. The anti-resonance of mass 1 is the "boundary" between the range dominated by mode 1 and the range dominated by mode 2.
 
 **Damped case (p. 81).** The modal coordinates are complex: $`q_{j0} = \lvert q_{j0}\rvert e^{i\angle q_{j0}}`$,
 ```math
