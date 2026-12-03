@@ -45,7 +45,8 @@ Notation follows the course: a column vector is underlined, $`\underline{x}`$; a
 | L12 Dynamics of a rigid body in space | 186–199 | Lesson 12 |
 | L13 Stability of systems subjected to force fields | 201–209 (first half missing, p. 200) | Lesson 13 |
 | L14 Stability of ground vehicles | 209–214 (up to creep forces) | Lesson 14 |
+| **Final review**: formula sheet, derivations, cross-chapter questions with answers, traps, exam strategy | — | all |
 
 ## The thread of the course
 
-L01 builds $`[m]`$, $`[c]`$, $`[k]`$ with Lagrange's equations and linearisation. L02 solves the equations: free motion (eigenvalues, modes) and forced motion (FRF). L03 uses the modes to decouple the system; L04 does the reverse and extracts the modes from measurements. L05–L09 repeat L01–L03 for continuous beams: the eigenvalue problem becomes a boundary-value problem and the modes become functions. L10–L11 discretise the continuum back into $`[m]`$ and $`[k]`$ with finite elements. L12 extends the kinetic energy to a rigid body in 3D. L13–L14 return to the eigenvalues of the linearised system: a positive real part means instability.
+L01 builds $`[m]`$, $`[c]`$, $`[k]`$ with Lagrange's equations and linearisation. L02 solves the equations: free motion (eigenvalues, modes) and forced motion (FRF). L03 uses the modes to decouple the system; L04 does the reverse and extracts the modes from measurements. L05–L09 repeat L01–L03 for continuous beams: the eigenvalue problem becomes a boundary-value problem and the modes become functions. L10–L11 discretise the continuum back into $`[m]`$ and $`[k]`$ with finite elements. L12 extends the kinetic energy to a rigid body in 3D. L13–L14 return to the eigenvalues of the linearised system: a positive real part means instability. The **final review** chapter puts the whole course on a few pages for the last weeks before the exam.

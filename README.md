@@ -11,7 +11,7 @@ software `dmb_fem2` (MATLAB).
 | `model/` | FE model of the tower: `tower.inp` (dmb_fem2 input), `build_tower.py` (generates the .inp and a FE preview), `plot_mesh.py`, `tower_mesh.png` |
 | `scripts/` | MATLAB scripts for the tasks the GUI does not cover (constraint forces, 2-mode model, impulse response) — to do |
 | `results/` | Plots for the printed copy required at the oral — to do |
-| `notes/` | **Complete notes** (L01–L14): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from |
+| `notes/` | **Complete notes** (L01–L14 + final review): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from |
 | `study-guide/` | Oral-exam study guide (all 14 lessons): PDF exports and Markdown source, plus the tools used to typeset it |
 
 ## Task status
@@ -46,7 +46,7 @@ cd model && python3 build_tower.py tower.inp && python3 plot_mesh.py tower
 
 ## Complete notes (`notes/`)
 
-`notes/DOMS_complete_notes.pdf` (A4, about 80 pages): one chapter per lesson, L01–L14. Each chapter merges the
+`notes/DOMS_complete_notes.pdf` (A4, about 80 pages): one chapter per lesson, L01–L14, plus a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy). Each chapter merges the
 professor's lecture notes with the handwritten class notes (page numbers of the handwritten notes are given in
 every heading and box), and adds the derivations, proofs and checks needed for a top-grade oral answer.
 
@@ -57,7 +57,7 @@ Conventions inside each chapter:
   p. 200; L14 after p. 214: lesson still in progress).
 - **Extras for a top-grade answer**, **On your blackboard** checklist, **Likely oral questions**, **Exam** box.
 
-Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) and `notes/L01_*.md` … `notes/L14_*.md`.
+Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) `notes/L01_*.md` … `notes/L14_*.md` and `notes/99_final_review.md`.
 Formulas in these files use GitHub's math syntax (inline `` $`...`$ ``, display ```` ```math ```` blocks), so they
 also display correctly when browsing the repository on GitHub. `notes/build/gfm_math.py to-gfm FILE` converts a file
 written with plain `$...$` / `$$...$$`; the build converts back for pandoc. Matrices (`&`) only work in display
