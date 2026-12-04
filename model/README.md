@@ -1,0 +1,618 @@
+# Tower FE model: what has been done, how it was computed, and the plan
+
+This folder holds the finite element model of the transmission line tower (year work 2026/2027).
+This file explains **every number in the model**: geometry, mesh, damping. It also records **what has been
+done so far** and gives a **step-by-step plan for the 7 points of the assignment**.
+
+Contents:
+
+1. [The assignment in short](#1-the-assignment-in-short)
+2. [What has been done so far](#2-what-has-been-done-so-far)
+3. [Geometry: how every coordinate was found](#3-geometry-how-every-coordinate-was-found)
+4. [Mesh: maximum element length](#4-mesh-maximum-element-length)
+5. [Nodes, elements, key nodes, mass](#5-nodes-elements-key-nodes-mass)
+6. [The `.inp` file](#6-the-inp-file)
+7. [Preview of the natural frequencies (Python)](#7-preview-of-the-natural-frequencies-python)
+8. [Damping: Rayleigh coefficients α, β](#8-damping-rayleigh-coefficients-α-β)
+9. [Files and how to regenerate them](#9-files-and-how-to-regenerate-them)
+10. [Plan for points 1–7](#10-plan-for-points-17)
+11. [Checklist for the oral exam](#11-checklist-for-the-oral-exam)
+
+---
+
+## 1. The assignment in short
+
+A high-voltage line tower, symmetric about its vertical axis, is studied in its plane (2D beams: 3 dof per
+node, $`x`$, $`y`$, $`\theta`$). The feet O1 and O2 are clamped. A and D are the tips of the cross-arms,
+where the conductors hang; the insulators and conductors are not modelled. The tower is studied about its
+static equilibrium position, so gravity does not enter the dynamic equations.
+
+| Data | Symbol | Value |
+| --- | --- | --- |
+| Width at the base (O1–O2) | L1 | 14 m |
+| Width at the top (between the two peaks) | L2 | 7.5 m |
+| Distance between the insulators (D–A) | L3 | 24 m |
+| Distance of A from the cross-arm post | L4 | 4 m |
+| Heights | H1, H2, H3 | 6 m, 12 m, 3 m |
+| Red beams (IPE300) | m, EA, EI | 42.0 kg/m, 1.11·10⁹ N, 1.72·10⁷ N m² |
+| Green beams (IPE140) | m, EA, EI | 12.8 kg/m, 3.38·10⁸ N, 1.11·10⁶ N m² |
+| Blue beams | m, EA, EI | 22.2 kg/m, 5.87·10⁸ N, 4.00·10⁶ N m² |
+| Damping ratios of modes 1, 2, 3 | h1, h2, h3 | 0.003, 0.005, 0.006 |
+| Conductor-failure pulse | Δt, Fmax | 0.3 s, 40 000 N |
+
+Damping must be proportional, $`[C] = \alpha[M] + \beta[K]`$, with $`\alpha`$ and $`\beta`$ chosen from h1, h2, h3.
+
+The seven points:
+
+1. FE model valid in 0–16 Hz, safety coefficient 1.5.
+2. Natural frequencies and mode shapes in 0–16 Hz.
+3. Bode diagrams (linear scales, 0–16 Hz, step 0.01 Hz):
+   a) vertical displacement of A / vertical force at A;
+   b) vertical displacement of D / vertical force at A;
+   c) vertical **acceleration** of A / vertical force at A;
+   d) horizontal displacement of A / horizontal force at A;
+   e) horizontal displacement of B / horizontal force at A.
+4. Same kind of Bode diagrams for constraint forces:
+   f) vertical reaction at O1 / vertical force at A;
+   g) horizontal reaction at O2 / vertical force at A.
+5. FRFs a), b), e) recomputed with a modal model of the **first two modes**, superimposed on those of point 3
+   (different colours).
+6. Response to a conductor failure: vertical force at A, half a sine period long (Δt = 0.3 s, peak 40 kN),
+   then zero. Try several time-history lengths T = 1–6 s.
+7. Change the structure so that the **maximum of FRF c)** drops by **at least 25 %**, with the total mass
+   increasing by **at most 5 %**. Not allowed:
+   - moving A;
+   - changing the material (steel only);
+   - new constraints, except at the height of O1/O2 and within ±5 m of them;
+   - non-physical sections: use rectangular, circular, hollow circular, IPE, HE… only.
+
+Bring printed to the oral: all the plots, the `.inp` file (and the modified one), all the `.m` scripts.
+
+---
+
+## 2. What has been done so far
+
+| Step | What | Result |
+| --- | --- | --- |
+| 1 | Read the assignment, took all data (table above) | — |
+| 2 | Rebuilt the geometry from the figure and the dimensions (section 3) | all key points in closed form |
+| 3 | Checked the geometry by **measuring the assignment figure** (rendered at 400 dpi, red/blue pixels located row by row) | legs are straight lines from the base to the peaks (section 3.8) |
+| 4 | Computed the maximum element length for each section (section 4) | red 6.47 m, green 4.39 m, blue 5.27 m |
+| 5 | Wrote `build_tower.py`: it places the key points, splits every member into elements shorter than $`L_{max}`$, and writes `tower.inp` in the dmb_fem2 format (cards from the user manual) | 41 nodes, 64 beams |
+| 6 | Same script: a small FE model in Python (same element matrices as lesson L10) to preview the frequencies **before** using dmb_fem2 | 5 modes below 16 Hz |
+| 7 | Fitted the Rayleigh coefficients on the first three preview frequencies by least squares (section 8) | α = 4.370·10⁻² s⁻¹, β = 1.287·10⁻⁴ s |
+| 8 | Plotted the mesh with node numbers (`plot_mesh.py` → `tower_mesh.png`) | used to choose nodes in the dmb_fem2 menus |
+
+**Not done yet:** nothing has been run in dmb_fem2/MATLAB. Points 1–2 still need the dmb_fem2 check. Points 3–7
+are still to do (plan in section 10).
+
+**Correction made while writing this file.** The first draft had the legs reaching the top width
+L2/2 = 3.75 m already at 36 m, plus a vertical **blue** 3 m member up to each peak (39 nodes, f1 = 6.16 Hz).
+Measuring the figure showed that each leg is **one straight red line** from O1/O2 to the peak. L2 is the width
+**between the peaks**, so the leg half-width at 36 m is 4.0 m, not 3.75 m. The script and `tower.inp` have been
+corrected (section 3.8). All numbers below are for the corrected model.
+
+---
+
+## 3. Geometry: how every coordinate was found
+
+**Reference frame:** origin on the tower axis at ground level, $`x`$ to the right (towards A), $`y`$ upwards.
+Units m, kg, N, s. The tower is symmetric, so only the right half is derived; the left half has $`x \to -x`$.
+
+### 3.1 Heights
+
+Reading the figure from the ground up:
+
+- red horizontals at $`y = H_2 = 12`$ (point C on the axis), $`2H_2 = 24`$ (point B) and $`3H_2 = 36`$ m;
+- A and D at $`2H_2 + H_1 = 30`$ m (H1 = 6 m above B);
+- peaks at $`3H_2 + H_3 = 39`$ m;
+- the green horizontals of the bottom bay are at $`H_1 = 6`$ m;
+- the green "diamonds" touch the legs at $`H_2 + H_1 = 18`$ m and $`2H_2 + H_1 = 30`$ m.
+
+So the leg joints are at $`y = 0, 6, 12, 18, 24, 30, 36, 39`$ m.
+
+### 3.2 Legs
+
+Each leg is a straight line from the foot $`(L_1/2,\ 0) = (7,\ 0)`$ to the peak $`(L_2/2,\ 39) = (3.75,\ 39)`$:
+
+```math
+x_{leg}(y) = \frac{L_1}{2} - \left(\frac{L_1}{2} - \frac{L_2}{2}\right)\frac{y}{3H_2 + H_3} = 7 - \frac{3.25}{39}\,y = 7 - \frac{y}{12}\quad[\text{m}]
+```
+
+| y [m] | 0 | 6 | 12 | 18 | 24 | 30 | 36 | 39 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $`x_{leg}`$ [m] | 7.00 | 6.50 | 6.00 | 5.50 | 5.00 | 4.50 | 4.00 | 3.75 |
+
+Length of one 6 m leg segment: $`\sqrt{6^2 + 0.5^2} = 6.021`$ m; last segment (36→39 m):
+$`\sqrt{3^2 + 0.25^2} = 3.010`$ m.
+
+### 3.3 Bottom bay (0–12 m)
+
+In the figure, a red member goes from each foot to C = (0, 12) and is joined at mid-height by the green
+horizontal. The **inner point** at $`y = 6`$ lies on the line O2 → C:
+
+```math
+x(y) = 7\left(1 - \frac{y}{12}\right)\ \Rightarrow\ x(6) = 3.5\ \text{m}\qquad \text{inner point} = (3.5,\ 6)
+```
+
+| Member | From → to | Length |
+| --- | --- | --- |
+| red, foot → inner point | (7, 0) → (3.5, 6) | $`\sqrt{3.5^2 + 6^2} = 6.946`$ m |
+| red, inner point → C | (3.5, 6) → (0, 12) | 6.946 m |
+| green horizontal | (6.5, 6) → (3.5, 6) | 3.000 m |
+| red diagonal, leg at 12 m → inner point | (6, 12) → (3.5, 6) | $`\sqrt{2.5^2 + 6^2} = 6.500`$ m |
+
+### 3.4 Diamonds and horizontals (12–36 m)
+
+| Member | From → to | Length |
+| --- | --- | --- |
+| green, C → leg at 18 m | (0, 12) → (5.5, 18) | $`\sqrt{5.5^2 + 6^2} = 8.139`$ m |
+| green, leg at 18 m → B | (5.5, 18) → (0, 24) | 8.139 m |
+| green, B → leg at 30 m | (0, 24) → (4.5, 30) | $`\sqrt{4.5^2 + 6^2} = 7.500`$ m |
+| green, leg at 30 m → top centre | (4.5, 30) → (0, 36) | 7.500 m |
+| red horizontal at 12 m (half) | (0, 12) → (6, 12) | 6.000 m |
+| red horizontal at 24 m (half) | (0, 24) → (5, 24) | 5.000 m |
+| red horizontal at 36 m (half) | (0, 36) → (4, 36) | 4.000 m |
+
+### 3.5 Cross-arm (blue)
+
+- **A** $`= (L_3/2,\ 30) = (12,\ 30)`$; D = (−12, 30).
+- **Lower chord:** horizontal at $`y = 30`$ from the leg (4.5, 30) to A.
+- **Post:** vertical, at distance L4 = 4 m from A, i.e. at $`x = 12 - 4 = 8`$ m. Its foot is (8, 30).
+- **Upper chord:** straight line from A (12, 30) to the leg joint at 36 m, (4, 36). Slope
+  $`6/8 = 3/4`$. The **top of the post** is where this line crosses $`x = 8`$:
+
+```math
+y_{post} = 30 + \frac{3}{4}\,(12 - 8) = 33\ \text{m}\qquad \text{post top} = (8,\ 33)
+```
+
+- **Diagonal:** from the post top to the lower-chord/leg joint (4.5, 30). The figure shows this diagonal; the
+  measurement in section 3.8 confirms it.
+
+| Member | From → to | Length |
+| --- | --- | --- |
+| lower chord, inner part | (4.5, 30) → (8, 30) | 3.500 m |
+| lower chord, outer part | (8, 30) → (12, 30) | 4.000 m |
+| upper chord, outer part | (12, 30) → (8, 33) | $`\sqrt{4^2 + 3^2} = 5.000`$ m |
+| upper chord, inner part | (8, 33) → (4, 36) | 5.000 m |
+| post | (8, 30) → (8, 33) | 3.000 m |
+| diagonal | (8, 33) → (4.5, 30) | $`\sqrt{3.5^2 + 3^2} = 4.610`$ m |
+
+### 3.6 Peaks (earth-wire supports)
+
+- red: last leg segment (4, 36) → (3.75, 39), 3.010 m (it is the continuation of the leg);
+- blue: peak → top centre, (3.75, 39) → (0, 36), $`\sqrt{3.75^2 + 3^2} = 4.802`$ m.
+
+### 3.7 Colour (section) of each member
+
+| Colour / section | Members |
+| --- | --- |
+| Red (IPE300) | legs (base → peak), foot → inner point → C, leg(12 m) → inner point, the three horizontals at 12, 24, 36 m |
+| Green (IPE140) | short horizontals at 6 m, the two diamonds (C–18 m–B and B–30 m–top) |
+| Blue | cross-arms (chords, post, diagonal), peak → top centre |
+
+From the data table: $`E = EA/A`$ with the IPE areas gives $`E \approx 2.06\cdot10^{11}`$ Pa, and
+$`m/A \approx 7800`$ kg/m³. These two values reproduce all three sections, and the blue one is an **IPE200**
+(A = 28.5 cm², I = 1943 cm⁴). The given EI is about the **strong axis** of the IPE.
+Use the same E and ρ for any new section in point 7.
+
+### 3.8 Check against the figure (and the correction)
+
+To avoid guessing, page 1 of the assignment was rendered at 400 dpi. The red and blue lines were then located
+pixel by pixel:
+
+- the three red horizontals are 449.5 px apart → **37.48 px/m**, ground at row 2100;
+- a straight line fitted to each leg between 12 m and 36 m gives $`x = \pm 7.0`$ m at the ground and
+  $`x = \pm 3.75`$ m at 39 m. The red pixels between 36 m and 39 m lie on the same line (within 0.01 m).
+  The red leg therefore runs straight up to the peak, and **L2 is the width between the peaks**;
+- the blue upper chord passes through (4.32, 35.76), (5.75, 34.69), (7.17, 33.62), (8.59, 32.56),
+  (10.01, 31.49), (11.44, 30.42): exactly the line $`x = 12 - \tfrac{4}{3}(y - 30)`$ from A to (4, 36);
+- the blue post is at $`x = \pm 8.02`$ m (L4 = 4 m from A);
+- the blue diagonal passes through (7.47, 32.56), (6.24, 31.49), (5.00, 30.42): the line from (8, 33) to (4.5, 30).
+
+With the corrected geometry, all coordinates become round numbers ($`x_{leg} = 7 - y/12`$, post top at 33 m,
+upper chord made of two 5 m pieces). This is a strong sign that it is the intended geometry.
+
+---
+
+## 4. Mesh: maximum element length
+
+**Idea (lesson L10).** A beam element uses the *static* deflection shapes (cubic polynomials) as shape
+functions. This is accurate only if the element behaves **quasi-statically**, i.e. if its own first natural
+frequency is well above the highest frequency of interest. Take the element as a pinned–pinned beam (the lower,
+conservative case: real ends are between pinned and clamped). Its first frequency is
+
+```math
+\omega_1^{el} = \left(\frac{\pi}{L}\right)^2\sqrt{\frac{EI}{m}}\ \ \ge\ \ \Omega_{max} = 1.5\cdot 2\pi\cdot 16 = 150.80\ \text{rad/s}\ \ (24\ \text{Hz})
+```
+
+```math
+\Rightarrow\quad L_{max} = \sqrt{\frac{\pi^2}{\Omega_{max}}\sqrt{\frac{EI}{m}}}
+```
+
+| Section | $`EI/m`$ [m⁴/s²] | $`\sqrt{EI/m}`$ [m²/s] | $`\frac{\pi^2}{\Omega_{max}}\sqrt{EI/m}`$ [m²] | $`L_{max}`$ [m] |
+| --- | --- | --- | --- | --- |
+| Red (IPE300) | 4.095·10⁵ | 639.9 | 41.88 | **6.47** |
+| Green (IPE140) | 8.672·10⁴ | 294.5 | 19.27 | **4.39** |
+| Blue (IPE200) | 1.802·10⁵ | 424.5 | 27.78 | **5.27** |
+
+Check: an element of length exactly $`L_{max}`$ has its first frequency at 24 Hz = 1.5 × 16 Hz for all three
+sections.
+
+The axial vibration of an element does not limit the length. Its first frequency is
+$`\frac{\pi}{L}\sqrt{EA/m}`$, e.g. red with $`L = 6.47`$ m gives $`\approx 2500`$ rad/s, far above 150.8 rad/s.
+
+**Subdivision.** Each member of length $`L`$ is split into $`n = \lceil L/L_{max}\rceil`$ equal elements
+(right half; the left half is the same):
+
+| Member | Section | L [m] | $`L_{max}`$ [m] | n | element [m] |
+| --- | --- | --- | --- | --- | --- |
+| leg segments (×6) | R | 6.021 | 6.47 | 1 | 6.021 |
+| leg 36→39 m | R | 3.010 | 6.47 | 1 | 3.010 |
+| foot → inner point | R | 6.946 | 6.47 | **2** | 3.473 |
+| inner point → C | R | 6.946 | 6.47 | **2** | 3.473 |
+| leg(12 m) → inner point | R | 6.500 | 6.47 | **2** | 3.250 |
+| green horizontal 6 m | G | 3.000 | 4.39 | 1 | 3.000 |
+| C → leg(18 m), leg(18 m) → B | G | 8.139 | 4.39 | **2** | 4.070 |
+| B → leg(30 m), leg(30 m) → top | G | 7.500 | 4.39 | **2** | 3.750 |
+| horizontals (half) at 12, 24, 36 m | R | 6.0 / 5.0 / 4.0 | 6.47 | 1 | — |
+| cross-arm members | B | 3.0–5.0 | 5.27 | 1 | — |
+| peak → top centre | B | 4.802 | 5.27 | 1 | 4.802 |
+
+Note the red diagonal: 6.500 m is just above 6.47 m, so it is split in two. In the first draft it was
+6.468 m and stayed one element.
+
+The key points (joints) are always nodes. The extra nodes are the midpoints of the split members.
+
+---
+
+## 5. Nodes, elements, key nodes, mass
+
+- **41 nodes, 64 beam elements, 123 dof** (41 × 3), of which **6 constrained** (O1, O2 clamped: x, y, θ) and
+  **117 free**.
+- Node numbering (see `tower_mesh.png`): first the clamped feet, then the key points, then the midpoints.
+
+| Point | Node | Coordinates [m] | Used for |
+| --- | --- | --- | --- |
+| O1 | **1** | (−7, 0) | clamp; reaction f) (vertical) |
+| O2 | **2** | (7, 0) | clamp; reaction g) (horizontal) |
+| D | **10** | (−12, 30) | output b) |
+| A | **21** | (12, 30) | force in a)–g); outputs a), c), d) |
+| C | **25** | (0, 12) | — |
+| B | **26** | (0, 24) | output e) |
+| top centre | 27 | (0, 36) | — |
+
+dof directions in dmb_fem2: **1 = x (horizontal), 2 = y (vertical), 3 = θ**.
+
+**Mass** (sum of m·L over all members):
+
+| Section | Total length [m] | Mass [kg] |
+| --- | --- | --- |
+| Red | 149.06 | 6260.3 |
+| Green | 68.56 | 877.5 |
+| Blue | 59.82 | 1328.1 |
+| **Total** | 277.44 | **8466.0** |
+
+For point 7: maximum allowed mass $`1.05 \times 8466 = 8889`$ kg, i.e. **at most +423 kg**.
+
+---
+
+## 6. The `.inp` file
+
+`tower.inp` follows the dmb_fem2 user manual (one card per block, `!` lines are comments). Annotated excerpt
+(the column headings are added here, they are not in the file):
+
+```text
+*NODES                    node  bc_x bc_y bc_θ    x [m]    y [m]       (bc: 1 = constrained, 0 = free)
+   1   1 1 1      -7.0000     0.0000
+   ...
+*ENDNODES
+*BEAMS                    beam  node1 node2   m [kg/m]   EA [N]   EI [N m²]
+   1     1    3     42.0  1.110e+09  1.720e+07
+   ...
+*ENDBEAMS
+*DAMPING                  α [1/s]   β [s]
+4.369881e-02 1.287261e-04
+```
+
+No `*MASSES` or `*SPRINGS` cards: insulators and conductors are not modelled.
+
+---
+
+## 7. Preview of the natural frequencies (Python)
+
+`build_tower.py` also builds the FE model by hand, with the same theory as lesson L10. dmb_fem2 should give
+(almost) the same numbers, so this is a check for later.
+
+- element stiffness matrix in local axes: axial $`\frac{EA}{L}`$ times the 2×2 matrix [1, −1; −1, 1], and bending
+  $`\frac{EI}{L^3}[12,\ 6L,\ 4L^2 \dots]`$ (Euler–Bernoulli);
+- consistent mass matrix: axial $`\frac{mL}{6}[2,\ 1]`$, bending $`\frac{mL}{420}[156,\ 22L,\ 4L^2 \dots]`$;
+- rotation to global axes with $`[\Lambda]`$ (cosines of the element direction), then assembly;
+- the dofs of O1 and O2 are removed (partition FF), then the generalised eigenproblem
+  $`[K_{FF}]\underline{\phi} = \omega^2[M_{FF}]\underline{\phi}`$ is solved.
+
+Preview results (corrected model):
+
+| Mode | f [Hz] | Shape (from the components at A, D, B) |
+| --- | --- | --- |
+| 1 | 6.025 | antisymmetric: lateral sway; A and D move horizontally together, $`A_y = -D_y`$ (rocking of the cross-arms) |
+| 2 | 11.466 | symmetric: A and D move **down together** ($`A_y = D_y`$), B moves vertically (vertical mode of the cross-arms) |
+| 3 | 14.341 | antisymmetric: large opposite vertical motion of A and D, B moves horizontally |
+| 4 | 15.387 | antisymmetric, very small motion of A, D, B (local mode of internal members) |
+| 5 | 15.577 | symmetric, very small motion of A, D, B (local mode) |
+| 6 | 16.042 | just above 16 Hz → **outside** the range of point 2 |
+
+**5 modes in 0–16 Hz.** Mode 6 is very close to 16 Hz. If dmb_fem2 puts it slightly below, include it.
+
+**Which mode will dominate FRF c).** Near a resonance, with mass-normalised modes ($`\underline{\phi}_i^T[M]\underline{\phi}_i = 1`$):
+
+```math
+H_{AA}(\Omega) \approx \frac{\phi_{A,i}^2}{\omega_i^2 - \Omega^2 + 2\,\mathrm{i}\,h_i\,\omega_i\,\Omega}
+\quad\Rightarrow\quad
+\left\lvert \Omega^2 H_{AA}\right\rvert_{\Omega=\omega_i} \approx \frac{\phi_{A,i}^2}{2h_i}
+```
+
+The peak of the **accelerance** does not depend on the stiffness, only on how much A moves in the mass-normalised
+mode and on the damping. Preview: mode 1 $`\approx 0.009`$, mode 2 $`\approx 0.083`$, mode 3 $`\approx 0.023`$
+(m/s²)/N. So **mode 2 (≈ 11.5 Hz) is expected to give the maximum of FRF c)**. This is the mode to attack in
+point 7; confirm it in dmb_fem2.
+
+---
+
+## 8. Damping: Rayleigh coefficients α, β
+
+With $`[C] = \alpha[M] + \beta[K]`$ the modal damping matrix is diagonal, and for each mode
+
+```math
+h_i = \frac{\alpha}{2\omega_i} + \frac{\beta\,\omega_i}{2}
+```
+
+Three conditions (h1, h2, h3) and two unknowns: least squares (lesson L10). In matrix form
+$`[A]\underline{X} = \underline{b}`$, with $`\underline{X} = (\alpha,\ \beta)^T`$ and $`\underline{b} = (h_1,\ h_2,\ h_3)^T`$:
+
+```math
+[A] = \begin{bmatrix} \frac{1}{2\omega_1} & \frac{\omega_1}{2} \\ \frac{1}{2\omega_2} & \frac{\omega_2}{2} \\ \frac{1}{2\omega_3} & \frac{\omega_3}{2} \end{bmatrix},\qquad
+\underline{X} = \left([A]^T[A]\right)^{-1}[A]^T\underline{b}
+```
+
+Numbers (preview frequencies $`\omega_i = 2\pi f_i`$ = 37.857, 72.043, 90.107 rad/s):
+
+```math
+[A] = \begin{bmatrix} 0.013207 & 18.929 \\ 0.006940 & 36.021 \\ 0.005549 & 45.053 \end{bmatrix}
+\quad\Rightarrow\quad \alpha = 4.370\cdot10^{-2}\ \text{s}^{-1},\qquad \beta = 1.287\cdot10^{-4}\ \text{s}
+```
+
+Check: the fitted law gives $`h_1 = 0.00301`$, $`h_2 = 0.00494`$, $`h_3 = 0.00604`$ (targets 0.003, 0.005, 0.006).
+The other modes get $`h_4 = 0.00645`$, $`h_5 = 0.00652`$.
+
+Useful remarks for the oral:
+
+- the $`\alpha`$ (mass) term dominates at low frequency, the $`\beta`$ (stiffness) term at high frequency;
+- minimum damping at $`\omega^* = \sqrt{\alpha/\beta} = 18.4`$ rad/s (2.9 Hz), $`h_{min} = \sqrt{\alpha\beta} = 0.0024`$;
+- above 2.9 Hz, $`h`$ grows almost linearly with $`\omega`$. Raising a natural frequency therefore also raises its
+  damping (useful in point 7).
+
+**To do in dmb_fem2:** α, β depend on the frequencies. If the dmb_fem2 values of f1, f2, f3 differ from the
+preview, recompute α, β with them and update the `*DAMPING` line.
+
+---
+
+## 9. Files and how to regenerate them
+
+| File | Content |
+| --- | --- |
+| `build_tower.py` | data, geometry, mesh, preview FE, Rayleigh fit; writes the `.inp` and the node/beam arrays |
+| `tower.inp` | dmb_fem2 input file (to print for the oral) |
+| `plot_mesh.py` | plots the mesh with node numbers |
+| `tower_mesh.png` | the mesh plot (red/green/blue like the figure; A, B, C, D, O1, O2 marked) |
+| `tower_nodes.npy`, `tower_beams.npy` | node coordinates and connectivity, used by `plot_mesh.py` (generated by `build_tower.py`, not committed) |
+
+```bash
+cd model && python3 build_tower.py tower.inp && python3 plot_mesh.py tower
+```
+
+Needs Python 3 with numpy, scipy, matplotlib. The script prints the node/beam count, the mass, $`L_{max}`$, the
+key node numbers, the first frequencies, α, β and the damping check.
+
+---
+
+## 10. Plan for points 1–7
+
+Suggested folders: MATLAB scripts in `scripts/`, plots in `results/` (PNG + PDF, linear axes, units on every
+axis). Load the exported matrices **once** and reuse them in all scripts.
+
+### Point 1: FE model (almost done)
+
+1. Open `tower.inp` in dmb_fem2. Use the **Graphic** menu to show the undeformed structure with node numbers and
+   compare it with `tower_mesh.png` (A = 21, D = 10, B = 26, O1 = 1, O2 = 2).
+2. Run a **Static analysis** (own weight). The deformed shape must be smooth and small; a huge or crazy
+   deformation means a missing connection (mechanism).
+3. For the oral, be ready to explain: frame and data (section 1), geometry (section 3), $`L_{max}`$ criterion
+   with the safety factor (section 4), number of elements (section 5).
+
+### Point 2: natural frequencies and modes
+
+1. **Frequency domain analysis → Natural frequencies and modes.** dmb_fem2 computes **all** 117 modes; keep only
+   those below 16 Hz (expected 5: about 6.0, 11.5, 14.3, 15.4, 15.6 Hz).
+2. Save a figure of each mode shape below 16 Hz (frequency in the title).
+3. Compare with the preview (section 7): differences should be small.
+4. If f1, f2, f3 differ, recompute α, β (section 8) and update `*DAMPING` **before** doing points 3–7.
+5. Oral: explain why the modes above 16 Hz are rejected (the mesh was designed for 24 Hz), and describe each
+   mode (sway, symmetric vertical cross-arm mode, antisymmetric…).
+
+### Point 3: FRFs a)–e)
+
+**Option 1, dmb_fem2 GUI:** **Frequency domain analysis → Frequency response**, 0–16 Hz, step 0.01 Hz.
+
+| FRF | Force: node, dir, amplitude | Output: node, dir, type |
+| --- | --- | --- |
+| a) | 21, 2, 1 | 21, 2, displacement |
+| b) | 21, 2, 1 | 10, 2, displacement |
+| c) | 21, 2, 1 | 21, 2, **acceleration** |
+| d) | 21, 1, 1 | 21, 1, displacement |
+| e) | 21, 1, 1 | 26, 1, displacement |
+
+**Option 2, MATLAB (recommended, because points 4, 5 and 7 need the same loop):**
+**Export** → `tower_mkr.mat` (contains [M], [C], [K] and `idb`; check the variable names with `whos`). Free dofs
+come first, so with 117 free dofs:
+
+```math
+\underline{X}_F(\Omega) = \left(-\Omega^2[M_{FF}] + \mathrm{i}\Omega[C_{FF}] + [K_{FF}]\right)^{-1}\underline{F}_F,\qquad
+\text{acceleration} = -\Omega^2\,\underline{X}_F
+```
+
+```matlab
+load tower_mkr.mat                      % M, C, K, idb  (check with whos)
+nF  = size(M,1) - 6;                    % 117 free dofs (numbered first)
+iF  = 1:nF;  iC = nF+1:size(M,1);
+Mff = M(iF,iF); Cff = C(iF,iF); Kff = K(iF,iF);
+Mcf = M(iC,iF); Ccf = C(iC,iF); Kcf = K(iC,iF);
+f = 0:0.01:16;  W = 2*pi*f;
+Fy = zeros(nF,1); Fy(idb(21,2)) = 1;    % unit vertical force at A
+Fx = zeros(nF,1); Fx(idb(21,1)) = 1;    % unit horizontal force at A
+for k = 1:numel(W)
+    D  = -W(k)^2*Mff + 1i*W(k)*Cff + Kff;
+    X  = D \ Fy;   Xh = D \ Fx;
+    Ha(k) = X(idb(21,2));  Hb(k) = X(idb(10,2));  Hc(k) = -W(k)^2*X(idb(21,2));
+    Hd(k) = Xh(idb(21,1)); He(k) = Xh(idb(26,1));
+    R  = (-W(k)^2*Mcf + 1i*W(k)*Ccf + Kcf) * X;     % reactions (point 4)
+    Hf(k) = R(idb(1,2) - nF);  Hg(k) = R(idb(2,1) - nF);
+end
+% Bode in linear scales: subplot(2,1,1) plot(f,abs(H)); subplot(2,1,2) plot(f,angle(H)*180/pi)
+```
+
+Check that one or two FRFs match the dmb_fem2 GUI plots. Things to explain:
+
+- a) is a driving-point FRF: an antiresonance between each pair of resonances, and the phase always lagging
+  (0° to −180°);
+- c) $`= -\Omega^2 \times`$ a): it starts from 0 at Ω = 0 and its peaks at high frequency are amplified;
+- in b) a mode contributes with the sign of $`\phi_D\phi_A`$. Symmetric modes have $`\phi_D = \phi_A`$,
+  antisymmetric ones $`\phi_D = -\phi_A`$. Modes 1 and 2 have opposite-sign contributions, so there is no
+  antiresonance between them in b), only a minimum;
+- e): B is on the symmetry axis, so it does not move horizontally in symmetric modes. Only the antisymmetric modes
+  (1, 3, …) appear in e).
+
+### Point 4: FRFs of the constraint forces f), g)
+
+dmb_fem2 does not give reactions, so use the exported matrices (lesson L10, partition FF/FC/CF/CC). With
+$`\underline{x}_C = \underline{0}`$, the second row of the partitioned equations gives the reactions:
+
+```math
+\underline{R}(\Omega) = \left(-\Omega^2[M_{CF}] + \mathrm{i}\Omega[C_{CF}] + [K_{CF}]\right)\underline{X}_F(\Omega)
+```
+
+- f): component `idb(1,2)` (O1, vertical); g): component `idb(2,1)` (O2, horizontal). Subtract nF, because the
+  constrained dofs are numbered after the free ones (already in the script above).
+- **Check at Ω → 0 (statics):** for a unit vertical force at A, the vertical reactions must sum to −1 and the
+  horizontal ones to 0:
+  $`R_{O1,y} + R_{O2,y} = -1`$, $`R_{O1,x} + R_{O2,x} = 0`$.
+- At Ω ≠ 0 the reactions also carry the inertia forces. Their peaks are at the resonances, and their
+  magnitude can exceed the applied force (dynamic amplification).
+
+### Point 5: modal model with 2 modes
+
+```math
+[\Phi_2] = [\underline{\phi}_1\ \ \underline{\phi}_2],\quad m_i = \underline{\phi}_i^T[M_{FF}]\underline{\phi}_i,\quad c_i = \underline{\phi}_i^T[C_{FF}]\underline{\phi}_i,\quad k_i = \underline{\phi}_i^T[K_{FF}]\underline{\phi}_i
+```
+
+```math
+H_{jk}^{(2)}(\Omega) = \sum_{i=1}^{2}\frac{\phi_{j,i}\,\phi_{k,i}}{-\Omega^2 m_i + \mathrm{i}\Omega c_i + k_i}
+```
+
+```matlab
+[V, L] = eig(full(Kff), full(Mff));  [w2, s] = sort(diag(L));  V = V(:, s);
+P = V(:, 1:2);
+m = diag(P'*Mff*P);  c = diag(P'*Cff*P);  kk = diag(P'*Kff*P);   % c is diagonal (Rayleigh)
+% in the frequency loop:  q = (P.'*Fy) ./ (-W(k)^2*m + 1i*W(k)*c + kk);  X2 = P*q;
+```
+
+- Plot a), b), e) from point 3 and from the 2-mode model on the same axes, in two colours.
+- Expected: good match around f1 and f2. Above f2 the model misses modes 3–5 and the quasi-static
+  ("residual") contribution of all the neglected modes, so the curves separate, especially near mode 3
+  (14.3 Hz) and around the antiresonances.
+- For e), mode 2 is symmetric and gives no horizontal motion of B. The 2-mode model of e) is in practice a
+  **1-mode** model, and it misses mode 3 completely.
+
+### Point 6: response to the conductor failure
+
+Force at A, vertical:
+
+```math
+f(t) = F_{max}\,\sin\!\left(\frac{\pi t}{\Delta t}\right)\ \ \text{for}\ 0 \le t \le \Delta t,\qquad f(t) = 0\ \ \text{for}\ \Delta t \lt t \lt T
+```
+
+Method (frequency domain, as in the course):
+
+1. sample $`f(t)`$ on $`[0,\ T)`$ with $`dt`$ (e.g. 0.005 s, Nyquist 100 Hz), $`N = T/dt`$;
+2. $`F_k`$ = `fft(f)`, frequencies $`f_k = k/T`$;
+3. $`X_k = H(\Omega_k)\,F_k`$ for $`f_k \le f_{Nyquist}`$, using FRF a) (and c) for the acceleration).
+   Get `x = ifft(X, 'symmetric')`; the fft/ifft scalings cancel;
+4. plot $`f(t)`$ and the vertical displacement (and acceleration) of A for T = 1, 2, 4, 6 s.
+
+Numbers to discuss:
+
+- impulse $`\int f\,dt = 2F_{max}\Delta t/\pi = 7639`$ N s. The spectrum of the half-sine is
+  $`\lvert F(\Omega)\rvert = F_{max}\,\frac{\pi}{\Delta t}\,\frac{\lvert 1 + e^{-\mathrm{i}\Omega\Delta t}\rvert}{\lvert(\pi/\Delta t)^2 - \Omega^2\rvert}`$,
+  with zeros at $`f = (2k+1)/(2\Delta t)`$ = 5, 8.33, **11.67**, 15 Hz;
+- relative to $`F(0)`$, the pulse spectrum is 0.068 at f1 = 6.0 Hz and only 0.004 at f2 = 11.5 Hz (f2 is next
+  to the zero at 11.67 Hz). So **mode 1 is excited much more than mode 2**;
+- only 0.02 % of the pulse energy is above 16 Hz, so cutting the FRF at 16 Hz (validity of the model) changes
+  nothing visible; say which choice you made;
+- **why T matters:** the DFT treats the force as **periodic with period T**. The result is the response to a
+  train of pulses, one every T seconds. Mode 1 decays with $`\tau_1 = 1/(h_1\omega_1) \approx 8.8`$ s, so after
+  T = 1 s only 11 % of its vibration has decayed, and after T = 6 s only about 49 %. The tail of the previous
+  pulse is still there at t = 0 (wrap-around), and the result changes with T. The frequency resolution
+  $`\Delta f = 1/T`$ (1 Hz for T = 1 s, 0.17 Hz for T = 6 s) is also much coarser than the resonance width
+  $`2h_1 f_1 \approx 0.036`$ Hz;
+- remedy and cross-check: a long T ($`\ge 4\tau_1 \approx 35`$ s, zero padding), or the exact transient by
+  modal superposition in the time domain. For each mode below 16 Hz solve
+  $`m_i\ddot q_i + c_i\dot q_i + k_i q_i = \underline{\phi}_i^T\underline{f}(t)`$ (Duhamel, `lsim` or `ode45`),
+  then $`\underline{x} = \sum_i \underline{\phi}_i q_i`$. Plot it as the reference curve.
+
+### Point 7: structural modification
+
+Target: $`\max \lvert c)\rvert \le 0.75 \times`$ original, mass $`\le 8889`$ kg (+423 kg).
+
+1. **Baseline:** maximum of |FRF c)| in 0–16 Hz and the frequency where it occurs (expected:
+   mode 2, about 11.5 Hz).
+2. **What to change.** From section 7, the peak is about $`\phi_{A,2}^2/(2h_2)`$. It goes down if:
+   - A moves less in mode 2 relative to the mode's modal mass (make the cross-arm stiffer, so that the mode
+     involves more of the tower);
+   - $`h_2`$ goes up: with Rayleigh damping this happens when $`f_2`$ goes up (section 8).
+   A member helps most when it stores a lot of strain energy in mode 2. With mass-normalised modes:
+   $`\Delta(\omega_i^2) \approx \underline{\phi}_i^T\left([\Delta K] - \omega_i^2[\Delta M]\right)\underline{\phi}_i`$.
+   Stiffen where $`\underline{\phi}_2`$ deforms the members most, and add little mass where it moves most (at A).
+3. **Candidates to test, one at a time** (keep a table: change, Δmass, f of the peak, max |c)|, reduction %):
+   - bigger IPE for the blue members (59.82 m in total: 50.22 m of cross-arms + 9.60 m of peak → centre
+     members). For example IPE200 → IPE220: $`\rho A`$ = 26.05 kg/m, EA = 6.88·10⁸ N, EI = 5.71·10⁶ N m²,
+     **about +230 kg** if all blue members change. IPE240 on all of them (about +496 kg) is over budget, but
+     it can be used on some members only;
+   - an extra bracing member in the cross-arm (e.g. post foot (8, 30) → leg (4, 36)), or a deeper cross-arm
+     truss with the same A;
+   - bigger sections in the upper part of the legs (24–36 m), where the cross-arms are attached;
+   - extra ground supports, only at $`y = 0`$ and within ±5 m of O1/O2 (i.e. $`2 \le \lvert x\rvert \le 12`$ m),
+     with a new member to the tower.
+   For new sections use $`E = 2.06\cdot10^{11}`$ Pa, $`\rho = 7800`$ kg/m³, $`m = \rho A`$, and I about the
+   strong axis. Re-mesh with the same $`L_{max}`$ rule (a new section has a new $`L_{max}`$).
+4. **Damping of the modified tower:** keep the same α, β (it is the same structure and material), and state
+   this choice. Re-fitting α, β on the new frequencies would hide the effect of the change.
+5. **Do not just push the mode above 16 Hz.** The requirement is on the maximum in 0–16 Hz, but plot the
+   modified FRF c) up to ~24 Hz (still inside the validity of the mesh) to show that the peak really dropped.
+6. Write `tower_mod.inp` (e.g. add an option to `build_tower.py`). Plot FRF c) original vs modified on the same
+   axes. Report the new mass, the % mass increase and the % reduction of the peak. Check every forbidden
+   change (A not moved, steel, constraints only where allowed, real sections).
+
+---
+
+## 11. Checklist for the oral exam
+
+| # | Item | Status |
+| --- | --- | --- |
+| 1 | FE model (`tower.inp`), geometry and mesh explained | model built and checked against the figure; load in dmb_fem2 |
+| 2 | Natural frequencies and modes < 16 Hz (mode-shape plots) | preview only (5 modes); to do in dmb_fem2 |
+| 3 | FRFs a)–e), Bode in linear scales | to do |
+| 4 | FRFs f), g) of the constraint forces (`.m` script) | to do |
+| 5 | 2-mode model, a), b), e) overlaid on point 3 (`.m` script) | to do |
+| 6 | Time response to the conductor failure for several T (`.m` script) | to do |
+| 7 | Modified structure (`tower_mod.inp`), FRF c) before/after, mass check (`.m` script) | to do |
+| — | Printed copy: all plots, `tower.inp`, `tower_mod.inp`, all `.m` scripts | to do |

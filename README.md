@@ -8,7 +8,7 @@ software `dmb_fem2` (MATLAB).
 
 | Folder | Content |
 | --- | --- |
-| `model/` | FE model of the tower: `tower.inp` (dmb_fem2 input), `build_tower.py` (generates the .inp and a FE preview), `plot_mesh.py`, `tower_mesh.png` |
+| `model/` | FE model of the tower: `tower.inp` (dmb_fem2 input), `build_tower.py` (generates the .inp and a FE preview), `plot_mesh.py`, `tower_mesh.png`. **`model/README.md`**: every calculation behind the model (geometry, element length, damping), what has been done, and the step-by-step plan for points 1–7 |
 | `scripts/` | MATLAB scripts for the tasks the GUI does not cover (constraint forces, 2-mode model, impulse response) — to do |
 | `results/` | Plots for the printed copy required at the oral — to do |
 | `notes/` | **Complete notes** (L01–L14 + final review): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from |
@@ -18,7 +18,7 @@ software `dmb_fem2` (MATLAB).
 
 | Task | Status |
 | --- | --- |
-| 1. FE model valid in 0–16 Hz (safety factor 1.5) | Draft `model/tower.inp` — bottom-bay diagonals added (4–9, 15–20); peaks and cross-arms still to be checked |
+| 1. FE model valid in 0–16 Hz (safety factor 1.5) | `model/tower.inp` built; geometry checked against the assignment figure (legs straight up to the peaks). To load and check in dmb_fem2 |
 | 2. Natural frequencies and modes in 0–16 Hz | Preview computed (see below); to confirm in dmb_fem2 |
 | 3. FRFs a)–e) | To do (dmb_fem2 Frequency response menu) |
 | 4. FRFs of constraint forces f), g) | To do (script on exported `_mkr.mat`) |
@@ -31,12 +31,14 @@ software `dmb_fem2` (MATLAB).
 - Origin on the tower axis at ground level; units m, kg, N.
 - Maximum element length from the quasi-static criterion Ω_max = 2π·16·1.5 rad/s:
   red (IPE300) 6.47 m, green (IPE140) 4.39 m, blue 5.27 m.
-- 39 nodes, 62 beam elements, 117 d.o.f., total mass ≈ 8311 kg. O1 and O2 clamped.
+- 41 nodes, 64 beam elements, 123 d.o.f. (117 free + 6 constrained), total mass ≈ 8466 kg. O1 and O2 clamped.
 - Key nodes: **A = 21**, **D = 10**, **B = 26**, **C = 25**, **O1 = 1**, **O2 = 2**.
 - Rayleigh damping fitted by least squares on h1, h2, h3:
-  α = 4.101·10⁻² s⁻¹, β = 1.294·10⁻⁴ s.
-- Preview natural frequencies (Python, consistent mass): 6.16, 11.28, 14.41, 15.70, 15.89 Hz
+  α = 4.370·10⁻² s⁻¹, β = 1.287·10⁻⁴ s.
+- Preview natural frequencies (Python, consistent mass): 6.03, 11.47, 14.34, 15.39, 15.58 Hz
   → 5 modes below 16 Hz. Small differences from dmb_fem2 are expected.
+- All the calculations, the check of the geometry against the figure, and the plan for points 1–7:
+  [`model/README.md`](model/README.md).
 
 Regenerate the model (needs Python with numpy, scipy, matplotlib):
 
@@ -46,7 +48,7 @@ cd model && python3 build_tower.py tower.inp && python3 plot_mesh.py tower
 
 ## Complete notes (`notes/`)
 
-`notes/DOMS_complete_notes.pdf` (A4, about 80 pages): one chapter per lesson, L01–L14, plus a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy). Each chapter merges the
+`notes/DOMS_complete_notes.pdf` (A4, 95 pages): one chapter per lesson, L01–L14, plus a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy). Each chapter merges the
 professor's lecture notes with the handwritten class notes (page numbers of the handwritten notes are given in
 every heading and box), and adds the derivations, proofs and checks needed for a top-grade oral answer.
 
