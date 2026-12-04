@@ -26,9 +26,15 @@ L_MAX = {k: math.sqrt(math.pi**2 / OMEGA_MAX * math.sqrt(EI / m))
          for k, (m, EA, EI) in SECTIONS.items()}
 
 
+H_TOP = 3 * H2 + H3        # height of the peaks [m] = 39
+
+
 def leg_x(h):
-    """x of the right leg at height h (legs taper from L1/2 at h=0 to L2/2 at h=36)."""
-    return L1 / 2 - (L1 / 2 - L2 / 2) * h / (3 * H2)
+    """x of the right leg at height h.
+
+    Each leg is ONE straight red line from (L1/2, 0) to the peak (L2/2, H_TOP):
+    L2 is the width between the peaks (measured on the assignment figure)."""
+    return L1 / 2 - (L1 / 2 - L2 / 2) * h / H_TOP
 
 
 # ---------------- key points (named) ----------------
@@ -40,9 +46,9 @@ for side, s in (("L", -1), ("R", +1)):
     P[f"tip{side}"] = (s * L3 / 2, 30.0)                      # A (right) / D (left)
     P[f"postB{side}"] = (s * (L3 / 2 - L4), 30.0)             # foot of the cross-arm post
     xp = L3 / 2 - L4
-    yp = 30.0 + (36.0 - 30.0) * (L3 / 2 - xp) / (L3 / 2 - L2 / 2)
-    P[f"postT{side}"] = (s * xp, yp)                          # top of the post, on the upper chord
-    P[f"peak{side}"] = (s * L2 / 2, 3 * H2 + H3)              # earth-wire peak above the leg top
+    yp = 30.0 + (36.0 - 30.0) * (L3 / 2 - xp) / (L3 / 2 - leg_x(36))
+    P[f"postT{side}"] = (s * xp, yp)                          # top of the post, on the upper chord A -> leg(36)
+    P[f"peak{side}"] = (s * leg_x(H_TOP), H_TOP)              # earth-wire peak = top end of the leg
 P["C"], P["B"], P["top"] = (0.0, 12.0), (0.0, 24.0), (0.0, 36.0)
 
 # ---------------- members: (point a, point b, section) ----------------
@@ -58,7 +64,7 @@ for s in ("L", "R"):
     M += [(f"leg{s}30", f"postB{s}", "B"), (f"postB{s}", f"tip{s}", "B")]  # cross-arm lower chord
     M += [(f"tip{s}", f"postT{s}", "B"), (f"postT{s}", f"leg{s}36", "B")]  # cross-arm upper chord
     M += [(f"postB{s}", f"postT{s}", "B"), (f"postT{s}", f"leg{s}30", "B")]  # post + diagonal
-    M += [(f"leg{s}36", f"peak{s}", "B"), (f"peak{s}", "top", "B")]        # earth-wire peak
+    M += [(f"leg{s}36", f"peak{s}", "R"), (f"peak{s}", "top", "B")]        # last leg segment (red) + blue to the centre
 for h in (12, 24, 36):                                                    # red horizontals
     mid = {12: "C", 24: "B", 36: "top"}[h]
     M += [(f"legL{h}", mid, "R"), (mid, f"legR{h}", "R")]
