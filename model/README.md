@@ -453,7 +453,7 @@ axis). Load the exported matrices **once** and reuse them in all scripts.
 | e) | 21, 1, 1 | 26, 1, displacement |
 
 **Option 2, MATLAB (recommended, because points 4, 5 and 7 need the same loop):**
-**Export** → `tower_mkr.mat` (contains [M], [C], [K] and `idb`; check the variable names with `whos`). Free dofs
+**Export** → `tower_mkr.mat` (contains [M], [K], the damping matrix, which dmb_fem2 calls [R], and `idb`; check the variable names with `whos`). Free dofs
 come first, so with 117 free dofs:
 
 ```math
@@ -462,7 +462,8 @@ come first, so with 117 free dofs:
 ```
 
 ```matlab
-load tower_mkr.mat                      % M, C, K, idb  (check with whos)
+load tower_mkr.mat                      % M, R, K, idb  (check with whos)
+C   = R;                                % dmb_fem2 calls the damping matrix R ("M, R, K assembled")
 nF  = size(M,1) - 6;                    % 117 free dofs (numbered first)
 iF  = 1:nF;  iC = nF+1:size(M,1);
 Mff = M(iF,iF); Cff = C(iF,iF); Kff = K(iF,iF);
