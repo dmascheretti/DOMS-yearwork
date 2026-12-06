@@ -55,8 +55,8 @@ every heading and box), and adds the derivations, proofs and checks needed for a
 Conventions inside each chapter:
 
 - **In class (p. N)** boxes: what was said or written in class, with the page of the handwritten notes.
-- **Not in the handwritten notes** boxes: parts taken only from the lecture notes (L13 first half: lesson missed,
-  p. 200; L14 after p. 214: lesson still in progress).
+- **Not in the handwritten notes** boxes: parts taken only from the lecture notes (L14 section 14.5, railway
+  wheelset: the lesson is still in progress, the handwritten notes stop at p. 229).
 - **Extras for a top-grade answer**, **On your blackboard** checklist, **Likely oral questions**, **Exam** box.
 
 Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) `notes/L01_*.md` … `notes/L14_*.md` and `notes/99_final_review.md`.

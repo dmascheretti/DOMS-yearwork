@@ -191,6 +191,12 @@ k_f = -\left.\frac{\partial F}{\partial x}\right|_e,\qquad c_f = -\left.\frac{\p
 \text{flutter (no damping): } \tilde{K}_{xy}\tilde{K}_{yx} < 0\ \text{ and }\ \left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 < \lvert\tilde{K}_{xy}\tilde{K}_{yx}\rvert
 ```
 
+```math
+\lambda_{1,2} = -\frac{c_T}{2m_s} \pm \sqrt{\left(\frac{c_T}{2m_s}\right)^2 - \frac{k_T}{m_s}},\qquad c_T = c_s + c_f,\quad k_T = k_s + k_f
+```
+
+Cases (numbered as in class): 1) $`k_T \gt 0`$, $`c_T \gt 0`$ asymptotically stable; 2) $`k_T \lt 0`$, $`c_T \gt 0`$ divergence; 3) $`k_T \gt 0`$, $`c_T \lt 0`$ dynamic instability; 4) both negative, divergence. $`c_T = 0`$ with $`k_T \gt 0`$: linearised only marginally stable, no conclusion.
+
 Friction slider: $`m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P`$, unstable if $`\alpha P \gt c`$.
 
 ### L14 — Ground vehicles
@@ -198,6 +204,8 @@ Friction slider: $`m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P
 ```math
 \varepsilon = \frac{V - \omega R}{V},\qquad \delta = \frac{L}{R}\left(1 + KV^2\right),\qquad K = \frac{m}{L^2}\left(\frac{b}{C_f} - \frac{a}{C_r}\right),\qquad V_{cr} = \sqrt{-\frac{1}{K}}\ (K < 0)
 ```
+
+Car stability: $`p\lambda^2 + q\lambda + r = 0`$ with $`p, q \gt 0`$ and $`r = \frac{C_fC_rL^2}{V}(1 + KV^2)`$: divergence when $`r \lt 0`$, i.e. oversteer above $`V_{cr}`$.
 
 ```math
 \text{Klingel: } L_K = 2\pi\sqrt{\frac{sR_0}{\gamma}},\qquad f = \frac{V}{L_K};\qquad [c_F] \propto \frac{1}{V}

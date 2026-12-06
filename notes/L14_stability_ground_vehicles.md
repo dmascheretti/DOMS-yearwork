@@ -1,28 +1,28 @@
 # L14 — Stability of ground vehicles
 
-*Handwritten notes pp. 209–214 (the lesson is still in progress: notes stop at the creep forces) · Lecture notes Lesson 14*
+*Handwritten notes pp. 217–229 (the lesson is still in progress: notes stop at the stability of the car; the railway wheelset is not reached yet) · Lecture notes Lesson 14*
 
 **In one sentence:** the force between wheel and ground depends on the motion through the **creepages** (sliding velocities divided by the speed), so it is a force field (L13): for a car the tyre forces can make an **oversteering** vehicle **diverge** above a critical speed, and for a railway wheelset conicity plus creep forces give a non-symmetric stiffness and **flutter (hunting)** above a critical speed.
 
-## 14.1 Rolling contact of rigid bodies (pp. 209–211)
+## 14.1 Rolling contact of rigid bodies (pp. 217–219)
 
-> **In class (p. 209):** wheel of radius $`R`$, centre $`C`$, contact point $`P`$, rotation $`\varphi`$.
+> **In class (p. 217):** wheel of radius $`R`$, centre $`C`$, contact point $`P`$, rotation $`\varphi`$.
 
 **Pure rolling (adhesion).** The contact point has zero velocity, $`\vec{v}_P = \vec{0}`$: $`P`$ is the instantaneous centre of rotation (ICR). With $`\vec{\omega} = -\dot\varphi\vec{k}`$ ($`\vec{k}`$ = unit vector of $`z`$):
 ```math
-\vec{v}_C = \vec{\omega}\wedge(C - P),\qquad \lvert\vec{v}_C\rvert = \dot\varphi R,\qquad x_C = R\varphi\ \ (p.\ 210:\ \text{kinematic relation} \to 1\ \text{dof}).
+\vec{v}_C = \vec{\omega}\wedge(C - P),\qquad \lvert\vec{v}_C\rvert = \dot\varphi R,\qquad x_C = R\varphi\ \ (p.\ 218:\ \text{kinematic relation} \to 1\ \text{dof}).
 ```
 The tangential force $`T`$ is a **reaction**, unknown, found from the equations of motion; then check the adhesion condition $`\lvert\vec{T}\rvert \leq f_s\lvert\vec{N}\rvert`$.
 
-**Sliding (p. 210).** The kinematic relation is no longer valid: $`x_C \neq R\varphi`$ (2 dof). Rivals for the contact point:
+**Sliding (p. 218).** The kinematic relation is no longer valid: $`x_C \neq R\varphi`$ (2 dof). Rivals for the contact point:
 ```math
-\vec{v}_P = \vec{v}_C + \vec{\omega}\wedge(P - C)\neq\vec{0},\qquad \lvert v_s\rvert = \lvert v_C\rvert - \omega R\ \ (\text{sliding velocity of } P,\ \text{p. 211}),
+\vec{v}_P = \vec{v}_C + \vec{\omega}\wedge(P - C)\neq\vec{0},\qquad \lvert v_s\rvert = \lvert v_C\rvert - \omega R\ \ (\text{sliding velocity of } P,\ \text{p. 219}),
 ```
 and the force is known: $`\vec{T} = -f_d\lvert\vec{N}\rvert\dfrac{\vec{v}_s}{\lvert\vec{v}_s\rvert}`$ (opposite to the sliding velocity).
 
-> **In class (p. 210):** "they are not valid!!!" In sliding, the adhesion relations ($`x_C = R\varphi`$, $`\lvert T\rvert \leq f_s N`$) must be dropped: you trade one kinematic constraint for one known force.
+> **In class (p. 218):** "they are not valid!!!" In sliding, the adhesion relations ($`x_C = R\varphi`$, $`\lvert T\rvert \leq f_s N`$) must be dropped: you trade one kinematic constraint for one known force.
 
-## 14.2 Deformable bodies: contact patch and brush model (pp. 211–213)
+## 14.2 Deformable bodies: contact patch and brush model (pp. 219–221)
 
 Real wheels and rails (or tyres and road) deform: contact is "not just a point but a line" of length $`2a`$ (the **contact patch**), with a roughly parabolic (Hertz) normal pressure $`p(\xi)`$, not affected by the tangential forces. Within the patch some points adhere and some slide. Three new facts compared with rigid bodies:
 
@@ -30,13 +30,13 @@ Real wheels and rails (or tyres and road) deform: contact is "not just a point b
 2. the tangential force depends on the kinematics (a **force field**);
 3. the patch has a leading **adhesion** zone and a trailing **slip** zone.
 
-**Brush model (p. 211).** The tread is a row of bristles; each bristle deflects by $`u(\xi)`$ with local stiffness $`C`$ (per unit length):
+**Brush model (p. 219).** The tread is a row of bristles; each bristle deflects by $`u(\xi)`$ with local stiffness $`C`$ (per unit length):
 ```math
 \tau(\xi) = C\,u(\xi)\quad\Leftrightarrow\quad u(\xi) = \frac{\tau(\xi)}{C},
 ```
 with $`\xi`$ measured from the **leading** edge ($`\xi = 0`$, where bristles enter undeformed) to the **trailing** edge ($`\xi = 2a`$).
 
-**Bristle-tip velocity (pp. 211–212).** For a bristle tip $`Q`$ in the patch: velocity of the wheel point plus the rate of deformation,
+**Bristle-tip velocity (pp. 219–220).** For a bristle tip $`Q`$ in the patch: velocity of the wheel point plus the rate of deformation,
 ```math
 v_Q = V - \omega R + \frac{du(\xi)}{dt} = V - \omega R + \frac{\partial u}{\partial\xi}\frac{d\xi}{dt},\qquad \frac{d\xi}{dt} = V\ \ (\text{"is just } V\text{!"}),
 ```
@@ -53,12 +53,12 @@ u(\xi) = -\varepsilon\xi,\qquad \tau(\xi) = -C\varepsilon\xi .
 ```
 The tangential stress grows **linearly** through the patch.
 
-**Adhesion limit (pp. 212–213).** Adhesion requires $`\lvert\tau\rvert \leq f_s\,p(\xi)`$ ("we have to verify it"): a straight line under a parabola. The line $`C\varepsilon\xi`$ meets the parabola $`f_sp(\xi)`$ at $`\bar{\xi}`$:
+**Adhesion limit (pp. 220–221).** Adhesion requires $`\lvert\tau\rvert \leq f_s\,p(\xi)`$ ("we have to verify it"): a straight line under a parabola. The line $`C\varepsilon\xi`$ meets the parabola $`f_sp(\xi)`$ at $`\bar{\xi}`$:
 
 - $`0 \lt \xi \lt \bar{\xi}`$: **adhesion** (no sliding), $`\tau = -C\varepsilon\xi`$;
 - $`\bar{\xi} \lt \xi \lt 2a`$: **sliding**, $`\lvert\tau\rvert = f_d\,p(\xi)`$ with $`f_d \lt f_s`$.
 
-Total tangential force (p. 213):
+Total tangential force (p. 221):
 ```math
 T = \int_0^{2a}\tau(\xi)\,d\xi = T(\varepsilon).
 ```
@@ -71,9 +71,9 @@ As $`\varepsilon`$ grows, the line gets steeper, $`\bar{\xi}`$ moves towards the
 \lvert T\rvert = C_\varepsilon\lvert\varepsilon\rvert - \frac{C_\varepsilon^2\varepsilon^2}{3fN} + \frac{C_\varepsilon^3\lvert\varepsilon\rvert^3}{27f^2N^2}\quad\text{for }\lvert\varepsilon\rvert < \frac{3fN}{C_\varepsilon},\qquad \lvert T\rvert = fN\ \text{beyond}.
 ```
 
-## 14.3 Creepages in 3D (pp. 213–214)
+## 14.3 Creepages in 3D (pp. 221–222)
 
-In the plane of the road the sliding velocity has two components, so the creepage is a vector (p. 214):
+In the plane of the road the sliding velocity has two components, so the creepage is a vector (p. 222):
 ```math
 \vec{\varepsilon} = \frac{\vec{v} - \vec{\omega}\wedge(C - P)}{\lvert\vec{v}\rvert},\qquad \varepsilon_L = \frac{v_L - \omega R}{V}\ (\text{longitudinal}),\qquad \varepsilon_T = \frac{v_T}{V}\ (\text{transversal}).
 ```
@@ -85,17 +85,24 @@ The transversal creepage is the **sideslip angle** $`\alpha`$, the angle between
 ```math
 v_T = V\sin\alpha\ \Rightarrow\ \sin\alpha = \frac{v_T}{V}\ \Rightarrow\ \alpha \simeq \frac{v_T}{V} = \varepsilon_T\quad(\text{small angles}).
 ```
+
+> **In class (p. 222):** $`T_T`$ against $`\alpha`$ for several $`\varepsilon_L`$: the curve for $`\varepsilon_L = 0`$ is the highest and saturates at $`f_sN`$; a longitudinal creepage (traction or braking) lowers the lateral force available, because the total tangential stress is limited, $`\lvert\tau\rvert = \sqrt{\tau_L^2 + \tau_T^2} \leq f\,p`$ (friction circle).
+
 For small creepages the forces are linear (Kalker's linear theory): $`T_L = -f_{11}\varepsilon_L`$, $`T_T = -f_{22}\varepsilon_T`$ (creep coefficients; for a tyre $`f_{22}`$ is the cornering stiffness). A third creepage, **spin** (rotation about the normal), is neglected for trains; for tyres it gives the self-aligning moment.
 
-> **Not in the handwritten notes (sections 14.4–14.5):** your notes stop at p. 214. Written from the lecture notes; check against the next lessons.
+> **Not in the handwritten notes (section 14.5):** your notes stop at p. 229, at the stability of the car (14.4). The railway wheelset is written from the lecture notes; check it against the next lessons.
 
-## 14.4 Road vehicle: the bicycle model
+## 14.4 Road vehicle: the bicycle model (pp. 222–229)
 
 **Assumptions:** constant forward speed $`V`$, small steer and slip angles, no traction or braking, no spin, no aerodynamics, the two wheels of each axle lumped into one. $`a`$ = distance from $`G`$ to the front axle, $`b`$ = from $`G`$ to the rear axle, $`L = a + b`$. $`C_f`$, $`C_r`$ = **cornering stiffness** of the front and rear axle [N/rad].
 
+> **In class (pp. 222–223):** "dynamics of vehicles in curving", assumptions: $`\varepsilon_L = 0`$ (no traction or braking); the curve radius is large, so the slip angles are very small and only the **linear part** of the $`T_T(\alpha)`$ curve is used, $`T_T = C\alpha`$ with $`C`$ the **cornering stiffness** (initial slope of the curve for $`\varepsilon_L = 0`$). "Simplest model for the car → bicycle model": one front wheel $`A`$, one rear wheel $`B`$, $`G`$ between them ($`a`$ to the front, $`b`$ to the rear, $`L = a + b`$), $`R \gg L`$.
+
 **Kinematic steering (no slip):** $`\delta = L/R`$, independent of speed. It contradicts driving experience, so the slip angles matter.
 
-**Steady cornering with slip angles.** Geometry: $`\delta = L/R + \alpha_f - \alpha_r`$. Linear tyres: $`T_f = C_f\alpha_f`$, $`T_r = C_r\alpha_r`$. Equilibrium with the centrifugal force $`mV^2/R`$, forces and moments about $`G`$:
+> **In class (p. 223):** with no slip the velocities $`V_F`$, $`V_R`$ are "directed as the axis of the wheels". The lines from the curve centre $`K`$ to $`B`$ and $`A`$ are normal to them, so the angle $`\psi`$ at $`K`$ equals the steer angle: $`\delta = \psi = L/R`$ "cause $`R \gg L`$".
+
+**Steady cornering with slip angles (pp. 223–225).** Geometry: $`\delta = L/R + \alpha_f - \alpha_r`$. Linear tyres: $`T_f = C_f\alpha_f`$, $`T_r = C_r\alpha_r`$. Equilibrium with the centrifugal force $`mV^2/R`$, forces and moments about $`G`$:
 ```math
 T_f + T_r = \frac{mV^2}{R},\quad aT_f - bT_r = 0\ \Rightarrow\ T_f = \frac{mV^2}{R}\frac{b}{L},\quad T_r = \frac{mV^2}{R}\frac{a}{L},
 ```
@@ -112,9 +119,13 @@ T_f + T_r = \frac{mV^2}{R},\quad aT_f - bT_r = 0\ \Rightarrow\ T_f = \frac{mV^2}
 | $`= 0`$ | neutral | constant $`L/R`$ |
 | $`\lt 0`$ | **oversteer** ($`\alpha_r \gt \alpha_f`$) | decreases, reaches 0 at $`V = \sqrt{-1/K}`$ |
 
+> **In class (pp. 224–225):** "real condition": the wheel velocities are rotated by the slip angles, so $`\psi = \delta + \alpha_R - \alpha_F`$, i.e. $`\delta = \psi + \alpha_F - \alpha_R`$ with $`\psi = L/R`$. Lateral balance $`T_{TR} + T_{TF}\cos\delta = mV^2/R`$ and moments about $`G`$ $`T_{TR}b - T_{TF}a\cos\delta = 0`$, with $`\cos\delta \simeq 1`$: $`T_{TR} = T_{TF}a/b`$ and $`T_{TF}(1 + a/b) = mV^2/R`$, hence the axle forces above. Then $`\alpha_F = T_{TF}/C_F`$, $`\alpha_R = T_{TR}/C_R`$ give $`\delta = \frac{L}{R}(1 + KV^2)`$, sketched against $`V`$: rising from $`L/R`$ for $`K \gt 0`$, falling for $`K \lt 0`$. The slip angles "depend on the position of the engine", i.e. on how the load is shared between the axles.
+
+**Why the engine position matters (extra).** Each axle must give a lateral force proportional to the load it carries ($`T_{TF}/T_{TR} = b/a`$ = front load / rear load). If the cornering stiffnesses were proportional to the axle loads too, the two slip angles would be equal and $`K = 0`$. Tyres are **load-sensitive** (cornering stiffness grows less than linearly with the load), so the more loaded axle gets the larger slip angle: a front-engined car (heavy front) understeers, a rear-engined one tends to oversteer.
+
 More understeer if: $`G`$ moves forward ($`a`$ smaller, $`b`$ larger), $`C_f`$ decreases, $`C_r`$ increases (tyre choice and pressure, load transfer with anti-roll bars, traction and braking forces that reduce the available cornering force).
 
-**Stability: state equations.** State $`\underline{z} = \{\beta, \dot\psi\}^T`$: $`\beta`$ = sideslip angle of the body at $`G`$, $`\dot\psi`$ = yaw rate. Position and heading do not appear (no restoring force on them): only velocities. Lateral acceleration of $`G`$: $`a_G = V(\dot\beta + \dot\psi)`$. Slip angles:
+**Stability: state equations (pp. 226–228).** State $`\underline{z} = \{\beta, \dot\psi\}^T`$: $`\beta`$ = sideslip angle of the body at $`G`$, $`\dot\psi`$ = yaw rate. Position and heading do not appear (no restoring force on them): only velocities. Lateral acceleration of $`G`$: $`a_G = V(\dot\beta + \dot\psi)`$. Slip angles:
 ```math
 \alpha_f = \delta - \beta - \frac{a\dot\psi}{V},\qquad \alpha_r = -\beta + \frac{b\dot\psi}{V}.
 ```
@@ -127,6 +138,15 @@ mV(\dot\beta + \dot\psi) = C_f\alpha_f + C_r\alpha_r,\qquad J_G\ddot\psi = aC_f\
 ```math
 [B] = \begin{bmatrix}C_f + C_r & mV + \frac{aC_f - bC_r}{V}\\ aC_f - bC_r & \frac{a^2C_f + b^2C_r}{V}\end{bmatrix},\quad \underline{C} = \begin{Bmatrix}C_f\\ aC_f\end{Bmatrix}.
 ```
+
+> **In class (pp. 226–228):** the full state would be $`\{\dot{x}_G, \dot{y}_G, \dot\psi, x_G, y_G, \psi\}`$, but the positions "have no influence on the dynamics" and with constant $`V`$ the velocity of $`G`$ is fixed by $`\beta`$, so $`\underline{x} = \{\beta;\ \dot\psi\}`$. In complex notation $`\bar{V}_G = Ve^{i(\psi + \beta)}`$ and
+> ```math
+> \bar{a}_G = \frac{d\bar{V}_G}{dt} = (\dot\psi + \dot\beta)\,V\,i\,e^{i(\psi + \beta)} = (\dot\psi + \dot\beta)\,V\,e^{i(\psi + \beta + \pi/2)}:
+> ```
+> the acceleration is normal to the velocity, and the inertia forces are $`mV(\dot\beta + \dot\psi)`$ and $`J_G\ddot\psi`$. Slip angle of a wheel: $`\alpha = v_\perp/v_\parallel`$. Rivals, $`\vec{V}_B = \vec{V}_G + \dot{\vec\psi}\wedge(B - G)`$: $`V_{R\parallel} = V_{F\parallel} = V\cos\beta \simeq V`$, $`V_{R\perp} = V\beta - \dot\psi b`$, $`V_{F\perp} = V\beta + \dot\psi a`$, so $`\alpha_R = -V_{R\perp}/V_{R\parallel} = -\beta + b\dot\psi/V`$ and $`\alpha_F = \delta - V_{F\perp}/V_{F\parallel} = \delta - \beta - a\dot\psi/V`$, as above. The class writes the result as $`[B_1]\dot{\underline{x}} + [B_2]\underline{x} = \{B_3\}\delta`$, which are $`[A]`$, $`[B]`$, $`\underline{C}`$ here.
+
+> **Check the moment sign (p. 227).** In class the moment balance is written $`T_{TR}b - J_G\ddot\psi - T_{TF}a\cos\delta = 0`$. With the slip angles above, the equation that gives the matrix of p. 228 (and of the lecture notes) is $`J_G\ddot\psi = aT_{TF} - bT_{TR}`$: the front force turns the car into the curve, the rear force opposes it. Equation 2 and the matrix on p. 228 are correct; write this form at the exam.
+
 **Steady state:** $`\underline{z}_0 = [B]^{-1}\underline{C}\,\delta_0`$ gives $`\dot\psi = V/R`$ and the same $`\delta = \frac{L}{R}(1 + KV^2)`$.
 
 **Perturbation:** $`\underline{z} = \underline{z}_0 + \bar{\underline{z}}_0e^{\lambda t}`$ → $`\det(\lambda[A] + [B]) = 0`$ → $`p\lambda^2 + q\lambda + r = 0`$ with (expand the determinant; the $`C_f^2`$, $`C_r^2`$ terms cancel):
@@ -141,6 +161,8 @@ A second-order polynomial has both roots with negative real part iff all coeffic
 \boxed{V_{cr} = \sqrt{-\frac{1}{K}}}
 ```
   one real positive root: **divergence** (the car spins out). It is the same speed at which the steady steer angle reaches zero.
+
+> **In class (p. 229):** perturbation around the steady state $`\delta_e = \frac{L}{R}(1 + KV^2)`$: $`\bar{\underline{x}} = \underline{x} - \underline{x}_e`$, the constant terms cancel ($`[B_2]\underline{x}_e = \{B_3\}\delta_e`$), $`\bar{\underline{x}} = \underline{x}_0e^{\lambda t}`$ → $`\det([B_1]\lambda + [B_2]) = 0 \Leftrightarrow \det([I]\lambda + [B_1]^{-1}[B_2]) = 0`$ → $`p\lambda^2 + c\lambda + r = 0`$ (the class calls $`c`$ what is $`q`$ here) with $`p \gt 0`$, $`c \gt 0`$ and $`r = \frac{C_FC_RL^2}{V}(1 + KV^2)`$. "If $`K \lt 0`$ → unstable": precisely, for $`V \gt V_{cr} = \sqrt{-1/K}`$.
 
 ## 14.5 Railway wheelset: hunting
 

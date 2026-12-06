@@ -1,25 +1,33 @@
 # L13 — Stability of mechanical systems subjected to force fields
 
-*Handwritten notes pp. 201–209 (the first half of the lesson is missing, p. 200: "manca lezione giovedì pomeriggio") · Lecture notes Lesson 13*
+*Handwritten notes pp. 200–217 (pp. 200–208: the Thursday-afternoon lecture, recovered) · Lecture notes Lesson 13*
 
 **In one sentence:** a **force field** is a force that depends on the state of the system (position and velocity); linearised around an equilibrium it adds a field stiffness $`[k_F]`$ and a field damping $`[c_F]`$ that can be negative or non-symmetric, so the system can become unstable in three ways: **divergence** (negative stiffness), **dynamic instability** (negative damping) and **flutter** (non-conservative, non-symmetric stiffness).
 
-> **Not in the handwritten notes (sections 13.1–13.3, lesson missed, p. 200):** written from the lecture notes. Your notes restart at p. 201 with the 2-dof system.
-
-## 13.1 Force fields
+## 13.1 Force fields (p. 200)
 
 ```math
 m_s\ddot{x} + c_s\dot{x} + k_sx = F(x, \dot{x}),\qquad [m_s]\ddot{\underline{x}} + [c_s]\dot{\underline{x}} + [k_s]\underline{x} = \underline{F}(\underline{x}, \dot{\underline{x}}).
 ```
 Subscript $`s`$ = structural: mass, damping and stiffness of the system itself, always positive (definite). $`\underline{F}`$ depends on the motion of the system: friction, aerodynamic forces (wind on a bridge, wing), fluid forces in bearings and seals, wheel–rail and tyre–road contact forces (L14). In the course $`\underline{F}`$ does not depend explicitly on time: **autonomous** field.
 
-## 13.2 Stability in the sense of Lyapunov
+> **In class (p. 200):** a mass $`m`$ on wheels, tied to the wall by a spring and a damper, pulled by a force $`F(x, \dot{x}, t)`$. Time enters only **through** $`x(t)`$ and $`\dot{x}(t)`$, so the force is $`F(x, \dot{x})`$: an **autonomous** force. Example from control, a PD controller (gain × error):
+> ```math
+> F_c = k_p\,(x_{ref} - x) + k_d\,(\dot{x}_{ref} - \dot{x}),
+> ```
+> "just depends on $`x`$ and $`\dot{x}`$": it is a force field. The equation of motion $`m_s\ddot{x} + c_s\dot{x} + k_sx = F(x, \dot{x})`$ is nonlinear and its solution depends on the initial conditions $`x(0) = x_0`$, $`\dot{x}(0) = \dot{x}_0`$. How the motion changes when they change is the question of stability, studied with **Lyapunov**.
+
+**Extra:** with a constant reference, the controller linearised as in 13.3 gives $`k_f = -\partial F_c/\partial x = k_p`$ and $`c_f = -\partial F_c/\partial\dot{x} = k_d`$. A controller is a force field **designed** to add stiffness and damping; a gain with the wrong sign would destabilise the system, exactly like the fields below.
+
+## 13.2 Stability in the sense of Lyapunov (p. 202)
 
 Write the equations in state form $`\dot{\underline{z}} = \underline{g}(\underline{z})`$ with $`\underline{z} = \{\dot{\underline{x}}; \underline{x}\}`$ and an equilibrium $`\underline{z}_e`$.
 
 - **Stable:** for every $`\varepsilon \gt 0`$ there is $`\delta \gt 0`$ such that $`\lVert\underline{z}(0) - \underline{z}_e\rVert \lt \delta \Rightarrow \lVert\underline{z}(t) - \underline{z}_e\rVert \lt \varepsilon`$ for all $`t \gt 0`$ (a small perturbation keeps the motion close).
 - **Asymptotically stable:** stable and $`\underline{z}(t) \to \underline{z}_e`$ for $`t \to \infty`$.
 - **Unstable:** not stable.
+
+> **In class (p. 202):** for 1 dof the perturbed state is $`\underline{z} = \{\dot{\bar{x}};\ \bar{x}\}`$, the initial one $`\underline{z}_0 = \{\dot{x}_0;\ x_0\}`$, with norm $`\lVert\underline{z}_0\rVert = \sqrt{\dot{x}_0^2 + x_0^2}`$. On the **state plane** ($`x`$ horizontal, $`\dot{x}`$ vertical) draw two circles centred on the equilibrium: radius $`\delta`$ for the initial states and radius $`\varepsilon`$ for the motion. **Stable:** every motion that starts inside the $`\delta`$ circle stays inside the $`\varepsilon`$ circle. If the trajectory spirals out ("the system diverges"): **unstable**. If also $`\lim_{t\to\infty}\lVert\underline{z}\rVert = 0`$: **asymptotically stable (A.S.)**. The class table: linear system 1) A.S., 2) U., 3) S. → nonlinear system A.S., U., **?** (the table below).
 
 A linear system has one equilibrium and its stability does not depend on the size of the perturbation. A nonlinear system can have several equilibria, and stability can depend on the perturbation (it is a property of each equilibrium). You cannot simulate infinitely many perturbations, so you use:
 
@@ -31,11 +39,13 @@ A linear system has one equilibrium and its stability does not depend on the siz
 | Unstable (at least one $`\mathrm{Re}\,\lambda_i \gt 0`$) | Unstable |
 | Stable but not asymptotically (some $`\mathrm{Re}\,\lambda_i = 0`$, the others $`\lt 0`$) | **No conclusion**: the neglected nonlinear terms decide; use another method |
 
-## 13.3 One dof
+## 13.3 One dof (pp. 200–208)
 
-**Equilibrium:** $`\dot{x} = \ddot{x} = 0`$ → $`k_sx_e = F(x_e, 0)`$: a nonlinear algebraic equation, possibly several solutions (intersections of the line $`k_sx`$ with the curve $`F(x, 0)`$).
+**Equilibrium (p. 201):** $`\dot{x} = \ddot{x} = 0`$ → $`k_sx_e = F(x_e, 0)`$: a nonlinear algebraic equation, possibly several solutions (intersections of the line $`k_sx`$ with the curve $`F(x, 0)`$).
 
-**Linearisation** around $`x_e`$ (Taylor, first order), with $`x = x_e + \bar{x}`$:
+> **In class (p. 201):** "first, calculate the equilibrium position". Plot the straight line $`k_sx`$ and the curve $`F(x, 0)`$ against $`x`$: in the sketch they cross three times, at $`x_{e1}`$, $`x_{e2}`$, $`x_{e3}`$, so "we have more than one equilibrium position" and "we have to study stability for each equilibrium". The perturbed motion uses $`\bar{x} = x - x_e`$ ($`x_e`$ constant: $`\dot{\bar{x}} = \dot{x}`$, $`\ddot{\bar{x}} = \ddot{x}`$): $`m\ddot{\bar{x}} + c_s\dot{\bar{x}} + k_s\bar{x} + k_sx_e = F(x, \dot{x})`$.
+
+**Linearisation (p. 203)** around $`x_e`$ (Taylor, first order), with $`x = x_e + \bar{x}`$ and the derivatives evaluated at $`e = \{x = x_e,\ \dot{x} = 0\}`$ (constants):
 ```math
 F(x, \dot{x}) \simeq F(x_e, 0) + \left.\frac{\partial F}{\partial x}\right|_e\bar{x} + \left.\frac{\partial F}{\partial\dot{x}}\right|_e\dot{\bar{x}},\qquad k_f = -\left.\frac{\partial F}{\partial x}\right|_e,\quad c_f = -\left.\frac{\partial F}{\partial\dot{x}}\right|_e .
 ```
@@ -43,18 +53,26 @@ $`F(x_e, 0)`$ cancels with $`k_sx_e`$:
 ```math
 m_s\ddot{\bar{x}} + (c_s + c_f)\dot{\bar{x}} + (k_s + k_f)\bar{x} = 0,\qquad c_T = c_s + c_f,\ k_T = k_s + k_f,
 ```
+With $`\bar{x} = x_0e^{\lambda t}`$: $`m\lambda^2 + c_T\lambda + k_T = 0`$,
 ```math
-\lambda_{1,2} = -\frac{c_T}{2m_s} \pm \sqrt{\left(\frac{c_T}{2m_s}\right)^2 - \frac{k_T}{m_s}} .
+\lambda_{1,2} = -\frac{c_T}{2m_s} \pm \sqrt{\Delta},\qquad \Delta = \left(\frac{c_T}{2m_s}\right)^2 - \frac{k_T}{m_s},\qquad \omega_n = \sqrt{\frac{k_T}{m_s}},\quad h = \frac{c_T}{2m_s\omega_n}.
 ```
+
+**The cases (pp. 204–208).** The numbering is the one used in class and in the lecture notes. For $`k_T \gt 0`$: $`\Delta \lt 0 \Leftrightarrow \lvert h\rvert \lt 1`$, and then $`\omega_d = \sqrt{k_T/m_s - (c_T/2m_s)^2}`$.
 
 | Case | Roots | Behaviour |
 | --- | --- | --- |
-| $`k_T \gt 0`$, $`c_T \gt 0`$ | $`\mathrm{Re}\,\lambda \lt 0`$ | asymptotically stable (decaying oscillation) |
-| $`k_T \gt 0`$, $`c_T = 0`$ | $`\lambda = \pm i\omega`$ | linearised marginally stable: Lyapunov gives no conclusion |
-| $`k_T \lt 0`$ (any $`c_T`$) | one real root $`\gt 0`$ (the square root exceeds $`\lvert c_T\rvert/2m_s`$) | **divergence (static instability)**: the system moves away monotonically, without oscillating |
-| $`k_T \gt 0`$, $`c_T \lt 0`$ | $`\mathrm{Re}\,\lambda = -c_T/2m_s \gt 0`$ | **dynamic instability**: oscillation with growing amplitude $`e^{\alpha t}`$, $`\alpha \gt 0`$ (if $`c_T^2 \gt 4m_sk_T`$ the roots are real and positive: growth without oscillation) |
+| **1a)** $`k_T \gt 0`$, $`c_T \gt 0`$, $`h \lt 1`$ | $`\lambda = -h\omega_n \pm i\omega_n\sqrt{1 - h^2} = -\alpha \pm i\omega_d`$ | asymptotically stable: $`\bar{x} = e^{-\alpha t}(A\cos\omega_dt + B\sin\omega_dt)`$, decaying oscillation |
+| **1b)** $`k_T \gt 0`$, $`c_T \gt 0`$, $`h \gt 1`$ | $`\lambda_1 = -\alpha_1`$, $`\lambda_2 = -\alpha_2`$ (real, negative) | asymptotically stable, decay without oscillation |
+| $`k_T \gt 0`$, $`c_T = 0`$ | $`\lambda = \pm i\omega_n`$, $`\mathrm{Re}\,\lambda = 0`$ | "simply stable": oscillation of constant amplitude; for the nonlinear system Lyapunov gives **no conclusion** |
+| **2)** $`k_T \lt 0`$ ($`k_f \lt 0`$, $`\lvert k_f\rvert \gt k_s`$), $`c_T \gt 0`$ | $`\lambda_1 = -\alpha_3 \lt 0`$, $`\lambda_2 = +\alpha_4 \gt 0`$ ($`\sqrt{\Delta}`$ is larger than $`c_T/2m_s`$) | **divergence (static instability)**: the system moves away monotonically, without oscillating |
+| **3)** $`k_T \gt 0`$, $`c_T \lt 0`$, $`\Delta \lt 0`$ | $`\lambda = \alpha \pm i\omega_d`$, $`\alpha = -c_T/2m_s \gt 0`$ | **dynamic instability**: "the oscillation increases each step", amplitude $`\propto e^{\alpha t}`$ |
+| **3)** $`k_T \gt 0`$, $`c_T \lt 0`$, $`\Delta \gt 0`$ | $`\lambda_1 = +\alpha_5`$, $`\lambda_2 = +\alpha_6`$ (real, positive) | unstable, growth without oscillation (called divergence in class) |
+| **4)** $`k_T \lt 0`$, $`c_T \lt 0`$ | real, one negative and one positive | unstable: divergence |
 
-Sketch the two time histories: exponential departure for divergence, growing oscillation for dynamic instability. Example of divergence: the inverted pendulum, gravitational stiffness $`k_g \lt 0`$ (L01) larger than the spring stiffness.
+Sketch the time histories (pp. 204–207): decaying oscillation (1a), decay without oscillation (1b), constant oscillation ($`c_T = 0`$), exponential departure (divergence), growing oscillation (dynamic instability).
+
+> **In class (p. 206):** example of divergence, the **inverted pendulum** (mass above the hinge, length $`l`$): $`ml^2\ddot\theta - mgl\sin\theta = 0`$. Linearised ($`\sin\theta \simeq \theta`$), the field stiffness is $`k_f = -mgl \lt 0`$ and there is no spring, so $`k_T \lt 0`$: divergence. With a spring it is the gravitational stiffness $`k_g \lt 0`$ of L01, unstable if larger than the spring stiffness.
 
 **Worked example: friction-induced vibration.** A mass $`m`$ on a spring $`k`$ and damper $`c`$ rests on a belt moving at speed $`V`$, pressed by a load $`P`$ ($`N = P`$). Dry friction drags the mass: $`T = f_d(V_s)P`$ with sliding speed $`V_s = V - \dot{x}`$. At low sliding speed the friction coefficient **decreases** with speed: $`f_d = f_{d0} - \alpha V_s`$, $`\alpha \gt 0`$. Then
 ```math
@@ -62,9 +80,17 @@ m\ddot{x} + c\dot{x} + kx = \left(f_{d0} - \alpha(V - \dot{x})\right)P\ \Rightar
 ```
 The right-hand side is constant: it only shifts the equilibrium ($`x_e = (f_{d0} - \alpha V)P/k`$). The falling characteristic gives a **negative field damping** $`c_f = -\alpha P`$: if $`\alpha P \gt c`$, $`c_T \lt 0`$ and the equilibrium is dynamically unstable. The oscillation grows until nonlinearity (stick–slip) limits it. Examples: violin bow on a string, brake squeal, chatter in machining.
 
-## 13.4 Two dof: model and linearisation (pp. 201–204)
+> **In class (p. 208), same example with the class symbols:** the belt runs on two pulleys at speed $`V`$. The friction coefficient, plotted against the relative speed $`V_r = V - \dot{x}`$, starts at $`f_{d0}`$ and falls linearly up to $`\bar{V}_r`$, then stays constant: $`f_d = f_{d0} - aV_r`$ for $`V_r \lt \bar{V}_r`$. Free body of the mass: $`k_sx`$ and $`c_s\dot{x}`$ backwards, inertia $`m\ddot{x}`$, weight $`P`$, normal force $`N = P`$, friction $`T = f_dN = f_{d0}N - aN(V - \dot{x})`$ forwards:
+> ```math
+> m\ddot{x} + (c_s - aN)\dot{x} + k_sx = f_{d0}N - aNV\ \Rightarrow\ m\ddot{\bar{x}} + \underbrace{(c_s - aN)}_{c_T}\dot{\bar{x}} + \underbrace{k_s}_{k_T}\bar{x} = 0 .
+> ```
+> If $`aN \gt c_s`$ then $`c_T \lt 0`$: "it may cause dynamic instability" (case 3).
 
-> **In class (p. 201):** a mass $`m`$ in the plane, springs $`k_x`$, $`k_y`$ and dampers $`c_x`$, $`c_y`$, field forces $`F_x(x, y, \dot{x}, \dot{y})`$, $`F_y(x, y, \dot{x}, \dot{y})`$:
+**Extra:** only the falling branch ($`V_r \lt \bar{V}_r`$) gives $`c_f \lt 0`$. On the flat branch $`c_f = 0`$ and the slider is stable, so the instability appears only for belt speeds in the falling range.
+
+## 13.4 Two dof: model and linearisation (pp. 209–212)
+
+> **In class (p. 209):** a mass $`m`$ in the plane, springs $`k_x`$, $`k_y`$ and dampers $`c_x`$, $`c_y`$, field forces $`F_x(x, y, \dot{x}, \dot{y})`$, $`F_y(x, y, \dot{x}, \dot{y})`$:
 > ```math
 > \begin{cases}m\ddot{x} + c_x\dot{x} + k_xx = F_x(x, y, \dot{x}, \dot{y})\\ m\ddot{y} + c_y\dot{y} + k_yy = F_y(x, y, \dot{x}, \dot{y})\end{cases}\qquad \underline{z} = \begin{Bmatrix}x\\ y\end{Bmatrix},
 > ```
@@ -73,9 +99,9 @@ The right-hand side is constant: it only shifts the equilibrium ($`x_e = (f_{d0}
 > ```
 > Without forces $`x`$ and $`y`$ are **decoupled**, with natural frequencies $`\omega_x = \sqrt{k_x/m}`$, $`\omega_y = \sqrt{k_y/m}`$.
 
-**Equilibrium (p. 202).** $`\dot{\underline{z}}_e = \ddot{\underline{z}}_e = \underline{0}`$ → $`[k_s]\underline{z}_e = \underline{F}(\underline{z}_e, \underline{0})`$. Nonlinear: solved numerically by defining the residual $`\underline{\varepsilon} = [k_s]\underline{z}_e - \underline{F}(\underline{z}_e, \underline{0})`$ and minimising it ("the goal is to minimise the error", e.g. Newton–Raphson).
+**Equilibrium (p. 210).** $`\dot{\underline{z}}_e = \ddot{\underline{z}}_e = \underline{0}`$ → $`[k_s]\underline{z}_e = \underline{F}(\underline{z}_e, \underline{0})`$. Nonlinear: solved numerically by defining the residual $`\underline{\varepsilon} = [k_s]\underline{z}_e - \underline{F}(\underline{z}_e, \underline{0})`$ and minimising it ("the goal is to minimise the error", e.g. Newton–Raphson).
 
-**Linearisation (pp. 202–203).**
+**Linearisation (pp. 210–211).**
 ```math
 \underline{F}(\underline{z}, \dot{\underline{z}}) \simeq \underline{F}(\underline{z}_e, \underline{0}) + \left.\frac{\partial\underline{F}}{\partial\underline{z}}\right|_e(\underline{z} - \underline{z}_e) + \left.\frac{\partial\underline{F}}{\partial\dot{\underline{z}}}\right|_e(\dot{\underline{z}} - \underline{0}),\qquad \frac{\partial\underline{F}}{\partial\underline{z}} = \begin{bmatrix}\partial F_x/\partial x & \partial F_x/\partial y\\ \partial F_y/\partial x & \partial F_y/\partial y\end{bmatrix},
 ```
@@ -94,7 +120,7 @@ The field **couples** $`x`$ and $`y`$, and $`[k_F]`$, $`[c_F]`$ are in general *
 ```
 (degree $`2n = 4`$ in $`\lambda`$; in general: eigenvalues of the state matrix).
 
-**Positional field, no damping (pp. 201, 203–204).** The class studies $`[c_T] = [0]`$: $`[c_s] = [0]`$ and $`[c_F] = [0]`$, i.e. $`\underline{F} = \underline{F}(x, y)`$. Then $`\det\left(\lambda^2[I] + [m]^{-1}[k_T]\right) = 0`$ with $`[m]^{-1} = \mathrm{diag}(1/m, 1/m)`$ and $`[\tilde{K}] = [m]^{-1}[k_T]`$:
+**Positional field, no damping (pp. 209, 211–212).** The class studies $`[c_T] = [0]`$: $`[c_s] = [0]`$ and $`[c_F] = [0]`$, i.e. $`\underline{F} = \underline{F}(x, y)`$. Then $`\det\left(\lambda^2[I] + [m]^{-1}[k_T]\right) = 0`$ with $`[m]^{-1} = \mathrm{diag}(1/m, 1/m)`$ and $`[\tilde{K}] = [m]^{-1}[k_T]`$:
 ```math
 \det\begin{bmatrix}\lambda^2 + \tilde{K}_{xx} & \tilde{K}_{xy}\\ \tilde{K}_{yx} & \lambda^2 + \tilde{K}_{yy}\end{bmatrix} = 0\ \Rightarrow\ \lambda^4 + (\tilde{K}_{xx} + \tilde{K}_{yy})\lambda^2 + \tilde{K}_{xx}\tilde{K}_{yy} - \tilde{K}_{xy}\tilde{K}_{yx} = 0,
 ```
@@ -107,7 +133,7 @@ a biquadratic in $`\lambda^2`$:
 ```
 Here $`\tilde{K}_{xx} = (k_x + k_{xx})/m`$, etc. The 4 roots always come in pairs $`\pm\lambda`$: if one root is $`\lambda`$, $`-\lambda`$ is also a root.
 
-## 13.5 Conservative force fields (pp. 205–206)
+## 13.5 Conservative force fields (pp. 213–214)
 
 A field is **conservative** if its work from $`A`$ to $`B`$ does not depend on the path:
 ```math
@@ -122,7 +148,7 @@ so $`F_x = -\partial V/\partial x`$, $`F_y = -\partial V/\partial y`$ (the field
 ```
 Test in practice: compute $`\partial F_x/\partial y`$ and $`\partial F_y/\partial x`$; if they differ, the field is non-conservative.
 
-## 13.6 The cases (pp. 206–209)
+## 13.6 The cases (pp. 214–217)
 
 **Case 1: conservative field ($`\tilde{K}_{xy} = \tilde{K}_{yx}`$).** Under the root: $`\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 + \tilde{K}_{xy}^2 \geq 0`$, so $`\lambda^2_{1,2}`$ are **real**.
 
@@ -132,7 +158,7 @@ Test in practice: compute $`\partial F_x/\partial y`$ and $`\partial F_y/\partia
 ```
   Purely imaginary: "the system is simply stable" (stable, not asymptotically).
 
-> **In class (p. 207):** the force field couples the system: $`\omega_1`$, $`\omega_2 \neq \omega_x`$, $`\omega_y`$ (those computed without forces).
+> **In class (p. 215):** the force field couples the system: $`\omega_1`$, $`\omega_2 \neq \omega_x`$, $`\omega_y`$ (those computed without forces).
 
   Lyapunov alone gives no conclusion here (linearised only marginally stable). **Dirichlet's theorem** closes the case: in a conservative system, an equilibrium where the potential energy has a **minimum** is stable. Here $`V = \frac12\bar{\underline{z}}^T[k_T]\bar{\underline{z}}`$ with $`[k_T]`$ positive definite is a minimum, so the equilibrium is stable also for the nonlinear system.
 
@@ -141,7 +167,7 @@ Test in practice: compute $`\partial F_x/\partial y`$ and $`\partial F_y/\partia
 \lambda_{1,2} = \pm i\sqrt{a_1},\qquad \lambda_{3,4} = \pm\sqrt{a_2}\ \Rightarrow\ \text{one real positive root: unstable, divergence}.
 ```
 
-**Case 2: non-conservative field ($`\tilde{K}_{xy} \neq \tilde{K}_{yx}`$) (pp. 207–209).** If
+**Case 2: non-conservative field ($`\tilde{K}_{xy} \neq \tilde{K}_{yx}`$) (pp. 215–217).** If
 ```math
 \tilde{K}_{xy}\tilde{K}_{yx} < 0\qquad\text{and}\qquad\left(\frac{\tilde{K}_{xx} - \tilde{K}_{yy}}{2}\right)^2 < \lvert\tilde{K}_{xy}\tilde{K}_{yx}\rvert,
 ```
@@ -150,7 +176,7 @@ i.e. the cross terms have **opposite signs** and their product is larger than th
 \lambda^2_{1,2} = Me^{\pm i\psi}\ \Rightarrow\ \lambda_{1,2} = \pm\sqrt{M}e^{i\psi/2},\quad \lambda_{3,4} = \pm\sqrt{M}e^{-i\psi/2}\ \Rightarrow\ \lambda_{1,2,3,4} = \pm a \pm i\omega .
 ```
 
-> **In class (p. 208):** the four roots in the complex plane sit at the corners of a rectangle symmetric about both axes, at angles $`\pm\psi/2`$ from the real axis: **two roots have positive real part**. In the $`x`$–$`y`$ plane the mass runs on a growing spiral (orbit). Time history (p. 209): oscillation with exponentially growing amplitude. This instability is **flutter**.
+> **In class (p. 216):** the four roots in the complex plane sit at the corners of a rectangle symmetric about both axes, at angles $`\pm\psi/2`$ from the real axis: **two roots have positive real part**. In the $`x`$–$`y`$ plane the mass runs on a growing spiral (orbit). Time history (p. 217): oscillation with exponentially growing amplitude. This instability is **flutter**.
 
 Since the roots come in pairs $`\pm\lambda`$, any complex $`\lambda^2`$ gives a root with $`\mathrm{Re} \gt 0`$: without damping, a non-conservative field satisfying the two conditions always makes the system unstable.
 
@@ -169,9 +195,10 @@ Adding structural damping moves the roots to the left: flutter then appears only
 
 ## On your blackboard (L13)
 
-- [ ] Definition of force field; $`k_f = -\partial F/\partial x`$, $`c_f = -\partial F/\partial\dot{x}`$ (and the matrix versions)
-- [ ] Lyapunov definitions and the linearisation table with the inconclusive case
-- [ ] The 1-dof cases with time histories (divergence vs dynamic instability)
+- [ ] Definition of force field (autonomous: $`t`$ only through $`x`$, $`\dot{x}`$; PD controller as an example); $`k_f = -\partial F/\partial x`$, $`c_f = -\partial F/\partial\dot{x}`$ (and the matrix versions)
+- [ ] Equilibria as intersections of $`k_sx`$ and $`F(x, 0)`$; one stability study per equilibrium
+- [ ] Lyapunov definitions with the $`\delta`$/$`\varepsilon`$ circles on the state plane, and the linearisation table with the inconclusive case
+- [ ] The 1-dof cases 1)–4) with roots and time histories (divergence vs dynamic instability); inverted pendulum $`k_f = -mgl`$
 - [ ] Friction example: $`f_d = f_{d0} - \alpha V_s`$ → $`m\ddot{x} + (c - \alpha P)\dot{x} + kx = (f_{d0} - \alpha V)P`$
 - [ ] 2-dof model, equilibrium residual, linearisation, $`[k_T]`$, $`\det(\lambda^2[m] + \lambda[c_T] + [k_T]) = 0`$
 - [ ] Biquadratic equation (2nd version of the root)
@@ -181,7 +208,7 @@ Adding structural damping moves the roots to the left: flutter then appears only
 ## Likely oral questions (L13)
 
 1. **What is a force field? How does it change the equations of motion?**
-2. **Define stability in the sense of Lyapunov. How do you check it in practice?**
+2. **Define stability in the sense of Lyapunov (draw the state plane with the two circles). How do you check it in practice?**
 3. **Divergence and dynamic instability for 1 dof: causes, roots, time histories.**
 4. **Explain friction-induced vibration.**
 5. **When is a force field conservative? What does it imply for stability?**

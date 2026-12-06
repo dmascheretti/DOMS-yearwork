@@ -43,8 +43,8 @@ Notation follows the course: a column vector is underlined, $`\underline{x}`$; a
 | L10 Finite Element Method for beam systems | 154–176 | Lesson 10 (slides) |
 | L11 Solid finite elements | 177–185 | Lesson 11 (slides) |
 | L12 Dynamics of a rigid body in space | 186–199 | Lesson 12 |
-| L13 Stability of systems subjected to force fields | 201–209 (first half missing, p. 200) | Lesson 13 |
-| L14 Stability of ground vehicles | 209–214 (up to creep forces) | Lesson 14 |
+| L13 Stability of systems subjected to force fields | 200–217 (200–208: Thursday lecture, recovered) | Lesson 13 |
+| L14 Stability of ground vehicles | 217–229 (up to the stability of the car) | Lesson 14 |
 | **Final review**: formula sheet, derivations, cross-chapter questions with answers, traps, exam strategy | — | all |
 
 ## The thread of the course
