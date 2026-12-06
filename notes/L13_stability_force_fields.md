@@ -88,6 +88,12 @@ The right-hand side is constant: it only shifts the equilibrium ($`x_e = (f_{d0}
 
 **Extra:** only the falling branch ($`V_r \lt \bar{V}_r`$) gives $`c_f \lt 0`$. On the flat branch $`c_f = 0`$ and the slider is stable, so the instability appears only for belt speeds in the falling range.
 
+> **Slips in the handwritten notes (pp. 203–208),** checked against the lecture notes; the text above is already corrected:
+>
+> - pp. 203 and 207: $`\lambda_{1,2} = \frac{c_T}{2m} \pm \dots`$ is missing the minus: $`\lambda_{1,2} = -\frac{c_T}{2m} \pm \sqrt{\Delta}`$. In case 3 ($`c_T \lt 0`$) the real part is $`-c_T/2m \gt 0`$.
+> - p. 204: $`= h\omega_n \pm i\omega_n\sqrt{1 - h^2}`$ should be $`-h\omega_n \pm i\omega_n\sqrt{1 - h^2}`$ (the next line, $`-\alpha \pm i\omega_d`$, is right).
+> - p. 208: the right-hand side is $`f_{d0}N - aNV`$, not $`f_{d0} - aNV`$. It is a constant, so the stability result does not change.
+
 ## 13.4 Two dof: model and linearisation (pp. 209–212)
 
 > **In class (p. 209):** a mass $`m`$ in the plane, springs $`k_x`$, $`k_y`$ and dampers $`c_x`$, $`c_y`$, field forces $`F_x(x, y, \dot{x}, \dot{y})`$, $`F_y(x, y, \dot{x}, \dot{y})`$:

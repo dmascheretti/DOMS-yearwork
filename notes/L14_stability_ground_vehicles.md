@@ -86,7 +86,9 @@ The transversal creepage is the **sideslip angle** $`\alpha`$, the angle between
 v_T = V\sin\alpha\ \Rightarrow\ \sin\alpha = \frac{v_T}{V}\ \Rightarrow\ \alpha \simeq \frac{v_T}{V} = \varepsilon_T\quad(\text{small angles}).
 ```
 
-> **In class (p. 222):** $`T_T`$ against $`\alpha`$ for several $`\varepsilon_L`$: the curve for $`\varepsilon_L = 0`$ is the highest and saturates at $`f_sN`$; a longitudinal creepage (traction or braking) lowers the lateral force available, because the total tangential stress is limited, $`\lvert\tau\rvert = \sqrt{\tau_L^2 + \tau_T^2} \leq f\,p`$ (friction circle).
+> **In class (p. 222):** $`T_T`$ against $`\alpha`$ for several $`\varepsilon_L`$: the curve for $`\varepsilon_L = 0`$ is the highest and saturates at $`f_sN`$; with a longitudinal creepage the curves are lower. Total tangential stress: $`\lvert\tau\rvert = \sqrt{\tau_L^2 + \tau_T^2}`$.
+
+**Extra:** the curves drop because the total stress is limited by friction, $`\lvert\tau\rvert \leq f\,p`$ (friction circle): traction or braking use part of the available adhesion and leave less for the lateral force.
 
 For small creepages the forces are linear (Kalker's linear theory): $`T_L = -f_{11}\varepsilon_L`$, $`T_T = -f_{22}\varepsilon_T`$ (creep coefficients; for a tyre $`f_{22}`$ is the cornering stiffness). A third creepage, **spin** (rotation about the normal), is neglected for trains; for tyres it gives the self-aligning moment.
 
@@ -143,7 +145,7 @@ mV(\dot\beta + \dot\psi) = C_f\alpha_f + C_r\alpha_r,\qquad J_G\ddot\psi = aC_f\
 > ```math
 > \bar{a}_G = \frac{d\bar{V}_G}{dt} = (\dot\psi + \dot\beta)\,V\,i\,e^{i(\psi + \beta)} = (\dot\psi + \dot\beta)\,V\,e^{i(\psi + \beta + \pi/2)}:
 > ```
-> the acceleration is normal to the velocity, and the inertia forces are $`mV(\dot\beta + \dot\psi)`$ and $`J_G\ddot\psi`$. Slip angle of a wheel: $`\alpha = v_\perp/v_\parallel`$. Rivals, $`\vec{V}_B = \vec{V}_G + \dot{\vec\psi}\wedge(B - G)`$: $`V_{R\parallel} = V_{F\parallel} = V\cos\beta \simeq V`$, $`V_{R\perp} = V\beta - \dot\psi b`$, $`V_{F\perp} = V\beta + \dot\psi a`$, so $`\alpha_R = -V_{R\perp}/V_{R\parallel} = -\beta + b\dot\psi/V`$ and $`\alpha_F = \delta - V_{F\perp}/V_{F\parallel} = \delta - \beta - a\dot\psi/V`$, as above. The class writes the result as $`[B_1]\dot{\underline{x}} + [B_2]\underline{x} = \{B_3\}\delta`$, which are $`[A]`$, $`[B]`$, $`\underline{C}`$ here.
+> the acceleration is normal to the velocity. With $`\beta`$ small, $`e^{i\beta} \simeq 1`$ (crossed out in class, p. 227), so it is normal to the car body, as in the lecture notes. The inertia forces are $`mV(\dot\beta + \dot\psi)`$ and $`J_G\ddot\psi`$. Slip angle of a wheel: $`\alpha = v_\perp/v_\parallel`$. Rivals, $`\vec{V}_B = \vec{V}_G + \dot{\vec\psi}\wedge(B - G)`$: $`V_{R\parallel} = V_{F\parallel} = V\cos\beta \simeq V`$, $`V_{R\perp} = V\beta - \dot\psi b`$, $`V_{F\perp} = V\beta + \dot\psi a`$, so $`\alpha_R = -V_{R\perp}/V_{R\parallel} = -\beta + b\dot\psi/V`$ and $`\alpha_F = \delta - V_{F\perp}/V_{F\parallel} = \delta - \beta - a\dot\psi/V`$, as above. The class writes the result as $`[B_1]\dot{\underline{x}} + [B_2]\underline{x} = \{B_3\}\delta`$, which are $`[A]`$, $`[B]`$, $`\underline{C}`$ here.
 
 > **Check the moment sign (p. 227).** In class the moment balance is written $`T_{TR}b - J_G\ddot\psi - T_{TF}a\cos\delta = 0`$. With the slip angles above, the equation that gives the matrix of p. 228 (and of the lecture notes) is $`J_G\ddot\psi = aT_{TF} - bT_{TR}`$: the front force turns the car into the curve, the rear force opposes it. Equation 2 and the matrix on p. 228 are correct; write this form at the exam.
 
@@ -163,6 +165,12 @@ A second-order polynomial has both roots with negative real part iff all coeffic
   one real positive root: **divergence** (the car spins out). It is the same speed at which the steady steer angle reaches zero.
 
 > **In class (p. 229):** perturbation around the steady state $`\delta_e = \frac{L}{R}(1 + KV^2)`$: $`\bar{\underline{x}} = \underline{x} - \underline{x}_e`$, the constant terms cancel ($`[B_2]\underline{x}_e = \{B_3\}\delta_e`$), $`\bar{\underline{x}} = \underline{x}_0e^{\lambda t}`$ → $`\det([B_1]\lambda + [B_2]) = 0 \Leftrightarrow \det([I]\lambda + [B_1]^{-1}[B_2]) = 0`$ → $`p\lambda^2 + c\lambda + r = 0`$ (the class calls $`c`$ what is $`q`$ here) with $`p \gt 0`$, $`c \gt 0`$ and $`r = \frac{C_FC_RL^2}{V}(1 + KV^2)`$. "If $`K \lt 0`$ → unstable": precisely, for $`V \gt V_{cr} = \sqrt{-1/K}`$.
+
+> **Slips in the handwritten notes (pp. 224–229),** checked against the lecture notes; the text above is already corrected:
+>
+> - p. 224: $`T_{TF}(1 + a)/b`$ should be $`T_{TF}(1 + a/b) = T_{TF}L/b`$ (the result on p. 225 is right).
+> - p. 227: the sign of the moment balance (see the box above).
+> - p. 229: $`p\lambda^2 + cy + r = 0`$ is $`p\lambda^2 + c\lambda + r = 0`$; "if $`K \lt 0`$ → unstable" only above $`V_{cr}`$.
 
 ## 14.5 Railway wheelset: hunting
 
