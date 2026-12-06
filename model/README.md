@@ -12,7 +12,7 @@ Contents:
 4. [Mesh: maximum element length](#4-mesh-maximum-element-length)
 5. [Nodes, elements, key nodes, mass](#5-nodes-elements-key-nodes-mass)
 6. [The `.inp` file](#6-the-inp-file)
-7. [Preview of the natural frequencies (Python)](#7-preview-of-the-natural-frequencies-python)
+7. [Preview of the natural frequencies (Python)](#7-preview-of-the-natural-frequencies-python) and [dmb_fem2 results](#71-dmb_fem2-results-point-2-confirmed)
 8. [Damping: Rayleigh coefficients α, β](#8-damping-rayleigh-coefficients-α-β)
 9. [Files and how to regenerate them](#9-files-and-how-to-regenerate-them)
 10. [Plan for points 1–7](#10-plan-for-points-17)
@@ -82,9 +82,11 @@ Bring printed to the oral: all the plots, the `.inp` file (and the modified one)
 | 6 | Same script: a small FE model in Python (same element matrices as lesson L10) to preview the frequencies **before** using dmb_fem2 | 5 modes below 16 Hz |
 | 7 | Fitted the Rayleigh coefficients on the first three preview frequencies by least squares (section 8) | α = 4.370·10⁻² s⁻¹, β = 1.287·10⁻⁴ s |
 | 8 | Plotted the mesh with node numbers (`plot_mesh.py` → `tower_mesh.png`) | used to choose nodes in the dmb_fem2 menus |
+| 9 | Loaded `tower.inp` in dmb_fem2 (point 1): model summary, undeformed structure, static analysis under own weight | 41 nodes, 117 free dof, 64 beams, mass 8465.9563 kg (exact); static displacements within about 1 % of the Python model |
+| 10 | dmb_fem2 natural frequencies and modes (point 2, section 7.1) | 6.025, 11.466, 14.341, 15.387, 15.577 Hz, identical to the preview; α, β unchanged |
 
-**Not done yet:** nothing has been run in dmb_fem2/MATLAB. Points 1–2 still need the dmb_fem2 check. Points 3–7
-are still to do (plan in section 10).
+**Not done yet:** points 3–7 (plan in section 10). For point 2, the mode-shape figures for the report still have
+to be saved.
 
 **Correction made while writing this file.** The first draft had the legs reaching the top width
 L2/2 = 3.75 m already at 36 m, plus a vertical **blue** 3 m member up to each peak (39 nodes, f1 = 6.16 Hz).
@@ -322,7 +324,7 @@ No `*MASSES` or `*SPRINGS` cards: insulators and conductors are not modelled.
 ## 7. Preview of the natural frequencies (Python)
 
 `build_tower.py` also builds the FE model by hand, with the same theory as lesson L10. dmb_fem2 should give
-(almost) the same numbers, so this is a check for later.
+(almost) the same numbers, so this is a check for later (confirmed in section 7.1).
 
 - element stiffness matrix in local axes: axial $`\frac{EA}{L}`$ times the 2×2 matrix [1, −1; −1, 1], and bending
   $`\frac{EI}{L^3}[12,\ 6L,\ 4L^2 \dots]`$ (Euler–Bernoulli);
@@ -356,6 +358,63 @@ The peak of the **accelerance** does not depend on the stiffness, only on how mu
 mode and on the damping. Preview: mode 1 $`\approx 0.009`$, mode 2 $`\approx 0.083`$, mode 3 $`\approx 0.023`$
 (m/s²)/N. So **mode 2 (≈ 11.5 Hz) is expected to give the maximum of FRF c)**. This is the mode to attack in
 point 7; confirm it in dmb_fem2.
+
+### 7.1 dmb_fem2 results (point 2): confirmed
+
+**Frequency domain analysis → Natural frequencies and modes.** The full output (modes 1–6, all nodes) is in
+`results/dmb_fem2_modes_1-6.txt`.
+
+| Mode | dmb_fem2 f [Hz] | Preview f [Hz] | Type | Shape (unit-length mode, A = 21, D = 10, B = 26) |
+| --- | --- | --- | --- | --- |
+| 1 | 6.0252 | 6.025 | antisymmetric, global | **first sway**: the whole tower leans sideways; the horizontal motion grows with height (B 0.134, peaks 0.269). The cross-arm rocks: A and D move vertically in opposite directions (±0.0998). B does not move vertically. |
+| 2 | 11.4660 | 11.466 | symmetric, global | **vertical mode of the cross-arms**: A and D move vertically together (0.343, the largest motion of the mode), B too (0.176). The legs at 30 m open and close (±0.225). B does not move horizontally. |
+| 3 | 14.3410 | 14.341 | antisymmetric, global + local | **second sway**: the lower part (up to 24 m) moves sideways **opposite** to the peaks (−0.075 vs +0.080); A and D ±0.146. Strongly coupled with the bending of the green diagonals of the middle diamond (nodes 32, 39: 0.58). |
+| 4 | 15.3875 | 15.387 | antisymmetric, **local** | the green diagonals 25–5 and 25–16 bend (mid-nodes 31, 38: 0.61); A and D move only 0.010 |
+| 5 | 15.5767 | 15.577 | symmetric, **local** | all four green diagonals of the middle diamond bend (nodes 31, 32, 38, 39: about 0.50); A and D move only 0.013 |
+| 6 | 16.0424 | 16.042 | symmetric, local | **above 16 Hz → excluded** |
+
+**5 modes in 0–16 Hz**, as expected.
+
+Checks:
+
+- **Same model as the preview.** The frequencies agree within $`5\cdot10^{-6}`$ Hz and every nodal value within
+  $`5\cdot10^{-8}`$ (the rounding of the printed digits). Some modes come out with the opposite overall sign, which
+  does not matter: a mode shape is defined up to a constant.
+- **Symmetry.** In symmetric modes the mirror nodes (3 and 14, 10 and 21, …) have opposite $`x`$ and equal
+  $`y`$; in antisymmetric modes equal $`x`$ and opposite $`y`$. The axis nodes 25, 26, 27 have $`x \approx 0`$
+  (symmetric modes) or $`y \approx 0`$ (antisymmetric modes): values like $`10^{-15}`$ are numerical zeros.
+- **α, β unchanged.** Refitting with the dmb_fem2 values of f1, f2, f3 gives again
+  $`\alpha = 4.370\cdot10^{-2}`$ s⁻¹, $`\beta = 1.287\cdot10^{-4}`$ s, so the `*DAMPING` line stays as it is.
+
+**How dmb_fem2 scales the modes (important for point 5).** Each mode has **unit length**: the squares of its
+117 free-dof values add up to 1. The modes are **not** mass-normalised, so the modal masses are not 1:
+
+| Mode | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| $`m_i = \underline{\phi}_i^T[M_{FF}]\underline{\phi}_i`$ [kg] | 184.2 | 142.5 | 78.4 | 40.6 | 40.3 | 38.8 |
+
+In MATLAB always compute $`m_i`$, $`c_i`$, $`k_i`$ from the modes you actually use, whatever their scaling; then
+the modal formulas of point 5 are correct. With these modes the peak of FRF c) is
+$`\left\lvert \Omega^2 H_{AA}\right\rvert \approx \phi_{A,i}^2/(2h_i m_i)`$, giving the same values as above:
+mode 1 0.0090, mode 2 **0.0834**, mode 3 0.0225, mode 4 0.0002, mode 5 0.0003 (m/s²)/N.
+
+**Modes 4 and 5 will be almost invisible in the FRFs of point 3.** A moves very little in them, so their peaks
+are about 300 times lower than the peak of mode 2. On linear Bode axes they are only small spikes or are not
+visible at all. This is normal, not an error.
+
+**Why there are local modes at 15–16 Hz (oral).** The green diagonals of the 12–24 m diamond are the longest
+green members: $`L = \sqrt{5.5^2 + 6^2} = 8.14`$ m, each split into 2 elements of 4.07 m. One diagonal alone,
+as a beam with $`m = 12.8`$ kg/m and $`EI = 1.11\cdot10^6`$ N m²:
+
+```math
+f_{pinned} = \frac{1}{2\pi}\left(\frac{\pi}{L}\right)^2\sqrt{\frac{EI}{m}} = 6.98\ \text{Hz},\qquad
+f_{clamped} = \frac{1}{2\pi}\left(\frac{4.730}{L}\right)^2\sqrt{\frac{EI}{m}} = 15.83\ \text{Hz}
+```
+
+The diagonals are welded to the much stiffer red legs, so their ends are almost clamped, and their own bending
+mode falls at about 15–16 Hz. There are four such diagonals, which gives four local modes: one coupled into
+mode 3, then modes 4, 5 and 6. The mesh represents them well: with 2 elements, the clamped–clamped first
+frequency of a diagonal is only about 1.6 % too high.
 
 ---
 
@@ -392,8 +451,8 @@ Useful remarks for the oral:
 - above 2.9 Hz, $`h`$ grows almost linearly with $`\omega`$. Raising a natural frequency therefore also raises its
   damping (useful in point 7).
 
-**To do in dmb_fem2:** α, β depend on the frequencies. If the dmb_fem2 values of f1, f2, f3 differ from the
-preview, recompute α, β with them and update the `*DAMPING` line.
+**Checked in dmb_fem2:** α, β depend on the frequencies. The dmb_fem2 values of f1, f2, f3 are the same as the
+preview (section 7.1), so α, β and the `*DAMPING` line do not change.
 
 ---
 
@@ -405,6 +464,7 @@ preview, recompute α, β with them and update the `*DAMPING` line.
 | `tower.inp` | dmb_fem2 input file (to print for the oral) |
 | `plot_mesh.py` | plots the mesh with node numbers |
 | `tower_mesh.png` | the mesh plot (red/green/blue like the figure; A, B, C, D, O1, O2 marked) |
+| `results/dmb_fem2_modes_1-6.txt` | dmb_fem2 output of point 2: frequencies and nodal values of modes 1–6 |
 | `tower_nodes.npy`, `tower_beams.npy` | node coordinates and connectivity, used by `plot_mesh.py` (generated by `build_tower.py`, not committed) |
 
 ```bash
@@ -430,15 +490,15 @@ axis). Load the exported matrices **once** and reuse them in all scripts.
 3. For the oral, be ready to explain: frame and data (section 1), geometry (section 3), $`L_{max}`$ criterion
    with the safety factor (section 4), number of elements (section 5).
 
-### Point 2: natural frequencies and modes
+### Point 2: natural frequencies and modes (done, section 7.1)
 
-1. **Frequency domain analysis → Natural frequencies and modes.** dmb_fem2 computes **all** 117 modes; keep only
-   those below 16 Hz (expected 5: about 6.0, 11.5, 14.3, 15.4, 15.6 Hz).
-2. Save a figure of each mode shape below 16 Hz (frequency in the title).
-3. Compare with the preview (section 7): differences should be small.
-4. If f1, f2, f3 differ, recompute α, β (section 8) and update `*DAMPING` **before** doing points 3–7.
+1. ✅ **Frequency domain analysis → Natural frequencies and modes.** dmb_fem2 computes all the modes and shows
+   them one at a time: mode 1, 2, 3, … until the first one above 16 Hz (mode 6, 16.04 Hz). 5 modes kept.
+2. ☐ Save a figure of each of the 5 mode shapes (frequency in the title).
+3. ✅ Compared with the preview: identical (section 7.1).
+4. ✅ f1, f2, f3 unchanged, so α, β and `*DAMPING` stay as they are.
 5. Oral: explain why the modes above 16 Hz are rejected (the mesh was designed for 24 Hz), and describe each
-   mode (sway, symmetric vertical cross-arm mode, antisymmetric…).
+   mode: first sway, vertical mode of the cross-arms, second sway, local modes of the green diagonals.
 
 ### Point 3: FRFs a)–e)
 
@@ -609,8 +669,8 @@ Target: $`\max \lvert c)\rvert \le 0.75 \times`$ original, mass $`\le 8889`$ kg 
 
 | # | Item | Status |
 | --- | --- | --- |
-| 1 | FE model (`tower.inp`), geometry and mesh explained | model built and checked against the figure; load in dmb_fem2 |
-| 2 | Natural frequencies and modes < 16 Hz (mode-shape plots) | preview only (5 modes); to do in dmb_fem2 |
+| 1 | FE model (`tower.inp`), geometry and mesh explained | done: checked against the figure, loaded in dmb_fem2, static check OK |
+| 2 | Natural frequencies and modes < 16 Hz (mode-shape plots) | done in dmb_fem2 (5 modes, section 7.1); save the 5 mode-shape figures |
 | 3 | FRFs a)–e), Bode in linear scales | to do |
 | 4 | FRFs f), g) of the constraint forces (`.m` script) | to do |
 | 5 | 2-mode model, a), b), e) overlaid on point 3 (`.m` script) | to do |

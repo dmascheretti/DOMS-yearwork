@@ -18,8 +18,8 @@ software `dmb_fem2` (MATLAB).
 
 | Task | Status |
 | --- | --- |
-| 1. FE model valid in 0–16 Hz (safety factor 1.5) | `model/tower.inp` built; geometry checked against the assignment figure (legs straight up to the peaks). To load and check in dmb_fem2 |
-| 2. Natural frequencies and modes in 0–16 Hz | Preview computed (see below); to confirm in dmb_fem2 |
+| 1. FE model valid in 0–16 Hz (safety factor 1.5) | `model/tower.inp` built; geometry checked against the assignment figure (legs straight up to the peaks). Loaded in dmb_fem2: mass and static check OK |
+| 2. Natural frequencies and modes in 0–16 Hz | Done in dmb_fem2: 5 modes, identical to the Python preview (`model/README.md` section 7.1, output in `model/results/`) |
 | 3. FRFs a)–e) | To do (dmb_fem2 Frequency response menu) |
 | 4. FRFs of constraint forces f), g) | To do (script on exported `_mkr.mat`) |
 | 5. Modal model with 2 modes | To do |
@@ -35,8 +35,8 @@ software `dmb_fem2` (MATLAB).
 - Key nodes: **A = 21**, **D = 10**, **B = 26**, **C = 25**, **O1 = 1**, **O2 = 2**.
 - Rayleigh damping fitted by least squares on h1, h2, h3:
   α = 4.370·10⁻² s⁻¹, β = 1.287·10⁻⁴ s.
-- Preview natural frequencies (Python, consistent mass): 6.03, 11.47, 14.34, 15.39, 15.58 Hz
-  → 5 modes below 16 Hz. Small differences from dmb_fem2 are expected.
+- Natural frequencies (dmb_fem2, identical to the Python preview): 6.03, 11.47, 14.34, 15.39, 15.58 Hz
+  → 5 modes below 16 Hz (mode 6 at 16.04 Hz is excluded).
 - All the calculations, the check of the geometry against the figure, and the plan for points 1–7:
   [`model/README.md`](model/README.md).
 
