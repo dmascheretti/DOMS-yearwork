@@ -20,7 +20,7 @@ software `dmb_fem2` (MATLAB).
 | --- | --- |
 | 1. FE model valid in 0–16 Hz (safety factor 1.5) | `model/tower.inp` built; geometry checked against the assignment figure (legs straight up to the peaks). Loaded in dmb_fem2: mass and static check OK |
 | 2. Natural frequencies and modes in 0–16 Hz | Done in dmb_fem2: 5 modes, identical to the Python preview (`model/README.md` section 7.1, output in `model/results/`) |
-| 3. FRFs a)–e) | To do (dmb_fem2 Frequency response menu) |
+| 3. FRFs a)–e) | a) done in dmb_fem2 and checked; b)–e) to do |
 | 4. FRFs of constraint forces f), g) | To do (script on exported `_mkr.mat`) |
 | 5. Modal model with 2 modes | To do |
 | 6. Response to conductor failure (impulse) | To do |
