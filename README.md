@@ -48,7 +48,7 @@ cd model && python3 build_tower.py tower.inp && python3 plot_mesh.py tower
 
 ## Complete notes (`notes/`)
 
-`notes/DOMS_complete_notes.pdf` (A4, 95 pages): one chapter per lesson, L01–L14, plus a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy). Each chapter merges the
+`notes/DOMS_complete_notes.pdf` (A4, 98 pages): one chapter per lesson, L01–L14, plus a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy). Each chapter merges the
 professor's lecture notes with the handwritten class notes (page numbers of the handwritten notes are given in
 every heading and box), and adds the derivations, proofs and checks needed for a top-grade oral answer.
 
