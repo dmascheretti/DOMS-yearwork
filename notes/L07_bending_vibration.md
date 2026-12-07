@@ -249,6 +249,8 @@ The **vertical** equilibrium at the support cannot be used: it contains the unkn
 
 ## Likely oral questions (L07)
 
+> **Model answers:** chapter **A07** at the end of the notes (`notes/A07_oral_answers_L07.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Derive the bending equation of motion.**
 2. **Euler–Bernoulli assumptions; when are they not valid?**
 3. **Boundary conditions for clamped, free, pinned; geometric vs natural.**

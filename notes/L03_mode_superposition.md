@@ -156,6 +156,8 @@ The sums $`x_1 = q_1 + q_2`$, $`x_2 = q_1 - q_2`$ are done in complex algebra (p
 
 ## Likely oral questions (L03)
 
+> **Model answers:** chapter **A03** at the end of the notes (`notes/A03_oral_answers_L03.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **What is the modal approach and why is it useful?**
 2. **Prove the orthogonality of the modes.** Stress that symmetry of $`[m]`$, $`[k]`$ is essential.
 3. **When is $`[c]`$ diagonalised?** Proportional damping; why it is used.

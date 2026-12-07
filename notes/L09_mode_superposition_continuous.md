@@ -139,6 +139,8 @@ solved with the 1-dof methods of L02, then $`v(x,t) = \underline{\Phi}^T(x)\unde
 
 ## Likely oral questions (L09)
 
+> **Model answers:** chapter **A09** at the end of the notes (`notes/A09_oral_answers_L09.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **How do you apply the modal approach to a beam?**
 2. **How many modes do you keep, and why are the others negligible?**
 3. **Compute the modal mass and stiffness of a pinned–pinned beam.**

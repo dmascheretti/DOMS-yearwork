@@ -123,6 +123,8 @@ A clamp gives a **geometric** condition (on $`u`$); a free end gives a **natural
 
 ## Likely oral questions (L06)
 
+> **Model answers:** chapter **A06** at the end of the notes (`notes/A06_oral_answers_L06.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Derive the equation of axial vibration.**
 2. **What is $`c`$ and what does it depend on?**
 3. **Propagative vs stationary solution: when do you use each?**

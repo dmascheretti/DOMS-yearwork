@@ -109,6 +109,8 @@ $`x = 0`$ gives $`B = 0`$; $`x = L`$ gives $`-A\sin(\omega L/c_t) = 0`$ → $`\s
 
 ## Likely oral questions (L08)
 
+> **Model answers:** chapter **A08** at the end of the notes (`notes/A08_oral_answers_L08.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Derive the equation of torsional vibration.**
 2. **Why is torsion decoupled from bending and axial?**
 3. **What changes for a non-circular section?** (warping, $`I_T \neq I_P`$)

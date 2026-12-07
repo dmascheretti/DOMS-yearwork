@@ -227,6 +227,8 @@ The wheelset snakes along the track with a fixed wavelength; its frequency grows
 
 ## Likely oral questions (L14)
 
+> **Model answers:** chapter **A14** at the end of the notes (`notes/A14_oral_answers_L14.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Why is the contact force a force field? Explain creepage with the brush model.**
 2. **Derive the steering angle of a car in steady cornering. Define understeer and oversteer.**
 3. **When does a car become unstable, and what kind of instability is it?**

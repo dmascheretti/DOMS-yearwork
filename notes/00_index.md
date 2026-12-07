@@ -49,7 +49,7 @@ Notation follows the course: a column vector is underlined, $`\underline{x}`$; a
 | **E1 Written exam, Problem 1**: lumped systems, imposed displacements, contact forces, preloads, two worked tests | — | training lectures Ex2–Ex9 |
 | **E2 Written exam, Problem 2**: beams, boundary-condition rule, [H], numerical lab, modal FRF, two worked tests | — | training lectures Ex10–Ex14 |
 | **Final review**: formula sheet, derivations, cross-chapter questions with answers, traps, exam strategy | — | all |
-| **A01–A02 Model answers** to the oral questions of L01–L02, with key-point checklists and score sheets | — | L01–L02 |
+| **A01–A14 Model answers** to the oral questions of every lesson, with key-point checklists and score sheets | — | L01–L14 |
 
 ## The thread of the course
 

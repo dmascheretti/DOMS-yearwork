@@ -142,6 +142,8 @@ and the same for $`[m_k]`$. In practice, **Gauss quadrature** ($`2\times2\times2
 
 ## Likely oral questions (L11)
 
+> **Model answers:** chapter **A11** at the end of the notes (`notes/A11_oral_answers_L11.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **When do you need solid elements? What changes compared with beams?**
 2. **Write the shape functions of the 8-node hexahedron and prove their property.**
 3. **Derive the mass and stiffness matrices of a solid element.**

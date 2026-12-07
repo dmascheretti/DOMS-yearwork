@@ -199,6 +199,8 @@ i.e. (1) the centre of mass lies on the axis of rotation and (2) the axis of rot
 
 ## Likely oral questions (L12)
 
+> **Model answers:** chapter **A12** at the end of the notes (`notes/A12_oral_answers_L12.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Derive the kinetic energy of a rigid body in space.**
 2. **What is the inertia tensor? What are principal axes? How do you find them?**
 3. **Why can't a 3D orientation be described by three independent rotations like a vector?**

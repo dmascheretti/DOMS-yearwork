@@ -103,6 +103,8 @@ A beam is a body with one dimension much larger than the others ($`L \gg h, b`$)
 
 ## Likely oral questions (L05)
 
+> **Model answers:** chapter **A05** at the end of the notes (`notes/A05_oral_answers_L05.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **When do you need a distributed-parameter model?** (frequency range, car example)
 2. **Define and derive normal and shear strain.**
 3. **Why is the stress tensor symmetric? Also in dynamics?**

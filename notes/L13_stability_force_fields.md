@@ -213,6 +213,8 @@ Adding structural damping moves the roots to the left: flutter then appears only
 
 ## Likely oral questions (L13)
 
+> **Model answers:** chapter **A13** at the end of the notes (`notes/A13_oral_answers_L13.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **What is a force field? How does it change the equations of motion?**
 2. **Define stability in the sense of Lyapunov (draw the state plane with the two circles). How do you check it in practice?**
 3. **Divergence and dynamic instability for 1 dof: causes, roots, time histories.**

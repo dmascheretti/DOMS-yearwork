@@ -198,6 +198,8 @@ overdetermined. Least squares: residual $`\underline{\varepsilon} = [A]\underlin
 
 ## Likely oral questions (L10)
 
+> **Model answers:** chapter **A10** at the end of the notes (`notes/A10_oral_answers_L10.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Why FEM? Advantages over the analytical approach?**
 2. **How do you choose the mesh?**
 3. **Derive the shape functions of a beam element; why are they exact in statics?**

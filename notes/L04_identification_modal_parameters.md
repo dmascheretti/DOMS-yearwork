@@ -113,6 +113,8 @@ The mode shape at $`j`$ is the **imaginary part** of $`G_{jk}`$ at $`\omega_i`$,
 
 ## Likely oral questions (L04)
 
+> **Model answers:** chapter **A04** at the end of the notes (`notes/A04_oral_answers_L04.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Why identify modal parameters?** Model updating and validation; direct diagnosis.
 2. **Derive the modal expression of the FRF.**
 3. **How do you measure an FRF with a hammer? What limits the frequency range?** Tip stiffness, Shannon, resolution, signal-to-noise.

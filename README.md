@@ -11,7 +11,7 @@ software `dmb_fem2` (MATLAB).
 | `model/` | FE model of the tower: `tower.inp` (dmb_fem2 input), `build_tower.py` (generates the .inp and a FE preview), `plot_mesh.py`, `tower_mesh.png`. **`model/README.md`**: every calculation behind the model (geometry, element length, damping), what has been done, and the step-by-step plan for points 1–7 |
 | `scripts/` | MATLAB scripts for the tasks the GUI does not cover (constraint forces, 2-mode model, impulse response) — to do |
 | `results/` | Plots for the printed copy required at the oral — to do |
-| `notes/` | **Complete notes** (L01–L14 + final review): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from. **`notes/written_exam_analysis.md`**: what the written exam asks (21 past tests analysed) and which lectures and training sessions matter most. **`notes/E1_exam_problem1.md`**, **`notes/E2_exam_problem2.md`**: how to solve Problem 1 and Problem 2, with two worked past tests each. **`notes/A01_*.md`**, **`notes/A02_*.md`**: model answers to the oral questions of L01–L02, with a self-assessment score sheet |
+| `notes/` | **Complete notes** (L01–L14 + final review): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from. **`notes/written_exam_analysis.md`**: what the written exam asks (21 past tests analysed) and which lectures and training sessions matter most. **`notes/E1_exam_problem1.md`**, **`notes/E2_exam_problem2.md`**: how to solve Problem 1 and Problem 2, with two worked past tests each. **`notes/A01_*.md`** … **`notes/A14_*.md`**: model answers to the oral questions of every lesson (L01–L14), with key-point checklists and a self-assessment score sheet |
 | `exam_templates/` | **MATLAB templates for the written exam**, tested against the official solutions: Problem 1 (imposed spring end + contact forces; imposed hinge motion + reactions + preloads) and Problem 2 (any beam: det[H] scan, modes, modal FRF). See `exam_templates/README.md` |
 | `study-guide/` | Oral-exam study guide (all 14 lessons): PDF exports and Markdown source, plus the tools used to typeset it |
 
@@ -49,7 +49,7 @@ cd model && python3 build_tower.py tower.inp && python3 plot_mesh.py tower
 
 ## Complete notes (`notes/`)
 
-`notes/DOMS_complete_notes.pdf` (A4, 137 pages): one chapter per lesson, L01–L14; the written-exam toolkit (analysis of the past tests, E1 Problem 1, E2 Problem 2); a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy); model answers to the oral questions (A01–A02 so far). Each lesson chapter merges the
+`notes/DOMS_complete_notes.pdf` (A4, 209 pages): one chapter per lesson, L01–L14; the written-exam toolkit (analysis of the past tests, E1 Problem 1, E2 Problem 2); a final review chapter (formula sheet, blackboard derivations, cross-chapter questions with answers, classic traps, exam strategy); model answers to the oral questions of every lesson (A01–A14). Each lesson chapter merges the
 professor's lecture notes with the handwritten class notes (page numbers of the handwritten notes are given in
 every heading and box), and adds the derivations, proofs and checks needed for a top-grade oral answer.
 
@@ -60,7 +60,7 @@ Conventions inside each chapter:
   wheelset: the lesson is still in progress, the handwritten notes stop at p. 229).
 - **Extras for a top-grade answer**, **On your blackboard** checklist, **Likely oral questions**, **Exam** box.
 
-Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) `notes/L01_*.md` … `notes/L14_*.md`, `notes/written_exam_analysis.md`, `notes/E1_*.md`, `notes/E2_*.md`, `notes/99_final_review.md` and `notes/A01_*.md`, `notes/A02_*.md`.
+Sources: `notes/00_index.md` (how to use, notation, exam rules, page map) `notes/L01_*.md` … `notes/L14_*.md`, `notes/written_exam_analysis.md`, `notes/E1_*.md`, `notes/E2_*.md`, `notes/99_final_review.md` and `notes/A01_*.md` … `notes/A14_*.md`.
 Formulas in these files use GitHub's math syntax (inline `` $`...`$ ``, display ```` ```math ```` blocks), so they
 also display correctly when browsing the repository on GitHub. `notes/build/gfm_math.py to-gfm FILE` converts a file
 written with plain `$...$` / `$$...$$`; the build converts back for pandoc. Matrices (`&`) only work in display
