@@ -30,7 +30,10 @@ N = EA\,\varepsilon_x = EA\frac{\partial u}{\partial x}.
 
 2. **D'Alembert on the element $`dx`$** (p. 109): forces $`-N(x)`$ on the left face, $`+N(x + dx)`$ on the right, inertia $`-m\,dx\,\ddot{u}`$:
 ```math
--N(x) + N(x + dx) - m\,dx\frac{\partial^2u}{\partial t^2} = 0\ \Rightarrow\ -N + N + \frac{\partial N}{\partial x}dx - m\,dx\,\ddot{u} = 0\ \Rightarrow\ \frac{\partial N}{\partial x} = m\frac{\partial^2u}{\partial t^2}.
+-N(x) + N(x + dx) - m\,dx\frac{\partial^2u}{\partial t^2} = 0\ \Rightarrow\ -N + N + \frac{\partial N}{\partial x}dx - m\,dx\,\ddot{u} = 0
+```
+```math
+\Rightarrow\ \frac{\partial N}{\partial x} = m\frac{\partial^2u}{\partial t^2}.
 ```
 3. **Substitute $`N`$:**
 ```math

@@ -32,7 +32,10 @@ T = \frac12\underline{v}_G^T\left(\int\rho\,dVol\right)\underline{v}_G + \frac12
 
 - Fourth term (p. 188):
 ```math
-[\tilde{x}]^T[\tilde{x}] = \begin{bmatrix}y^2 + z^2 & -xy & -xz\\ -xy & x^2 + z^2 & -yz\\ -xz & -yz & x^2 + y^2\end{bmatrix}\ \Rightarrow\ [J_G] = \int\rho[\tilde{x}]^T[\tilde{x}]\,dVol = \begin{bmatrix}J_{Gxx} & J_{Gxy} & J_{Gxz}\\ J_{Gyx} & J_{Gyy} & J_{Gyz}\\ J_{Gzx} & J_{Gzy} & J_{Gzz}\end{bmatrix}.
+[\tilde{x}]^T[\tilde{x}] = \begin{bmatrix}y^2 + z^2 & -xy & -xz\\ -xy & x^2 + z^2 & -yz\\ -xz & -yz & x^2 + y^2\end{bmatrix}
+```
+```math
+\Rightarrow\ [J_G] = \int\rho[\tilde{x}]^T[\tilde{x}]\,dVol = \begin{bmatrix}J_{Gxx} & J_{Gxy} & J_{Gxz}\\ J_{Gyx} & J_{Gyy} & J_{Gyz}\\ J_{Gzx} & J_{Gzy} & J_{Gzz}\end{bmatrix}.
 ```
 
 **König's theorem:**

@@ -12,9 +12,14 @@ const { chromium } = require('playwright');
   // Report display formulas wider than the printable width (A4 minus margins ~ 690 px)
   await page.setViewportSize({ width: 690, height: 1000 });
   await page.emulateMedia({ media: 'print' });
+  // available width = width of the formula's own block (smaller inside lists and boxes)
   const wide = await page.$$eval('span.math.display', els => els
-    .map(e => ({ w: e.querySelector('.katex-display > .katex') ? e.querySelector('.katex-display > .katex').scrollWidth : 0, tex: e.getAttribute('data-tex') || '' }))
-    .filter(o => o.w > 690).map(o => o.w + 'px: ' + o.tex.slice(0, 70)));
+    .map(e => {
+      const k = e.querySelector('.katex-display > .katex');
+      const box = e.querySelector('.katex-display');
+      return { w: k ? k.scrollWidth : 0, avail: box ? Math.min(box.clientWidth, 690) : 690, tex: e.getAttribute('data-tex') || '' };
+    })
+    .filter(o => o.w > o.avail).map(o => o.w + '/' + o.avail + 'px: ' + o.tex.slice(0, 70)));
   if (wide.length) console.log('Too wide (' + wide.length + '):\n' + wide.join('\n'));
   await page.pdf({
     path: pdf, format: 'A4', printBackground: true, displayHeaderFooter: true,

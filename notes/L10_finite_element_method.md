@@ -173,7 +173,10 @@ overdetermined. Least squares: residual $`\underline{\varepsilon} = [A]\underlin
 - **Forced response:** $`\underline{X}_0 = [G(i\Omega)]\underline{F}_0`$, $`[G(i\Omega)] = \left(-\Omega^2[m_{FF}] + i\Omega[c_{FF}] + [k_{FF}]\right)^{-1}`$.
 - **Imposed motion of the constraints** (ground or support motion, $`\underline{x}_C = \underline{X}_{C0}e^{i\Omega t}`$):
 ```math
-\underline{X}_0 = -\left(-\Omega^2[m_{FF}] + i\Omega[c_{FF}] + [k_{FF}]\right)^{-1}\left(-\Omega^2[m_{FC}] + i\Omega[c_{FC}] + [k_{FC}]\right)\underline{X}_{C0} = [G_C(i\Omega)]\,\underline{X}_{C0}.
+\underline{X}_0 = -\left(-\Omega^2[m_{FF}] + i\Omega[c_{FF}] + [k_{FF}]\right)^{-1}\left(-\Omega^2[m_{FC}] + i\Omega[c_{FC}] + [k_{FC}]\right)\underline{X}_{C0}
+```
+```math
+= [G_C(i\Omega)]\,\underline{X}_{C0}.
 ```
 
 ## Extras for a top-grade answer
