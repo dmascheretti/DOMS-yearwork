@@ -45,6 +45,9 @@ Notation follows the course: a column vector is underlined, $`\underline{x}`$; a
 | L12 Dynamics of a rigid body in space | 186–199 | Lesson 12 |
 | L13 Stability of systems subjected to force fields | 200–217 (200–208: Thursday lecture, recovered) | Lesson 13 |
 | L14 Stability of ground vehicles | 217–229 (up to the stability of the car) | Lesson 14 |
+| **Written exam: what is asked**: analysis of 21 past tests, which lectures matter | — | training lectures, past tests |
+| **E1 Written exam, Problem 1**: lumped systems, imposed displacements, contact forces, preloads, two worked tests | — | training lectures Ex2–Ex9 |
+| **E2 Written exam, Problem 2**: beams, boundary-condition rule, [H], numerical lab, modal FRF, two worked tests | — | training lectures Ex10–Ex14 |
 | **Final review**: formula sheet, derivations, cross-chapter questions with answers, traps, exam strategy | — | all |
 
 ## The thread of the course

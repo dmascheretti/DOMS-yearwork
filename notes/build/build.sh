@@ -12,9 +12,10 @@ if [ ! -f "$CACHE/node_modules/katex/dist/katex.min.js" ]; then
   (cd "$CACHE" && npm install katex@0.16.11 --silent)
 fi
 
-# Chapters in order: index first, then L01..L14, then the final review
+# Chapters in order: index first, then L01..L14, then the written-exam toolkit
+# (analysis of past tests, Problem 1, Problem 2), then the final review
 cat "$NOTES/00_index.md" > "$HERE/combined.md"
-for f in "$NOTES"/L[0-9][0-9]_*.md "$NOTES/99_final_review.md"; do
+for f in "$NOTES"/L[0-9][0-9]_*.md "$NOTES/written_exam_analysis.md" "$NOTES"/E[0-9]_*.md "$NOTES/99_final_review.md"; do
   printf '\n\n' >> "$HERE/combined.md"
   cat "$f" >> "$HERE/combined.md"
 done

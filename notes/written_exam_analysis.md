@@ -145,6 +145,7 @@ File names are those of the course archive (`Training_lectures`).
 2. **Problem 1: drill the 5 points** on the exam-type training exercises (Ex6, Ex7, Ex8, Ex_additional), then on
    past tests from the oldest to the newest. Points 4 and 5 make the difference: practise contact forces and
    loss of contact on the rolling-disk systems (12 of 21).
-3. **Build your own MATLAB templates** (one per problem) and reuse them: in the exam there is no time to start
-   from an empty script.
+3. **Use the MATLAB templates** in `exam_templates/` (one per problem, tested against the official solutions) and
+   reuse them: in the exam there is no time to start from an empty script. The method behind every line is in the
+   chapters **E1** (Problem 1) and **E2** (Problem 2).
 4. Last week: full tests under time, the most recent ones (2025–2026).
