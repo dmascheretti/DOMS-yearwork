@@ -134,16 +134,7 @@ Two spans of length $`L`$, $`m`$, $`EI`$; spring $`k`$ to ground at both ends; p
 
 With $`c = \cos\gamma L`$, $`s = \sin\gamma L`$, $`ch = \cosh\gamma L`$, $`sh = \sinh\gamma L`$:
 ```math
-[H] = \begin{bmatrix}
--1 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\
-\kappa & -1 & \kappa & 1 & 0 & 0 & 0 & 0\\
-c & s & ch & sh & 0 & 0 & 0 & 0\\
-0 & 0 & 0 & 0 & 1 & 0 & 1 & 0\\
--s & c & sh & ch & 0 & -1 & 0 & -1\\
--c & -s & ch & sh & 1 & 0 & -1 & 0\\
-0 & 0 & 0 & 0 & -c & -s & ch & sh\\
-0 & 0 & 0 & 0 & s - \kappa c & -c - \kappa s & sh - \kappa ch & ch - \kappa sh
-\end{bmatrix}
+[H] = \begin{bmatrix} -1 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\ \kappa & -1 & \kappa & 1 & 0 & 0 & 0 & 0\\ c & s & ch & sh & 0 & 0 & 0 & 0\\ 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0\\ -s & c & sh & ch & 0 & -1 & 0 & -1\\ -c & -s & ch & sh & 1 & 0 & -1 & 0\\ 0 & 0 & 0 & 0 & -c & -s & ch & sh\\ 0 & 0 & 0 & 0 & s - \kappa c & -c - \kappa s & sh - \kappa ch & ch - \kappa sh \end{bmatrix}
 ```
 
 **Results.** $`f_1 = 57.164`$ Hz (antisymmetric: the beam rocks about the pin and bends), $`f_2 = 78.698`$ Hz (symmetric: both ends move together, $`w' = 0`$ at the pin), $`f_3 = 176.223`$ Hz (antisymmetric, with a node inside each span). An independent finite-element model (120 beam elements) gives the same three values. FRF peak: $`7.56\times10^{-6}`$ m/N at 57.1 Hz.
@@ -158,16 +149,7 @@ Two spans of length $`L`$; clamp at the left end; rigid body ($`M`$, $`J`$) at $
 
 **Conditions** ($`\beta_M = M\gamma/m`$, $`\beta_J = J\gamma^3/m`$): clamp $`w_1(0) = 0`$, $`w_1'(0) = 0`$; at the body $`w_1(L) = w_2(0)`$, $`w_1'(L) = w_2'(0)`$, $`EI\,w_1''(L) - EI\,w_2''(0) = \omega^2J\,w'`$, $`EI\,w_1'''(L) - EI\,w_2'''(0) = -\omega^2M\,w`$; free end $`w_2''(L) = 0`$, $`w_2'''(L) = 0`$.
 ```math
-[H] = \begin{bmatrix}
-1 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\
-0 & 1 & 0 & 1 & 0 & 0 & 0 & 0\\
-c & s & ch & sh & -1 & 0 & -1 & 0\\
--s & c & sh & ch & 0 & -1 & 0 & -1\\
--c & -s & ch & sh & 1 & -\beta_J & -1 & -\beta_J\\
-s & -c & sh & ch & \beta_M & 1 & \beta_M & -1\\
-0 & 0 & 0 & 0 & -c & -s & ch & sh\\
-0 & 0 & 0 & 0 & s & -c & sh & ch
-\end{bmatrix}
+[H] = \begin{bmatrix} 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\ 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0\\ c & s & ch & sh & -1 & 0 & -1 & 0\\ -s & c & sh & ch & 0 & -1 & 0 & -1\\ -c & -s & ch & sh & 1 & -\beta_J & -1 & -\beta_J\\ s & -c & sh & ch & \beta_M & 1 & \beta_M & -1\\ 0 & 0 & 0 & 0 & -c & -s & ch & sh\\ 0 & 0 & 0 & 0 & s & -c & sh & ch \end{bmatrix}
 ```
 
 **Results.** $`f_1 = 11.126`$ Hz (the whole beam bends as a cantilever carrying the body), $`f_2 = 57.637`$ Hz, $`f_3 = 79.894`$ Hz (mostly the outer span, with the body almost still). Same values from finite elements. The modal mass must include $`M\,W_i^2(L) + J\,W_i'^2(L)`$: without it the check $`\sqrt{k_i/m_i} = \omega_i`$ fails. FRF peak: $`1.22\times10^{-5}`$ m/N at 11.12 Hz.

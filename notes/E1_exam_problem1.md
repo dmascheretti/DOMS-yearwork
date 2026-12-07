@@ -273,10 +273,7 @@ with $`y_B = 2L_1\sin\theta + 2L_2\sin(\theta + \alpha)`$ and $`x_C = X + 2L_1\c
 - **Point 4.** Horizontal force at O from the partition, $`H = [D_{CF}]\underline{x}_F + D_{CC}y_0`$; the same from the horizontal equilibrium of all bodies, $`H = \sum m_i\ddot x_{Gi} - F_2`$ (the template checks that the two agree). It grows with $`\Omega^2`$: at high frequency the hinge must accelerate all the mass; its maximum in 0–10 Hz is 68 889 N/m at 10 Hz. Vertical force at O: only by dynamic equilibrium, $`V = \sum m_i\ddot y_{Gi} - F_1`$; peak 32 967 N/m at 2.93 Hz.
 - **Point 5** ($`m_3 = 8`$ kg, same position): the equation of $`\varphi`$ gives $`F_{2e} = \tfrac12 m_3g\tan\varphi_e`$, the one of $`\theta`$ gives $`F_{1e}`$:
 ```math
-\begin{aligned}
-F_{1e}\left(2L_1\cos\theta_e + 2L_2\cos(\theta_e + \alpha)\right) = {} & m_1gL_1\cos\theta_e + m_2g\left(2L_1\cos\theta_e + L_2\cos(\theta_e + \alpha)\right)\\
-& + m_3g\,2L_1\cos\theta_e + F_{2e}\,2L_1\sin\theta_e ,
-\end{aligned}
+\begin{aligned} F_{1e}\left(2L_1\cos\theta_e + 2L_2\cos(\theta_e + \alpha)\right) = {} & m_1gL_1\cos\theta_e + m_2g\left(2L_1\cos\theta_e + L_2\cos(\theta_e + \alpha)\right)\\ & + m_3g\,2L_1\cos\theta_e + F_{2e}\,2L_1\sin\theta_e , \end{aligned}
 ```
   so $`\Delta l_{1e} = 0.044905`$ m and $`\Delta l_{2e} = 0.013080`$ m.
 
