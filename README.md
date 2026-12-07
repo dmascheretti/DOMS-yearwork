@@ -11,7 +11,7 @@ software `dmb_fem2` (MATLAB).
 | `model/` | FE model of the tower: `tower.inp` (dmb_fem2 input), `build_tower.py` (generates the .inp and a FE preview), `plot_mesh.py`, `tower_mesh.png`. **`model/README.md`**: every calculation behind the model (geometry, element length, damping), what has been done, and the step-by-step plan for points 1–7 |
 | `scripts/` | MATLAB scripts for the tasks the GUI does not cover (constraint forces, 2-mode model, impulse response) — to do |
 | `results/` | Plots for the printed copy required at the oral — to do |
-| `notes/` | **Complete notes** (L01–L14 + final review): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from |
+| `notes/` | **Complete notes** (L01–L14 + final review): lecture notes + handwritten class notes merged, with all derivations, proofs and formulas; `DOMS_complete_notes.pdf` is the file to study from. **`notes/written_exam_analysis.md`**: what the written exam asks (21 past tests analysed) and which lectures and training sessions matter most |
 | `study-guide/` | Oral-exam study guide (all 14 lessons): PDF exports and Markdown source, plus the tools used to typeset it |
 
 ## Task status
