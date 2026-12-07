@@ -263,6 +263,8 @@ Constant term: dropped. Linear term: cancels by stationarity. So $`[k_{el,I}] = 
 
 ## Likely oral questions (L01)
 
+> **Model answers:** chapter **A01** at the end of the notes (`notes/A01_oral_answers_L01.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Why Lagrange instead of Newton?** Ideal constraints do no virtual work, so reactions never appear; one equation per dof; systematic and automatable. Slider-crank: 9 equations vs 1.
 2. **Derive the equation of motion of a generic 1-dof system.** $`T`$ with Jacobians → $`m(x)`$; $`D`$ → $`c(x)`$; $`V`$ → $`f_c(x)`$; $`\delta W`$ → $`f(x,t)`$; then Lagrange.
 3. **How do you linearise, and why is each rule true?** Inertia and damping: Jacobians at equilibrium (extra terms are products of small quantities). Stiffness: $`V`$ to second order.

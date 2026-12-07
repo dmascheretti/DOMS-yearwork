@@ -277,6 +277,8 @@ With $`[c]`$ positive definite the impedance is never singular (its determinant 
 
 ## Likely oral questions (L02)
 
+> **Model answers:** chapter **A02** at the end of the notes (`notes/A02_oral_answers_L02.md`), with a checklist of key points and a score sheet. Answer first, then compare.
+
 1. **Free motion of a damped 1-dof system: discuss all cases.**
 2. **Derive the FRF and comment on its Bode diagram** (three ranges, phasors, resonance amplitude $`x_{st}/2h`$, phase $`-\pi/2`$).
 3. **How do you find natural frequencies and modes? Why are the frequencies real?** (symmetric positive definite $`[m]`$, $`[k]`$).
