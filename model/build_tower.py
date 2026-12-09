@@ -157,6 +157,17 @@ with open(out, "w") as f:
 total_mass = sum(SECTIONS[s][0] * Le for _, _, s, Le in beams)
 print(f"nodes {nn}, beams {len(beams)}, dof {ndof}, mass {total_mass:.0f} kg")
 print("L_max:", {k: round(v, 2) for k, v in L_MAX.items()})
+
+# forward check (professor's f_max sheet): f_max of the mesh actually built,
+# from the longest element of each section (pinned-pinned first frequency / SAFETY)
+f1_el = {}
+for _, _, sec, Le in beams:
+    m, EA, EI = SECTIONS[sec]
+    f1 = (math.pi / Le)**2 * math.sqrt(EI / m) / (2 * math.pi)
+    f1_el[sec] = min(f1_el.get(sec, f1), f1)
+f_max_mesh = min(f1_el.values()) / SAFETY
+print("lowest element f1 [Hz]:", {k: round(v, 2) for k, v in f1_el.items()},
+      f"-> f_max of the mesh = {f_max_mesh:.2f} Hz")
 print("key nodes:", {k: key_node[k] + 1 for k in ("tipR", "tipL", "B", "C", "legL0", "legR0")})
 print("first 8 frequencies [Hz]:", np.round(freqs[:8], 3))
 print("modes below 16 Hz:", int(np.sum(freqs < 16)))

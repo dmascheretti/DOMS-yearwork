@@ -240,6 +240,31 @@ conservative case: real ends are between pinned and clamped). Its first frequenc
 Check: an element of length exactly $`L_{max}`$ has its first frequency at 24 Hz = 1.5 × 16 Hz for all three
 sections.
 
+**Forward check (professor's sheet "Computation of the maximum frequency of analysis for a FEM model").** The
+sheet also works the other way round: from the **longest element actually used** for each beam type $`j`$,
+
+```math
+\Omega_{1min,j} = \left(\frac{\pi}{L_{max,j}}\right)^2\sqrt{\frac{EJ_j}{m_j}},\qquad f_{max} = \frac{\min_j \Omega_{1min,j}}{2\pi c}
+```
+
+| Section | Longest element [m] | $`f_1`$ of that element [Hz] | $`f_1/1.5`$ [Hz] |
+| --- | --- | --- | --- |
+| Red | 6.021 (leg segments) | 27.73 | 18.49 |
+| Green | 4.070 (diagonals C → leg at 18 m → B) | 27.93 | 18.62 |
+| Blue | 5.000 (top chords of the cross-arms, A → (8, 33) → (4, 36)) | 26.67 | **17.78** |
+
+So this mesh is valid up to $`f_{max} = 17.8`$ Hz (the blue elements govern), above the 16 Hz required.
+`build_tower.py` prints this value. Use the right words in the oral:
+
+- **16 Hz** is the range required by the assignment, and the value the mesh was designed for;
+- **17.8 Hz** is the validity of the mesh actually built (the elements are shorter than $`L_{max}`$);
+- **24 Hz** $`= 1.5 \times 16`$ Hz is only the lowest first frequency allowed for a single element. The model is
+  **not** valid up to 24 Hz.
+
+The sheet writes $`EJ`$ (here $`EI`$) and calls the safety coefficient $`c`$, with $`1.5 \le c \le 3`$. The
+assignment fixes $`c = 1.5`$, the least conservative value allowed. (The dmb_fem2 manual's own example uses
+$`c = 2`$.)
+
 The axial vibration of an element does not limit the length. Its first frequency is
 $`\frac{\pi}{L}\sqrt{EA/m}`$, e.g. red with $`L = 6.47`$ m gives $`\approx 2500`$ rad/s, far above 150.8 rad/s.
 
@@ -514,8 +539,11 @@ axis). Load the exported matrices **once** and reuse them in all scripts.
 2. ✅ Saved a figure of each mode shape (frequency in the title): `results/point2_mode*.png`.
 3. ✅ Compared with the preview: identical (section 7.1).
 4. ✅ f1, f2, f3 unchanged, so α, β and `*DAMPING` stay as they are.
-5. Oral: explain why the modes above 16 Hz are rejected (the mesh was designed for 24 Hz), and describe each
-   mode: first sway, vertical mode of the cross-arms, second sway, local modes of the green diagonals.
+5. Oral: explain why only the modes up to 16 Hz are kept. dmb_fem2 computes all 117 modes, and its manual says
+   that the user must reject those outside the range the model was built for. Here that range is the 0–16 Hz
+   required by the assignment (the elements actually used would allow up to 17.8 Hz, section 4; 24 Hz is
+   **not** the validity of the mesh). Then describe each mode: first sway, vertical mode of the cross-arms,
+   second sway, local modes of the green diagonals.
 
 ### Point 3: FRFs a)–e) (done)
 
@@ -530,7 +558,8 @@ axis). Load the exported matrices **once** and reuse them in all scripts.
 | e) | 21, 1, 1 | 26, 1, displacement |
 
 **Option 2, MATLAB (recommended, because points 4, 5 and 7 need the same loop):**
-**Export** → `tower_mkr.mat` (contains [M], [K], the damping matrix, which dmb_fem2 calls [R], and `idb`; check the variable names with `whos`). Free dofs
+**Export** → `tower_mkr.mat` (contains [M], [K], the damping matrix and `idb`; the manual calls the damping
+matrix [C], the console prints "M, R, K", so check the variable names with `whos`). Free dofs
 come first, so with 117 free dofs:
 
 ```math
@@ -539,8 +568,8 @@ come first, so with 117 free dofs:
 ```
 
 ```matlab
-load tower_mkr.mat                      % M, R, K, idb  (check with whos)
-C   = R;                                % dmb_fem2 calls the damping matrix R ("M, R, K assembled")
+load tower_mkr.mat                      % M, K, damping matrix, idb  (check the names with whos)
+if ~exist('C','var'), C = R; end        % the manual calls it [C]; the console prints "M, R, K"
 nF  = size(M,1) - 6;                    % 117 free dofs (numbered first)
 iF  = 1:nF;  iC = nF+1:size(M,1);
 Mff = M(iF,iF); Cff = C(iF,iF); Kff = K(iF,iF);
@@ -553,7 +582,7 @@ for k = 1:numel(W)
     X  = D \ Fy;   Xh = D \ Fx;
     Ha(k) = X(idb(21,2));  Hb(k) = X(idb(10,2));  Hc(k) = -W(k)^2*X(idb(21,2));
     Hd(k) = Xh(idb(21,1)); He(k) = Xh(idb(26,1));
-    Rc = (-W(k)^2*Mcf + 1i*W(k)*Ccf + Kcf) * X;     % reactions (point 4); not R, which is the damping matrix
+    Rc = (-W(k)^2*Mcf + 1i*W(k)*Ccf + Kcf) * X;     % reactions (point 4); called Rc, so a matrix R is not overwritten
     Hf(k) = Rc(idb(1,2) - nF);  Hg(k) = Rc(idb(2,1) - nF);
 end
 % Bode in linear scales: subplot(2,1,1) plot(f,abs(H)); subplot(2,1,2) plot(f,angle(H)*180/pi)
@@ -748,8 +777,9 @@ Method (frequency domain, as in the course):
 
 1. sample $`f(t)`$ on $`[0,\ T)`$ with $`dt`$ (e.g. 0.005 s, Nyquist 100 Hz), $`N = T/dt`$;
 2. $`F_k`$ = `fft(f)`, frequencies $`f_k = k/T`$;
-3. $`X_k = H(\Omega_k)\,F_k`$ for $`f_k \le f_{Nyquist}`$, using FRF a) (and c) for the acceleration).
-   Get `x = ifft(X, 'symmetric')`; the fft/ifft scalings cancel;
+3. $`X_k = H(\Omega_k)\,F_k`$ for $`f_k \le 16`$ Hz and $`X_k = 0`$ above, using FRF a) (and c) for the
+   acceleration). Do not use the FRF up to the Nyquist frequency: the model is not valid above its $`f_{max}`$
+   (section 4). Get `x = ifft(X, 'symmetric')`; the fft/ifft scalings cancel;
 4. plot $`f(t)`$ and the vertical displacement (and acceleration) of A for T = 1, 2, 4, 6 s.
 
 Numbers to discuss:
@@ -759,8 +789,8 @@ Numbers to discuss:
   with zeros at $`f = (2k+1)/(2\Delta t)`$ = 5, 8.33, **11.67**, 15 Hz;
 - relative to $`F(0)`$, the pulse spectrum is 0.068 at f1 = 6.0 Hz and only 0.004 at f2 = 11.5 Hz (f2 is next
   to the zero at 11.67 Hz). So **mode 1 is excited much more than mode 2**;
-- only 0.02 % of the pulse energy is above 16 Hz, so cutting the FRF at 16 Hz (validity of the model) changes
-  nothing visible; say which choice you made;
+- only 0.02 % of the pulse energy is above 16 Hz, so cutting the response at 16 Hz (the range the model was
+  built for) changes nothing visible. Say it in the report;
 - **why T matters:** the DFT treats the force as **periodic with period T**. The result is the response to a
   train of pulses, one every T seconds. Mode 1 decays with $`\tau_1 = 1/(h_1\omega_1) \approx 8.8`$ s, so after
   T = 1 s only 11 % of its vibration has decayed, and after T = 6 s only about 49 %. The tail of the previous
@@ -799,8 +829,11 @@ Target: $`\max \lvert c)\rvert \le 0.75 \times`$ original, mass $`\le 8889`$ kg 
    strong axis. Re-mesh with the same $`L_{max}`$ rule (a new section has a new $`L_{max}`$).
 4. **Damping of the modified tower:** keep the same α, β (it is the same structure and material), and state
    this choice. Re-fitting α, β on the new frequencies would hide the effect of the change.
-5. **Do not just push the mode above 16 Hz.** The requirement is on the maximum in 0–16 Hz, but plot the
-   modified FRF c) up to ~24 Hz (still inside the validity of the mesh) to show that the peak really dropped.
+5. **Do not just push the mode above 16 Hz.** The requirement is on the maximum in 0–16 Hz. If mode 2 of the
+   modified tower moves close to 16 Hz, show that its peak really dropped and did not just leave the window:
+   compute the $`f_{max}`$ of the modified mesh with the forward check of section 4 (about 17–18 Hz with the
+   same $`L_{max}`$) and plot FRF c) up to that value, not beyond. To look higher, re-mesh for a higher
+   target: for example 24 Hz with $`c = 1.5`$ gives $`L_{max}`$ = 5.28 m (red), 3.58 m (green), 4.30 m (blue).
 6. Write `tower_mod.inp` (e.g. add an option to `build_tower.py`). Plot FRF c) original vs modified on the same
    axes. Report the new mass, the % mass increase and the % reduction of the peak. Check every forbidden
    change (A not moved, steel, constraints only where allowed, real sections).
