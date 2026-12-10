@@ -87,8 +87,10 @@ Bring printed to the oral: all the plots, the `.inp` file (and the modified one)
 
 | 11 | FRFs a)–e) in dmb_fem2 (point 3) | checked against the Python model (section 10, point 3) |
 | 12 | Exported `tower_mkr.mat` (`whos`: M, K, R 123×123 and idb 41×3). Wrote the MATLAB scripts for points 4–6 (`scripts/`) and ran them in Octave on the same matrices rebuilt from the Python model | all checks pass; expected results in section 10 |
+| 13 | Ran `point4.m` in MATLAB (point 4) | f), g) identical to the expected results |
 
-**Not done yet:** run the scripts of points 4–6 in MATLAB and save the plots; point 7 (plan in section 10).
+**Not done yet:** run the scripts of points 5–6 in MATLAB and save the plots; point 7 (plan in section 10).
+Point 4 is done (section 10, point 4).
 
 **Correction made while writing this file.** The first draft had the legs reaching the top width
 L2/2 = 3.75 m already at 36 m, plus a vertical **blue** 3 m member up to each peak (39 nodes, f1 = 6.16 Hz).
@@ -510,6 +512,7 @@ preview (section 7.1), so α, β and the `*DAMPING` line do not change.
 | `results/dmb_fem2_modes_1-6.txt` | dmb_fem2 output of point 2: frequencies and nodal values of modes 1–6 |
 | `results/point2_mode*.png` | dmb_fem2 screenshots of point 2: mode shapes 1–6 (mode 6 is above 16 Hz, kept for comparison) |
 | `results/point3_FRF_*.png` | dmb_fem2 screenshots of point 3: FRFs a)–e) |
+| `results/point4_FRF_f.png`, `point4_FRF_g.png` | MATLAB plots of point 4 (`scripts/point4.m`): FRFs f), g) of the reactions |
 | `scripts/tower_load.m` | loads `tower_mkr.mat` (exported by dmb_fem2) and builds the partitions; used by the point scripts |
 | `scripts/point4.m`, `point5.m`, `point6.m` | MATLAB scripts of points 4, 5, 6 (section 10); they save their figures in `results/` |
 | `scripts/bode_lin.m`, `save_fig.m` | helpers: Bode diagram in linear scales, save a figure as PNG + PDF |
@@ -791,6 +794,44 @@ What to say about it:
   inertia forces, and A moves horizontally in all three modes.
 - The vertical lines in the phase are the wrap from −180° to +180° (same angle), as in point 3.
 
+#### Results of point 4
+
+**f) done (MATLAB, `point4.m`).**
+
+![FRF f): vertical reaction at O1 / vertical force at A](results/point4_FRF_f.png)
+
+| Feature | Expected (Python model) | MATLAB plot |
+| --- | --- | --- |
+| Peaks | 176.8 N/N at 6.03 Hz, 41.5 at 11.46 Hz, 29.1 at 14.34 Hz | ≈ 177, 41, 29 at 6.0, 11.5, 14.3 Hz |
+| Antiresonance | 12.60 Hz (0.18 N/N) | amplitude almost 0 and phase up by 180° at about 12.6 Hz |
+| Shallow minimum (no antiresonance) | 8.8 Hz (2.5 N/N) | flat curve between modes 1 and 2 |
+| Phase | 0° up to mode 1, −180° after it | same; vertical line at 8.8 Hz = wrap |
+
+- **0–6 Hz, phase 0°:** the reaction at O1 is in phase with the force (static value +0.366 N/N).
+- **No antiresonance between modes 1 and 2**, as in the cross FRF b): the phase does not come back up. Between
+  modes 2 and 3 there is one (12.6 Hz).
+- The small wiggle at 15.3–15.7 Hz comes from the local modes 4 and 5.
+
+**g) done (MATLAB, `point4.m`).**
+
+![FRF g): horizontal reaction at O2 / vertical force at A](results/point4_FRF_g.png)
+
+| Feature | Expected (Python model) | MATLAB plot |
+| --- | --- | --- |
+| Peaks | 39.7 N/N at 6.03 Hz, 27.7 at 11.46 Hz, 29.5 at 14.34 Hz | ≈ 40, 28, 29.5 at 6.0, 11.5, 14.3 Hz |
+| Antiresonances | **4.42 Hz** (0.003 N/N), 12.50 Hz (0.15 N/N) | phase jumps up at about 4.4 Hz and at about 12.5 Hz |
+| Shallow minimum | 7.99 Hz (1.2 N/N) | flat curve between modes 1 and 2 |
+| Phase | −180° at low frequency | same; vertical line at 8 Hz = wrap |
+
+- **0–4.4 Hz, phase −180°:** the static value is negative (−0.201 N/N). The upward force at A makes the frame
+  spread, so the ground pushes O2 inwards (−x) and O1 outwards (+0.201): the two cancel (horizontal static
+  check).
+- **Antiresonance at 4.42 Hz, before the first peak:** the negative static part and the growing positive
+  contribution of mode 1 cancel. In f) they have the same sign, so f) has no antiresonance there.
+- **Modes 2 and 3 are as high as mode 1**, unlike in f).
+
+**Point 4 complete.**
+
 ### Point 5: modal model with 2 modes
 
 Script: `scripts/point5.m`.
@@ -966,7 +1007,7 @@ Target: $`\max \lvert c)\rvert \le 0.75 \times`$ original, mass $`\le 8889`$ kg 
 | 1 | FE model (`tower.inp`), geometry and mesh explained | done: checked against the figure, loaded in dmb_fem2, static check OK |
 | 2 | Natural frequencies and modes < 16 Hz (mode-shape plots) | done in dmb_fem2 (5 modes, section 7.1), figures in `results/` |
 | 3 | FRFs a)–e), Bode in linear scales | done: a)–e) checked against the Python model (`results/point3_FRF_*.png`) |
-| 4 | FRFs f), g) of the constraint forces (`.m` script) | script ready and tested (`scripts/point4.m`): run it in MATLAB |
+| 4 | FRFs f), g) of the constraint forces (`.m` script) | done in MATLAB (`scripts/point4.m`), plots in `results/point4_FRF_*.png`, checked against the Python model |
 | 5 | 2-mode model, a), b), e) overlaid on point 3 (`.m` script) | script ready and tested (`scripts/point5.m`): run it in MATLAB |
 | 6 | Time response to the conductor failure for several T (`.m` script) | script ready and tested (`scripts/point6.m`): run it in MATLAB |
 | 7 | Modified structure (`tower_mod.inp`), FRF c) before/after, mass check (`.m` script) | to do |
