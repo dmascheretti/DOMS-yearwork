@@ -773,14 +773,32 @@ Force at A, vertical:
 f(t) = F_{max}\,\sin\!\left(\frac{\pi t}{\Delta t}\right)\ \ \text{for}\ 0 \le t \le \Delta t,\qquad f(t) = 0\ \ \text{for}\ \Delta t \lt t \lt T
 ```
 
-Method (frequency domain, as in the course):
+Method: the DFT, as in the slides "Periodic excitation – Fourier series and Fourier transform" (slides 7–10).
+dmb_fem2 has no time-domain analysis, so this is a MATLAB script that uses the exported matrices.
 
-1. sample $`f(t)`$ on $`[0,\ T)`$ with $`dt`$ (e.g. 0.005 s, Nyquist 100 Hz), $`N = T/dt`$;
-2. $`F_k`$ = `fft(f)`, frequencies $`f_k = k/T`$;
-3. $`X_k = H(\Omega_k)\,F_k`$ for $`f_k \le 16`$ Hz and $`X_k = 0`$ above, using FRF a) (and c) for the
-   acceleration). Do not use the FRF up to the Nyquist frequency: the model is not valid above its $`f_{max}`$
-   (section 4). Get `x = ifft(X, 'symmetric')`; the fft/ifft scalings cancel;
-4. plot $`f(t)`$ and the vertical displacement (and acceleration) of A for T = 1, 2, 4, 6 s.
+1. sample $`f(t)`$ at $`t_j = j\,dt`$, $`j = 0 \dots N-1`$, with $`T = N\,dt`$ (e.g. $`dt`$ = 0.005 s);
+2. $`\bar F_k = \sum_j f_j\,e^{-\mathrm{i}2\pi kj/N}`$, i.e. `F = fft(f)`; harmonic $`k`$ is at $`\Omega_k = 2\pi k/T`$;
+3. $`\bar X_k = G(\mathrm{i}\Omega_k)\,\bar F_k`$ for $`k = 0 \dots N_F`$, with $`N_F = \lfloor N/2 - 1\rfloor`$ and
+   $`\bar X_{N-k} = \overline{\bar X_k}`$ (complex conjugate). $`G`$ is FRF a) (FRF c) for the acceleration),
+   computed **at** $`\Omega_k`$, not read from the 0.01 Hz grid of point 3. Use it only up to 16 Hz and set
+   $`\bar X_k = 0`$ above: the model is not valid above its $`f_{max}`$ (section 4);
+4. $`x_j = \frac{1}{N}\sum_k \bar X_k\,e^{\mathrm{i}2\pi kj/N}`$, i.e. `x = ifft(X, 'symmetric')`. The option
+   `'symmetric'` fills in $`\bar X_{N-k}`$ with the conjugates, and the fft/ifft scalings are those of the slides;
+5. plot $`f(t)`$ and the vertical displacement (and acceleration) of A for T = 1, 2, 4, 6 s.
+
+Expected results (Python copy of the model, same matrices as dmb_fem2, $`dt`$ = 0.005 s, cut at 16 Hz):
+
+| T [s] | max displacement of A [mm] | $`x_A(0)`$ [mm] | largest error vs the true transient |
+| --- | --- | --- | --- |
+| 1 | 14.5 | −3.96 | 26 % |
+| 2 | 13.5 | −1.56 | 13 % |
+| 4 | 14.3 | −0.75 | 6 % |
+| 6 | 14.6 | −0.43 | 4 % |
+| 20 | 15.1 | +0.01 | 1 % |
+| true transient (from rest) | **15.1** at t = 0.148 s | 0 | — |
+
+The static deflection under 40 kN is $`40\,000 \times 3.445\cdot10^{-7}`$ = 13.8 mm, so the pulse amplifies it
+only by about 1.09: the peak comes during the pulse and mostly follows the force.
 
 Numbers to discuss:
 
@@ -790,17 +808,27 @@ Numbers to discuss:
 - relative to $`F(0)`$, the pulse spectrum is 0.068 at f1 = 6.0 Hz and only 0.004 at f2 = 11.5 Hz (f2 is next
   to the zero at 11.67 Hz). So **mode 1 is excited much more than mode 2**;
 - only 0.02 % of the pulse energy is above 16 Hz, so cutting the response at 16 Hz (the range the model was
-  built for) changes nothing visible. Say it in the report;
-- **why T matters:** the DFT treats the force as **periodic with period T**. The result is the response to a
-  train of pulses, one every T seconds. Mode 1 decays with $`\tau_1 = 1/(h_1\omega_1) \approx 8.8`$ s, so after
-  T = 1 s only 11 % of its vibration has decayed, and after T = 6 s only about 49 %. The tail of the previous
-  pulse is still there at t = 0 (wrap-around), and the result changes with T. The frequency resolution
-  $`\Delta f = 1/T`$ (1 Hz for T = 1 s, 0.17 Hz for T = 6 s) is also much coarser than the resonance width
-  $`2h_1 f_1 \approx 0.036`$ Hz;
-- remedy and cross-check: a long T ($`\ge 4\tau_1 \approx 35`$ s, zero padding), or the exact transient by
-  modal superposition in the time domain. For each mode below 16 Hz solve
-  $`m_i\ddot q_i + c_i\dot q_i + k_i q_i = \underline{\phi}_i^T\underline{f}(t)`$ (Duhamel, `lsim` or `ode45`),
-  then $`\underline{x} = \sum_i \underline{\phi}_i q_i`$. Plot it as the reference curve.
+  built for) changes the result by only about 1 % of the peak. Say it in the report;
+- **why T matters:** the inverse DFT repeats the samples with period T (slide 7), so the DFT treats the force
+  as **periodic with period T**. The result is the response to a train of pulses, one every T seconds. Mode 1
+  decays with $`\tau_1 = 1/(h_1\omega_1) \approx 8.8`$ s, so after T = 1 s only 11 % of its vibration has
+  decayed, and after T = 6 s only about 49 %. The tail of the previous pulse is still there at t = 0
+  (wrap-around): the structure starts from rest, so $`x_A(0)`$ should be 0, and the table above shows how far
+  from 0 it is. The frequency resolution $`\Delta f = 1/T`$ (1 Hz for T = 1 s, 0.17 Hz for T = 6 s) is also
+  much coarser than the resonance width $`2h_1 f_1 \approx 0.036`$ Hz. The error is smaller than these
+  numbers suggest because the pulse excites mode 1 only weakly (0.068, see above);
+- **reference curve:** the same DFT with a long T (20 s or more, i.e. zeros after the pulse) converges to the
+  true transient. Or modal superposition in the time domain: for each mode below 16 Hz solve
+  $`m_i\ddot q_i + c_i\dot q_i + k_i q_i = \underline{\phi}_i^T\underline{f}(t)`$ (`lsim` or `ode45`), and add
+  the **static correction** of the neglected modes:
+
+```math
+x_A(t) = \sum_{i=1}^{5}\phi_{A,i}\,q_i(t) + \left(g_{AA} - \sum_{i=1}^{5}\frac{\phi_{A,i}^2}{k_i}\right)f(t),\qquad g_{AA} = \left([K_{FF}]^{-1}\right)_{AA}
+```
+
+  Without the correction the result is wrong: the 5 modes below 16 Hz give only 67 % of the static flexibility
+  of A (the higher modes respond quasi-statically, as in the truncation of L03 and L09), and the peak comes out
+  10.5 mm instead of 15.1 mm.
 
 ### Point 7: structural modification
 

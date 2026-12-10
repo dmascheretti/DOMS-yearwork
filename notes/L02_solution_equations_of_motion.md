@@ -150,11 +150,23 @@ N\Omega_0 \gg \omega = \sqrt{k/m}.
 ```
 - **Procedure (time → frequency → time).** Fourier series of the force (force **spectrum**) → multiply by the FRF harmonic by harmonic (response spectrum) → sum the harmonics back in the time domain.
 
+**Transient force with the DFT (slides "Periodic excitation – Fourier series and Fourier transform").** Letting $`T \to \infty`$, the Fourier series becomes the **Fourier transform** $`F(\Omega) = \int_{-\infty}^{\infty} f(t)e^{-i\Omega t}dt`$, and the response is $`X(\Omega) = G(i\Omega)F(\Omega)`$. These integrals can be computed only in very simple cases, and not at all for a measured force, so in practice one uses $`N`$ samples $`f_j`$ at $`t_j = j\Delta t`$, over $`T = N\Delta t`$, and the **Discrete Fourier Transform**:
+```math
+\bar F_k = \sum_{j=0}^{N-1} f_j\,e^{-i2\pi kj/N},\qquad \bar X_k = G(i\Omega_k)\,\bar F_k,\qquad \Omega_k = \frac{2\pi k}{T},
+```
+```math
+x_j = \frac{1}{N}\sum_{k=0}^{N-1}\bar X_k\,e^{i2\pi kj/N},\qquad \bar X_{N-k} = \mathrm{conj}(\bar X_k),\qquad k = 1 \dots N_F = \mathrm{floor}(N/2 - 1).
+```
+
+- In MATLAB these are `fft` and `ifft`, with the same scalings. The Fourier-series coefficients are $`\bar F_k/N`$.
+- The highest frequency is $`\Omega_{N/2} = \pi/\Delta t`$, i.e. half the sampling frequency (Shannon).
+- **Key remark:** the inverse DFT repeats the samples with period $`T`$, so the DFT always treats the force as **periodic**, with period $`T`$. For a transient, $`T`$ must be long enough for the response to die out; otherwise the tail of the "previous" pulse is still there at $`t = 0`$. This is why point 6 of the yearwork asks for several $`T`$.
+
 **Classification of forces (lecture notes §4).**
 
 1. **Constant** (permanent loads): conservative; they go in the static solution or disappear with a proper choice of the reference (L01).
 2. **Periodic**, $`f(t + T) = f(t)`$: a sum of harmonics, so the harmonic response is the building block.
-3. **Transient** (nonzero only for a finite time: shocks, impacts): outside the course (Fourier and Laplace transforms, convolution integral; Meirovitch).
+3. **Transient** (nonzero only for a finite time: shocks, impacts): in the course only with the DFT (above), which treats the force as periodic with a long period $`T`$. The Laplace transform and the convolution integral are outside the course (Meirovitch).
 4. **Random** (described only statistically: road roughness on a vehicle, turbulent wind on an aircraft or a flexible structure): outside the course, same tools.
 
 ## 2.4 n dof: free undamped motion (pp. 51–64)
